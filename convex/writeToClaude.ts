@@ -16,6 +16,7 @@ import {
   buildWriteToMessage,
   detailsToKeep,
   formatOf,
+  withoutSignOff,
   writeToAnswerValidator,
   writeToQuoteValidator,
   writeToStyleValidator,
@@ -59,7 +60,10 @@ export const compose = internalAction({
     // one is what the person asked for (`detailsToKeep`).
     if (args.current === undefined) return first;
     const instruction = args.instruction ?? "";
-    const missing = detailsToKeep(args.current, first.text, instruction);
+    // An emptied box B starts afresh, but the details the last answer held
+    // (a day, a time, a link) are still the person's unless a line names them.
+    const base = args.current === "" ? (args.lastAnswer ?? "") : args.current;
+    const missing = detailsToKeep(base, first.text, instruction);
     if (missing.length === 0) return first;
 
     // Once more, told exactly what to keep. Whatever comes back is returned
@@ -74,7 +78,7 @@ export const compose = internalAction({
       console.error("Write to's second try failed; returning the first answer.");
       return withDropped(first, missing);
     }
-    return withDropped(second, detailsToKeep(args.current, second.text, instruction));
+    return withDropped(second, detailsToKeep(base, second.text, instruction));
   },
 });
 
@@ -98,7 +102,9 @@ async function ask(input: WriteToInput): Promise<WriteToAnswer> {
 
   // `returns` validates after the handler has read the result, so a wrong
   // shape would surface as a raw TypeError; say something a person can act on.
-  const text = typeof result.text === "string" ? result.text.trim() : "";
+  // The sender's own words decide which sign-off may stay (rule 11).
+  const senderWords = [input.request, ...input.earlierInstructions, input.instruction ?? "", input.current ?? ""].join("\n");
+  const text = typeof result.text === "string" ? withoutSignOff(result.text.trim(), senderWords) : "";
   if (text === "") {
     console.error("Write to returned no text.");
     throw new ConvexError("Andy couldn't write that just now. Your text is still here. Try again.");

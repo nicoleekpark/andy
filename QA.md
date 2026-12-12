@@ -968,6 +968,7 @@ Needs the `writeTo` switch on (no row = on) and a dev build against the dev depl
 | 40.3 | Type *coffee Thursday at 3:30? make it casual*, tap the arrow | The text dims and locks, the arrow becomes a spinner, *Andy is writing…* under the box. Then Andy's message replaces it in a box of the same height, with a copy icon top right | ⬜ |
 | 40.4 | Edit the message, tap the copy icon, paste in Notes | It turns into a check and *Copied*; the paste is your edited text. Editing again takes *Copied* away | ⬜ |
 | 40.5 | Copy a message Andy wrote as an email (*write her an email…*), Close, open Write to again for her, ask *say thanks* | The new draft is an email too (the copied text's tone and format became her default). Ask *text her: thanks* and it is a plain message | ⬜ |
+| 40.5a | Ask *write him an email asking to move our call to Friday 10am* a few times | No *Thanks* / *Best* / *Talk soon* / name line at the end. Ask *email: thanks for the intro. Best, Nicole* — your *Best, Nicole* may stay (prompt only; tell Claude if it's dropped often) | ⬜ |
 | 40.6 | Airplane mode with the sheet open, before or after an answer | *You're offline. Asking Andy needs a connection — your text stays here.*; the arrow greys; typing and Copy still work. If a *Check: …* line is showing it stays instead | ⬜ |
 | 40.6a | Tap the arrow, then **Close** → **Close** while Andy is writing; open Write to again | An empty box A: the answer you walked away from does not appear | ⬜ |
 | 40.7 | Paste more than 4,000 characters into the box | *That's too long for Andy to read at once. Shorten it by {n} characters to ask.*, in the alert colour; the arrow greys; nothing is cut | ⬜ |
@@ -979,6 +980,7 @@ Needs the `writeTo` switch on (no row = on) and a dev build against the dev depl
 | 40.13 | After an answer, without touching anything | The hint *Edit the text above, or tell Andy what to change.*; the chat line under it; the arrow at its end is greyed | ⬜ |
 | 40.14 | Change *Thursday* to *Friday* in box B | **Edited** appears top left; the arrow turns on. Tap it: Andy carries your edit through and keeps *Friday*; **Edited** goes away; the chat line stays empty | ⬜ |
 | 40.15 | Type *warmer but simpler* on the chat line, tap its arrow | Box B, the chat line and the arrow lock and dim; *Andy is writing…* replaces the hint. The new text is warmer and keeps every day, time and number; the chat line empties | ⬜ |
+| 40.15a | Empty box B completely; then type *start over, shorter* on the chat line, tap its arrow | Empty with no line: the arrow is greyed. With the line: Andy writes a fresh, shorter message from what you first asked, keeping its day and time | ⬜ |
 | 40.16 | Then ask *shorter* | Shorter and still warmer (Andy keeps every earlier line in this sheet) | ⬜ |
 | 40.16a | Box B has a link; type *drop the link* (without writing anything else) and ask | Andy is held to the link (owner: no word rules): it comes back, or *Check: {link}* shows. To remove a link, delete it in box B and ask | ⬜ |
 | 40.17 | Airplane mode during an ask | *Andy couldn't write that just now. Your text is still here. Try again.*; box B and the chat line exactly as they were | ⬜ |
@@ -993,7 +995,7 @@ Needs the `writeTo` switch on (no row = on) and a dev build against the dev depl
 | 40.26 | VoiceOver, three or more versions | ‹ › read *Previous version* / *Next version*, dimmed at the ends; each step says *Version n of N*; the targets are easy to hit at the largest text size | ⬜ |
 | 40.27 | Settings → Accessibility → Larger Text, the largest size, on the smallest iPhone you have | Both boxes grow with the text but stop at twice their height (longer text scrolls inside); inside box B the copy row, three or more lines of text and ‹ › all show. **With the keyboard up**, tap in box B, then drag on the strip below the box: the sheet scrolls until the chat line and **Open Messages** sit above the keyboard, and both can be tapped | ⬜ |
 | 40.28 | With text in either box and nothing copied, tap **Close** | *Close without copying?* / *Your text won't be kept.* — **Keep writing** leaves everything as it was; **Close** closes, and Write to opens empty next time | ⬜ |
-| 40.29 | Copy, then **Close** | Closes at once, no question | ⬜ |
+| 40.29 | Copy, then **Close** | Closes at once, no question. Copy, change a word, **Close** → it asks again; step to another version after copying, **Close** → it asks | ⬜ |
 | 40.30 | Swipe the sheet down mid-draft (two versions, text on the chat line), go to home, come back to the same person, **Write to** | Everything as you left it: both versions, the version you were on, the chat line | ⬜ |
 | 40.31 | Same, but open **Write to** for someone else | Their own sheet (empty, or theirs as left) — never the first person's text | ⬜ |
 | 40.32 | Swipe down with text, then sign out and back in, open the same person | Write to opens empty (sign-out leaves nothing) | ⬜ |

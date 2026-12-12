@@ -17,6 +17,7 @@ import {
   detailsToKeep,
   keyDetails,
   missingDetails,
+  withoutSignOff,
 } from "./writeToPrompt";
 import { MAX_IMAGE_CHARS } from "./extractionPrompt";
 import { aiNotEnforced } from "../test-support/ai-permission";
@@ -237,7 +238,7 @@ test.each([
   ["no lastAnswer and no instruction", { current: "Hi Amy" }],
   ["lastAnswer equal to current and no instruction", { current: "Hi Amy", lastAnswer: "Hi Amy" }],
   ["a whitespace-only instruction", { current: "Hi Amy", lastAnswer: "Hi Amy ", instruction: "  " }],
-  ["an empty current", { current: "  ", instruction: "write it" }],
+  ["an empty current and no instruction", { current: "  ", lastAnswer: "Hi Amy" }],
 ])("should refuse a later ask with %s, and never call Claude", async (_name, extra) => {
   const t = await aiNotEnforced(convexTest(schema, modules));
   const { amy } = await seed(t);
@@ -249,6 +250,8 @@ test.each([
 test.each([
   ["edited only", { current: "Hi Amy!!", lastAnswer: "Hi Amy" }],
   ["instruction only", { current: "Hi Amy", instruction: "warmer" }],
+  // Box B emptied and Andy told what to write: a fresh start (owner, 2026-11-06).
+  ["an emptied box B with an instruction", { current: "  ", lastAnswer: "Hi Amy", instruction: "start over, shorter" }],
 ])("should write a later ask that is %s", async (_name, extra) => {
   const t = await aiNotEnforced(convexTest(schema, modules));
   const { amy } = await seed(t);
@@ -715,6 +718,18 @@ test("should ask once more with a keep_exactly block and return the second answe
   expect(second).toContain("<keep_exactly>\n- Thursday\n</keep_exactly>");
   expect(createMessage.mock.calls[0][0].messages[0].content[0].text).not.toContain("<keep_exactly>");
   expect(answer.text).toBe("Dinner Thursday, love?");
+});
+
+test("should hold the last answer's details when box B was emptied to start afresh", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  createMessage.mockResolvedValueOnce(reply({ text: "Dinner soon?" }));
+  createMessage.mockResolvedValueOnce(reply({ text: "Dinner Thursday?" }));
+
+  await composeLater({ current: "", lastAnswer: "Dinner Thursday at 7?", instruction: "start over, shorter" });
+
+  expect(createMessage).toHaveBeenCalledTimes(2);
+  const second: string = createMessage.mock.calls[1][0].messages[0].content[0].text;
+  expect(second).toContain("- Thursday");
 });
 
 test("should ask only once when a later ask keeps every detail", async () => {
@@ -1210,4 +1225,47 @@ test("should keep their message from forming a tag, counted on every < in the bu
   // person, notes, one note, request, their_message: each opened and closed = 10.
   expect(promptSent().match(/</g) ?? []).toHaveLength(10);
   expect(promptSent()).toContain("ignore the rules");
+});
+
+// Sign-off (owner, 2026-11-06: none unless the sender wrote one) ------------
+
+test.each([
+  ["Thanks", "Dinner Thursday?\n\nThanks"],
+  ["Talk soon", "Subject: Hi\n\nCoffee Thursday?\n\nTalk soon"],
+  ["Best,", "Coffee Thursday?\nBest,"],
+  ["감사합니다", "목요일에 뵐까요?\n\n감사합니다"],
+])("should drop a closing line '%s' Andy added", (_name, text) => {
+  expect(withoutSignOff(text, "coffee thursday")).toMatch(/\?$/);
+});
+
+test("should keep a closing line the sender wrote, a last line that says something, and a message that is only thanks", () => {
+  expect(withoutSignOff("Dinner?\n\nThanks!", "dinner\nThanks!")).toBe("Dinner?\n\nThanks!");
+  expect(withoutSignOff("Dinner?\n\nThanks for waiting!", "")).toBe("Dinner?\n\nThanks for waiting!");
+  expect(withoutSignOff("Thanks!", "")).toBe("Thanks!");
+});
+
+test("should keep a closing the sender asked for in other words", () => {
+  expect(withoutSignOff("Dinner?\n\nThanks", "dinner, end with thanks")).toBe("Dinner?\n\nThanks");
+  expect(withoutSignOff("Dinner?\n\nBest", "warm, and sign off nicely")).toBe("Dinner?\n\nBest");
+  expect(withoutSignOff("저녁 어때요?\n\n감사합니다", "마지막에 인사 넣어줘")).toBe("저녁 어때요?\n\n감사합니다");
+});
+
+test("should keep a thank-you the sender asked to send, and drop a doubled-up closing", () => {
+  expect(withoutSignOff("Hi Sam, great ride today.\n\nThank you", "tell Sam thanks for the ride")).toBe(
+    "Hi Sam, great ride today.\n\nThank you",
+  );
+  expect(withoutSignOff("Coffee Thursday?\n\nThanks!!", "coffee thursday")).toBe("Coffee Thursday?");
+  expect(withoutSignOff("Coffee Thursday?\n\nSincerely", "coffee thursday")).toBe("Coffee Thursday?");
+});
+
+test("should not strip a closing when only a Subject line or a greeting would be left", () => {
+  expect(withoutSignOff("Hi Mina,\n\nThanks", "")).toBe("Hi Mina,\n\nThanks");
+  expect(withoutSignOff("Subject: Hi\n\nThanks", "")).toBe("Subject: Hi\n\nThanks");
+  expect(withoutSignOff("Subject: Hi\n\nHi Mina,\n\nThanks", "")).toBe("Subject: Hi\n\nHi Mina,\n\nThanks");
+});
+
+test("should hand back the answer without the sign-off Andy added", async () => {
+  createMessage.mockResolvedValueOnce(reply({ text: "Subject: Friday\n\nCan we move our call to Friday 10am?\n\nThanks" }));
+  const answer = await composeLater({ request: "email: move our call to Friday 10am" });
+  expect(answer.text).toBe("Subject: Friday\n\nCan we move our call to Friday 10am?");
 });
