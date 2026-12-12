@@ -605,48 +605,48 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Andy is writing… | text | `src/components/write-to.tsx:129` |  |
 | That's the most Andy can do in one go. Copy it, or close and start again. | text | `src/components/write-to.tsx:130` |  |
 | Edit the text above, or tell Andy what to change. | text | `src/components/write-to.tsx:131` |  |
-| Keep writing | button | `src/components/write-to.tsx:275` |  |
-| Close | button | `src/components/write-to.tsx:276` |  |
-| Asking Andy needs a connection. | text | `src/components/write-to.tsx:550` |  |
-| Shorten the text to ask Andy. | text | `src/components/write-to.tsx:553` |  |
-| Write something first. | text | `src/components/write-to.tsx:556` |  |
-| That's the most Andy can do in one go. | text | `src/components/write-to.tsx:562` |  |
-| That's too long for Andy to read at once. Shorten it by {…} characters to ask. | button | `src/components/write-to.tsx:575` |  |
-| Shorten this by {…} characters. | button | `src/components/write-to.tsx:594` |  |
-| Check: {…} | button | `src/components/write-to.tsx:600` |  |
-| Andy is writing | VoiceOver | `src/components/write-to.tsx:619` |  |
-| Ask Andy | VoiceOver | `src/components/write-to.tsx:624` |  |
-| Ask | text | `src/components/write-to.tsx:635` |  |
-| Reading {…}'s message… | text | `src/components/write-to.tsx:686` |  |
-| Write to {…} | text | `src/components/write-to.tsx:733` |  |
-| {…}wrote | text | `src/components/write-to.tsx:758` |  |
-| Remove {…}'s message | VoiceOver | `src/components/write-to.tsx:763` |  |
-| {…} wrote: {…} | VoiceOver | `src/components/write-to.tsx:778` |  |
-| Double-tap to fix a word. | VoiceOver | `src/components/write-to.tsx:779` |  |
-| What to write to {…} | VoiceOver | `src/components/write-to.tsx:790` |  |
-| Write what you want to say to {…}, or tell Andy what to write, or both. | placeholder | `src/components/write-to.tsx:792` |  |
-| Replying to a message from another app? Add a screenshot of it. | placeholder | `src/components/write-to.tsx:793` |  |
-| e.g. Do you want to hang out and talk about our new product? Make it sound casual but still professional. | placeholder | `src/components/write-to.tsx:794` |  |
-| Add a screenshot | VoiceOver | `src/components/write-to.tsx:807` |  |
-| Andy reads their message from it. The picture isn't kept. | VoiceOver | `src/components/write-to.tsx:810` |  |
-| Reading a screenshot needs a connection. | VoiceOver | `src/components/write-to.tsx:811` |  |
-| Photo | text | `src/components/write-to.tsx:822` |  |
-| Edited | text | `src/components/write-to.tsx:837` |  |
-| Copy the message | VoiceOver | `src/components/write-to.tsx:844` |  |
-| The box is empty. | VoiceOver | `src/components/write-to.tsx:845` |  |
-| Copied | text | `src/components/write-to.tsx:852` |  |
-| Copy | text | `src/components/write-to.tsx:857` |  |
-| Message to {…}, edited | VoiceOver | `src/components/write-to.tsx:862` |  |
-| Message to {…} | VoiceOver | `src/components/write-to.tsx:862` |  |
-| Previous version | VoiceOver | `src/components/write-to.tsx:874` |  |
-| {…}of {…} | text | `src/components/write-to.tsx:881` |  |
-| Version {…} of {…} | VoiceOver | `src/components/write-to.tsx:881` |  |
-| Next version | VoiceOver | `src/components/write-to.tsx:886` |  |
-| Anything else for Andy? Optional | VoiceOver | `src/components/write-to.tsx:904` |  |
-| Anything else? (optional) e.g. Warmer but simpler. | placeholder | `src/components/write-to.tsx:905` |  |
-| Open Messages | VoiceOver | `src/components/write-to.tsx:918` |  |
-| Opens Messages with this text. You choose who it goes to and send it. | VoiceOver | `src/components/write-to.tsx:922` |  |
-| Open Messages | text | `src/components/write-to.tsx:929` |  |
+| Keep writing | button | `src/components/write-to.tsx:288` |  |
+| Close | button | `src/components/write-to.tsx:289` |  |
+| Asking Andy needs a connection. | text | `src/components/write-to.tsx:564` |  |
+| Shorten the text to ask Andy. | text | `src/components/write-to.tsx:567` |  |
+| Write something first. | text | `src/components/write-to.tsx:570` |  |
+| That's the most Andy can do in one go. | text | `src/components/write-to.tsx:576` |  |
+| That's too long for Andy to read at once. Shorten it by {…} characters to ask. | button | `src/components/write-to.tsx:589` |  |
+| Shorten this by {…} characters. | button | `src/components/write-to.tsx:608` |  |
+| Check: {…} | button | `src/components/write-to.tsx:614` |  |
+| Andy is writing | VoiceOver | `src/components/write-to.tsx:633` |  |
+| Ask Andy | VoiceOver | `src/components/write-to.tsx:638` |  |
+| Ask | text | `src/components/write-to.tsx:649` |  |
+| Reading {…}'s message… | text | `src/components/write-to.tsx:700` |  |
+| Write to {…} | text | `src/components/write-to.tsx:747` |  |
+| {…}wrote | text | `src/components/write-to.tsx:772` |  |
+| Remove {…}'s message | VoiceOver | `src/components/write-to.tsx:777` |  |
+| {…} wrote: {…} | VoiceOver | `src/components/write-to.tsx:792` |  |
+| Double-tap to fix a word. | VoiceOver | `src/components/write-to.tsx:793` |  |
+| What to write to {…} | VoiceOver | `src/components/write-to.tsx:804` |  |
+| Write what you want to say to {…}, or tell Andy what to write, or both. | placeholder | `src/components/write-to.tsx:806` |  |
+| Replying to a message from another app? Add a screenshot of it. | placeholder | `src/components/write-to.tsx:807` |  |
+| e.g. Do you want to hang out and talk about our new product? Make it sound casual but still professional. | placeholder | `src/components/write-to.tsx:808` |  |
+| Add a screenshot | VoiceOver | `src/components/write-to.tsx:821` |  |
+| Andy reads their message from it. The picture isn't kept. | VoiceOver | `src/components/write-to.tsx:824` |  |
+| Reading a screenshot needs a connection. | VoiceOver | `src/components/write-to.tsx:825` |  |
+| Photo | text | `src/components/write-to.tsx:836` |  |
+| Edited | text | `src/components/write-to.tsx:851` |  |
+| Copy the message | VoiceOver | `src/components/write-to.tsx:858` |  |
+| The box is empty. | VoiceOver | `src/components/write-to.tsx:859` |  |
+| Copied | text | `src/components/write-to.tsx:866` |  |
+| Copy | text | `src/components/write-to.tsx:871` |  |
+| Message to {…}, edited | VoiceOver | `src/components/write-to.tsx:876` |  |
+| Message to {…} | VoiceOver | `src/components/write-to.tsx:876` |  |
+| Previous version | VoiceOver | `src/components/write-to.tsx:888` |  |
+| {…}of {…} | text | `src/components/write-to.tsx:895` |  |
+| Version {…} of {…} | VoiceOver | `src/components/write-to.tsx:895` |  |
+| Next version | VoiceOver | `src/components/write-to.tsx:900` |  |
+| Anything else for Andy? Optional | VoiceOver | `src/components/write-to.tsx:918` |  |
+| Anything else? (optional) e.g. Warmer but simpler. | placeholder | `src/components/write-to.tsx:919` |  |
+| Open Messages | VoiceOver | `src/components/write-to.tsx:932` |  |
+| Opens Messages with this text. You choose who it goes to and send it. | VoiceOver | `src/components/write-to.tsx:936` |  |
+| Open Messages | text | `src/components/write-to.tsx:943` |  |
 | What the card says | text | `src/lib/note-source.ts:27` |  |
 | What the card said | text | `src/lib/note-source.ts:27` |  |
 | What the photo says | text | `src/lib/note-source.ts:29` |  |
