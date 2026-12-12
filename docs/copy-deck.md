@@ -13,7 +13,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-575 strings, 13 with a planned change.
+580 strings, 13 with a planned change.
 
 ## Sign-in
 
@@ -472,6 +472,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Andy couldn't finish deleting your account. Try again, and nothing already removed will come back. | server error | `convex/account.ts:120` |  |
 | Andy can't delete accounts right now. Nothing was deleted. Try again shortly. | server error | `convex/account.ts:135` |  |
 | Your notes and people are deleted, but Andy couldn't finish removing your sign-in. Try again. | server error | `convex/account.ts:163` |  |
+| Andy needs your go-ahead before it reads anything. You can give it in Settings. | server error | `convex/aiPermission.ts:37` |  |
 | Andy couldn't put that into words. Try asking it differently. | server error | `convex/answer.ts:70` |  |
 | Andy can't reach Claude right now. This one's on us — try again shortly. | server error | `convex/claude.ts:82` |  |
 | Andy is thinking about too many things at once. Try again in a moment. | server error | `convex/claude.ts:121` |  |
@@ -511,7 +512,11 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | That is more tags than Andy can keep on one person. | server error | `convex/profiles.ts:310` |  |
 | That's longer than a tag. Try a shorter one. | server error | `convex/profiles.ts:313` |  |
 | That's longer than a relationship. Try a shorter one. | server error | `convex/profiles.ts:326` |  |
+| Andy is taking a short break. Try again in a little while. | server error | `convex/spendLimit.ts:7` |  |
 | Your account isn't set up yet. Sign in again. | server error | `convex/users.ts:30` |  |
+| That's too long for Andy to read at once. | server error | `convex/writeTo.ts:88` |  |
+| Edit the text above, or tell Andy what to change. | server error | `convex/writeTo.ts:89` |  |
+| That's the most Andy can do in one go. Copy it, or close and start again. | server error | `convex/writeTo.ts:90` |  |
 | Andy couldn't write that just now. Your text is still here. Try again. | server error | `convex/writeTo.ts:125` |  |
 | Write something first. | server error | `convex/writeTo.ts:158` |  |
 | Andy only writes to people. | server error | `convex/writeTo.ts:183` |  |
