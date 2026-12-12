@@ -514,14 +514,14 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | That's longer than a relationship. Try a shorter one. | server error | `convex/profiles.ts:326` |  |
 | Andy is taking a short break. Try again in a little while. | server error | `convex/spendLimit.ts:7` |  |
 | Your account isn't set up yet. Sign in again. | server error | `convex/users.ts:30` |  |
-| That's too long for Andy to read at once. | server error | `convex/writeTo.ts:88` |  |
-| Edit the text above, or tell Andy what to change. | server error | `convex/writeTo.ts:89` |  |
-| That's the most Andy can do in one go. Copy it, or close and start again. | server error | `convex/writeTo.ts:90` |  |
-| Andy couldn't write that just now. Your text is still here. Try again. | server error | `convex/writeTo.ts:125` |  |
-| Write something first. | server error | `convex/writeTo.ts:158` |  |
-| Andy only writes to people. | server error | `convex/writeTo.ts:185` |  |
-| That screenshot didn't come through. Try again. | server error | `convex/writeTo.ts:250` |  |
-| That screenshot is too large for Andy to read. Try another. | server error | `convex/writeTo.ts:253` |  |
+| That's too long for Andy to read at once. | server error | `convex/writeTo.ts:89` |  |
+| Edit the text above, or tell Andy what to change. | server error | `convex/writeTo.ts:90` |  |
+| That's the most Andy can do in one go. Copy it, or close and start again. | server error | `convex/writeTo.ts:91` |  |
+| Andy couldn't write that just now. Your text is still here. Try again. | server error | `convex/writeTo.ts:126` |  |
+| Write something first. | server error | `convex/writeTo.ts:159` |  |
+| Andy only writes to people. | server error | `convex/writeTo.ts:186` |  |
+| That screenshot didn't come through. Try again. | server error | `convex/writeTo.ts:253` |  |
+| That screenshot is too large for Andy to read. Try another. | server error | `convex/writeTo.ts:256` |  |
 
 ## Other
 

@@ -482,9 +482,9 @@ export function useWriteTo(profileId: string) {
   const finished = useCallback((text: string) => {
     setLastCopied(text);
     if (answer !== null) {
-      rememberStyle({ profileId, style: { tone: answer.tone, format: answer.format } }).catch(() => {});
+      rememberStyle({ style: { tone: answer.tone, format: answer.format } }).catch(() => {});
     }
-  }, [answer, rememberStyle, profileId]);
+  }, [answer, rememberStyle]);
 
   const copy = useCallback(async () => {
     if (draft === "") return;
