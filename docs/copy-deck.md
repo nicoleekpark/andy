@@ -13,7 +13,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-576 strings, 13 with a planned change.
+580 strings, 13 with a planned change.
 
 ## Sign-in
 
@@ -472,16 +472,16 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Andy couldn't finish deleting your account. Try again, and nothing already removed will come back. | server error | `convex/account.ts:120` |  |
 | Andy can't delete accounts right now. Nothing was deleted. Try again shortly. | server error | `convex/account.ts:135` |  |
 | Your notes and people are deleted, but Andy couldn't finish removing your sign-in. Try again. | server error | `convex/account.ts:163` |  |
+| Andy needs your go-ahead before it reads anything. You can give it in Settings. | server error | `convex/aiPermission.ts:37` |  |
 | Andy couldn't put that into words. Try asking it differently. | server error | `convex/answer.ts:70` |  |
-| Andy can't reach Claude right now. This one's on us — try again shortly. | server error | `convex/claude.ts:81` |  |
-| Andy is taking a short break. Try again in a little while. | server error | `convex/claude.ts:110` |  |
-| Andy is thinking about too many things at once. Try again in a moment. | server error | `convex/claude.ts:120` |  |
-| Andy couldn't reach Claude right now. Try again in a moment. | server error | `convex/claude.ts:129` |  |
-| Andy couldn't make sense of that one. Try again, or type it in instead. | server error | `convex/claude.ts:134` |  |
-| Andy couldn't process that one. Try again, or type it in instead. | server error | `convex/claude.ts:143` |  |
-| That one was long and Andy lost the thread. Try splitting it into two. | server error | `convex/claude.ts:152` |  |
+| Andy can't reach Claude right now. This one's on us — try again shortly. | server error | `convex/claude.ts:82` |  |
+| Andy is thinking about too many things at once. Try again in a moment. | server error | `convex/claude.ts:121` |  |
+| Andy couldn't reach Claude right now. Try again in a moment. | server error | `convex/claude.ts:130` |  |
+| Andy couldn't make sense of that one. Try again, or type it in instead. | server error | `convex/claude.ts:135` |  |
+| Andy couldn't process that one. Try again, or type it in instead. | server error | `convex/claude.ts:144` |  |
+| That one was long and Andy lost the thread. Try splitting it into two. | server error | `convex/claude.ts:153` |  |
 | Andy couldn't put that into words. Try again in a moment. | server error | `convex/email.ts:124` |  |
-| Andy couldn't index that note for search. | server error | `convex/embeddings.ts:121` |  |
+| Andy couldn't index that note for search. | server error | `convex/embeddings.ts:122` |  |
 | There's nothing to save yet — try recording again. | server error | `convex/extraction.ts:88` |  |
 | That note is longer than Andy can take in one go. Try splitting it into two. | server error | `convex/extraction.ts:99` |  |
 | Andy couldn't tell who that note was about. Try recording it again. | server error | `convex/extraction.ts:110` |  |
@@ -512,12 +512,16 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | That is more tags than Andy can keep on one person. | server error | `convex/profiles.ts:310` |  |
 | That's longer than a tag. Try a shorter one. | server error | `convex/profiles.ts:313` |  |
 | That's longer than a relationship. Try a shorter one. | server error | `convex/profiles.ts:326` |  |
+| Andy is taking a short break. Try again in a little while. | server error | `convex/spendLimit.ts:7` |  |
 | Your account isn't set up yet. Sign in again. | server error | `convex/users.ts:30` |  |
+| That's too long for Andy to read at once. | server error | `convex/writeTo.ts:88` |  |
+| Edit the text above, or tell Andy what to change. | server error | `convex/writeTo.ts:89` |  |
+| That's the most Andy can do in one go. Copy it, or close and start again. | server error | `convex/writeTo.ts:90` |  |
 | Andy couldn't write that just now. Your text is still here. Try again. | server error | `convex/writeTo.ts:125` |  |
 | Write something first. | server error | `convex/writeTo.ts:158` |  |
-| Andy only writes to people. | server error | `convex/writeTo.ts:183` |  |
-| That screenshot didn't come through. Try again. | server error | `convex/writeTo.ts:248` |  |
-| That screenshot is too large for Andy to read. Try another. | server error | `convex/writeTo.ts:251` |  |
+| Andy only writes to people. | server error | `convex/writeTo.ts:185` |  |
+| That screenshot didn't come through. Try again. | server error | `convex/writeTo.ts:250` |  |
+| That screenshot is too large for Andy to read. Try another. | server error | `convex/writeTo.ts:253` |  |
 
 ## Other
 
@@ -601,48 +605,48 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Andy is writing… | text | `src/components/write-to.tsx:129` |  |
 | That's the most Andy can do in one go. Copy it, or close and start again. | text | `src/components/write-to.tsx:130` |  |
 | Edit the text above, or tell Andy what to change. | text | `src/components/write-to.tsx:131` |  |
-| Keep writing | button | `src/components/write-to.tsx:275` |  |
-| Close | button | `src/components/write-to.tsx:276` |  |
-| Asking Andy needs a connection. | text | `src/components/write-to.tsx:550` |  |
-| Shorten the text to ask Andy. | text | `src/components/write-to.tsx:553` |  |
-| Write something first. | text | `src/components/write-to.tsx:556` |  |
-| That's the most Andy can do in one go. | text | `src/components/write-to.tsx:562` |  |
-| That's too long for Andy to read at once. Shorten it by {…} characters to ask. | button | `src/components/write-to.tsx:575` |  |
-| Shorten this by {…} characters. | button | `src/components/write-to.tsx:594` |  |
-| Check: {…} | button | `src/components/write-to.tsx:600` |  |
-| Andy is writing | VoiceOver | `src/components/write-to.tsx:619` |  |
-| Ask Andy | VoiceOver | `src/components/write-to.tsx:624` |  |
-| Ask | text | `src/components/write-to.tsx:635` |  |
-| Reading {…}'s message… | text | `src/components/write-to.tsx:686` |  |
-| Write to {…} | text | `src/components/write-to.tsx:733` |  |
-| {…}wrote | text | `src/components/write-to.tsx:758` |  |
-| Remove {…}'s message | VoiceOver | `src/components/write-to.tsx:763` |  |
-| {…} wrote: {…} | VoiceOver | `src/components/write-to.tsx:778` |  |
-| Double-tap to fix a word. | VoiceOver | `src/components/write-to.tsx:779` |  |
-| What to write to {…} | VoiceOver | `src/components/write-to.tsx:790` |  |
-| Write what you want to say to {…}, or tell Andy what to write, or both. | placeholder | `src/components/write-to.tsx:792` |  |
-| Replying to a message from another app? Add a screenshot of it. | placeholder | `src/components/write-to.tsx:793` |  |
-| e.g. Do you want to hang out and talk about our new product? Make it sound casual but still professional. | placeholder | `src/components/write-to.tsx:794` |  |
-| Add a screenshot | VoiceOver | `src/components/write-to.tsx:807` |  |
-| Andy reads their message from it. The picture isn't kept. | VoiceOver | `src/components/write-to.tsx:810` |  |
-| Reading a screenshot needs a connection. | VoiceOver | `src/components/write-to.tsx:811` |  |
-| Photo | text | `src/components/write-to.tsx:822` |  |
-| Edited | text | `src/components/write-to.tsx:837` |  |
-| Copy the message | VoiceOver | `src/components/write-to.tsx:844` |  |
-| The box is empty. | VoiceOver | `src/components/write-to.tsx:845` |  |
-| Copied | text | `src/components/write-to.tsx:852` |  |
-| Copy | text | `src/components/write-to.tsx:857` |  |
-| Message to {…}, edited | VoiceOver | `src/components/write-to.tsx:862` |  |
-| Message to {…} | VoiceOver | `src/components/write-to.tsx:862` |  |
-| Previous version | VoiceOver | `src/components/write-to.tsx:874` |  |
-| {…}of {…} | text | `src/components/write-to.tsx:881` |  |
-| Version {…} of {…} | VoiceOver | `src/components/write-to.tsx:881` |  |
-| Next version | VoiceOver | `src/components/write-to.tsx:886` |  |
-| Anything else for Andy? Optional | VoiceOver | `src/components/write-to.tsx:904` |  |
-| Anything else? (optional) e.g. Warmer but simpler. | placeholder | `src/components/write-to.tsx:905` |  |
-| Open Messages | VoiceOver | `src/components/write-to.tsx:918` |  |
-| Opens Messages with this text. You choose who it goes to and send it. | VoiceOver | `src/components/write-to.tsx:922` |  |
-| Open Messages | text | `src/components/write-to.tsx:929` |  |
+| Keep writing | button | `src/components/write-to.tsx:288` |  |
+| Close | button | `src/components/write-to.tsx:289` |  |
+| Asking Andy needs a connection. | text | `src/components/write-to.tsx:565` |  |
+| Shorten the text to ask Andy. | text | `src/components/write-to.tsx:568` |  |
+| Write something first. | text | `src/components/write-to.tsx:571` |  |
+| That's the most Andy can do in one go. | text | `src/components/write-to.tsx:577` |  |
+| That's too long for Andy to read at once. Shorten it by {…} characters to ask. | button | `src/components/write-to.tsx:591` |  |
+| Shorten this by {…} characters. | button | `src/components/write-to.tsx:610` |  |
+| Check: {…} | button | `src/components/write-to.tsx:616` |  |
+| Andy is writing | VoiceOver | `src/components/write-to.tsx:635` |  |
+| Ask Andy | VoiceOver | `src/components/write-to.tsx:640` |  |
+| Ask | text | `src/components/write-to.tsx:651` |  |
+| Reading {…}'s message… | text | `src/components/write-to.tsx:702` |  |
+| Write to {…} | text | `src/components/write-to.tsx:749` |  |
+| {…}wrote | text | `src/components/write-to.tsx:774` |  |
+| Remove {…}'s message | VoiceOver | `src/components/write-to.tsx:779` |  |
+| {…} wrote: {…} | VoiceOver | `src/components/write-to.tsx:794` |  |
+| Double-tap to fix a word. | VoiceOver | `src/components/write-to.tsx:795` |  |
+| What to write to {…} | VoiceOver | `src/components/write-to.tsx:806` |  |
+| Write what you want to say to {…}, or tell Andy what to write, or both. | placeholder | `src/components/write-to.tsx:808` |  |
+| Replying to a message from another app? Add a screenshot of it. | placeholder | `src/components/write-to.tsx:809` |  |
+| e.g. Do you want to hang out and talk about our new product? Make it sound casual but still professional. | placeholder | `src/components/write-to.tsx:810` |  |
+| Add a screenshot | VoiceOver | `src/components/write-to.tsx:823` |  |
+| Andy reads their message from it. The picture isn't kept. | VoiceOver | `src/components/write-to.tsx:826` |  |
+| Reading a screenshot needs a connection. | VoiceOver | `src/components/write-to.tsx:827` |  |
+| Photo | text | `src/components/write-to.tsx:838` |  |
+| Edited | text | `src/components/write-to.tsx:853` |  |
+| Copy the message | VoiceOver | `src/components/write-to.tsx:860` |  |
+| The box is empty. | VoiceOver | `src/components/write-to.tsx:861` |  |
+| Copied | text | `src/components/write-to.tsx:868` |  |
+| Copy | text | `src/components/write-to.tsx:873` |  |
+| Message to {…}, edited | VoiceOver | `src/components/write-to.tsx:878` |  |
+| Message to {…} | VoiceOver | `src/components/write-to.tsx:878` |  |
+| Previous version | VoiceOver | `src/components/write-to.tsx:890` |  |
+| {…}of {…} | text | `src/components/write-to.tsx:897` |  |
+| Version {…} of {…} | VoiceOver | `src/components/write-to.tsx:897` |  |
+| Next version | VoiceOver | `src/components/write-to.tsx:902` |  |
+| Anything else for Andy? Optional | VoiceOver | `src/components/write-to.tsx:920` |  |
+| Anything else? (optional) e.g. Warmer but simpler. | placeholder | `src/components/write-to.tsx:921` |  |
+| Open Messages | VoiceOver | `src/components/write-to.tsx:934` |  |
+| Opens Messages with this text. You choose who it goes to and send it. | VoiceOver | `src/components/write-to.tsx:938` |  |
+| Open Messages | text | `src/components/write-to.tsx:945` |  |
 | What the card says | text | `src/lib/note-source.ts:27` |  |
 | What the card said | text | `src/lib/note-source.ts:27` |  |
 | What the photo says | text | `src/lib/note-source.ts:29` |  |
