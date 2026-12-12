@@ -474,15 +474,14 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Your notes and people are deleted, but Andy couldn't finish removing your sign-in. Try again. | server error | `convex/account.ts:163` |  |
 | Andy needs your go-ahead before it reads anything. You can give it in Settings. | server error | `convex/aiPermission.ts:37` |  |
 | Andy couldn't put that into words. Try asking it differently. | server error | `convex/answer.ts:70` |  |
-| Andy can't reach Claude right now. This one's on us — try again shortly. | server error | `convex/claude.ts:81` |  |
-| Andy is taking a short break. Try again in a little while. | server error | `convex/claude.ts:110` |  |
-| Andy is thinking about too many things at once. Try again in a moment. | server error | `convex/claude.ts:120` |  |
-| Andy couldn't reach Claude right now. Try again in a moment. | server error | `convex/claude.ts:129` |  |
-| Andy couldn't make sense of that one. Try again, or type it in instead. | server error | `convex/claude.ts:134` |  |
-| Andy couldn't process that one. Try again, or type it in instead. | server error | `convex/claude.ts:143` |  |
-| That one was long and Andy lost the thread. Try splitting it into two. | server error | `convex/claude.ts:152` |  |
+| Andy can't reach Claude right now. This one's on us — try again shortly. | server error | `convex/claude.ts:82` |  |
+| Andy is thinking about too many things at once. Try again in a moment. | server error | `convex/claude.ts:121` |  |
+| Andy couldn't reach Claude right now. Try again in a moment. | server error | `convex/claude.ts:130` |  |
+| Andy couldn't make sense of that one. Try again, or type it in instead. | server error | `convex/claude.ts:135` |  |
+| Andy couldn't process that one. Try again, or type it in instead. | server error | `convex/claude.ts:144` |  |
+| That one was long and Andy lost the thread. Try splitting it into two. | server error | `convex/claude.ts:153` |  |
 | Andy couldn't put that into words. Try again in a moment. | server error | `convex/email.ts:124` |  |
-| Andy couldn't index that note for search. | server error | `convex/embeddings.ts:121` |  |
+| Andy couldn't index that note for search. | server error | `convex/embeddings.ts:122` |  |
 | There's nothing to save yet — try recording again. | server error | `convex/extraction.ts:88` |  |
 | That note is longer than Andy can take in one go. Try splitting it into two. | server error | `convex/extraction.ts:99` |  |
 | Andy couldn't tell who that note was about. Try recording it again. | server error | `convex/extraction.ts:110` |  |
@@ -513,6 +512,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | That is more tags than Andy can keep on one person. | server error | `convex/profiles.ts:310` |  |
 | That's longer than a tag. Try a shorter one. | server error | `convex/profiles.ts:313` |  |
 | That's longer than a relationship. Try a shorter one. | server error | `convex/profiles.ts:326` |  |
+| Andy is taking a short break. Try again in a little while. | server error | `convex/spendLimit.ts:7` |  |
 | Your account isn't set up yet. Sign in again. | server error | `convex/users.ts:30` |  |
 | That's too long for Andy to read at once. | server error | `convex/writeTo.ts:88` |  |
 | Edit the text above, or tell Andy what to change. | server error | `convex/writeTo.ts:89` |  |
