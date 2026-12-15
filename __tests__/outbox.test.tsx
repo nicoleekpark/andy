@@ -260,6 +260,9 @@ describe("outbox in the app", () => {
     const cancel = remindersPending();
     fs().__folders.add("file:///caches/ImagePicker");
     files().set("file:///caches/ImagePicker/card.jpg", "jpeg bytes");
+    // Andy's own camera: the frame it takes, and the copy made small to read.
+    files().set("file:///caches/Camera/frame.jpg", "jpeg bytes");
+    files().set("file:///caches/ImageManipulator/small.jpg", "jpeg bytes");
     spyOnConfirm().mockImplementation((_title, _message, buttons) => {
       buttons?.find((b) => b.text === "Sign out")?.onPress?.();
     });
@@ -282,6 +285,8 @@ describe("outbox in the app", () => {
     // image cache go too.
     expect(fs().__folders.has("file:///caches/ImagePicker")).toBe(false);
     expect(files().has("file:///caches/ImagePicker/card.jpg")).toBe(false);
+    expect(files().has("file:///caches/Camera/frame.jpg")).toBe(false);
+    expect(files().has("file:///caches/ImageManipulator/small.jpg")).toBe(false);
     expect(Image.clearDiskCache).toHaveBeenCalled();
     expect(Image.clearMemoryCache).toHaveBeenCalled();
   });

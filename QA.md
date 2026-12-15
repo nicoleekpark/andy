@@ -222,6 +222,8 @@ live here rather than in §7 because that is the screen they happen on.
 | 9.6 | Photograph a blank wall | *"Andy couldn't find any words in this photo. Try again closer, with more light."* and a green **Retake** — nothing saved | ⬜ |
 | 9.7 | From someone's page, Add a note → Photo | The name is theirs, fixed (not a field) | ⬜ |
 | 9.8 | Camera refused in Settings, then Take a photo | *"Andy needs the camera to take a photo. Turn it on in Settings, or choose a photo instead."* | ⬜ |
+| 9.9 | Take a card with Andy's camera, wait for the words, then check the app's files (Xcode → Devices → Andy's container; simulator: `open "$(xcrun simctl get_app_container booted com.houseofhuynh.andy data)/Library/Caches"`) | `Caches/Camera` holds no picture. `Caches/ImageManipulator` holds one small copy (the one on the review screen) | ⬜ |
+| 9.10 | After 9.9, Settings → Sign out, then check the same folders | `Camera`, `ImageManipulator` and `ImagePicker` are gone or empty. The iPhone's Photos app never had the card | ⬜ |
 
 ## 10. Edges — where new bugs usually are
 

@@ -1,10 +1,21 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
+import { File } from "expo-file-system";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useRef, useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, radius, size, space, textSize } from "@/constants/theme";
 import { shrinkForReading } from "@/lib/photo-size";
+
+/** Delete a camera frame. A failure leaves it in `Caches/Camera`, which sign-out clears. */
+function forgetFrame(uri: string): void {
+  try {
+    const frame = new File(uri);
+    if (frame.exists) frame.delete();
+  } catch {
+    // See above.
+  }
+}
 
 /**
  * Andy's own camera, the Photo door (`capture-doors.md`, Final choice: the
@@ -55,7 +66,13 @@ export function PhotoCamera({
     setFailed(false);
     try {
       const picture = await camera.current.takePictureAsync({ quality: 1, exif: false });
-      onPicture(await shrinkForReading(picture.uri, picture.width, picture.height));
+      try {
+        onPicture(await shrinkForReading(picture.uri, picture.width, picture.height));
+      } finally {
+        // The full frame is never shown or read again: only the small copy
+        // goes on (sign-out clears that one's folder). Not kept, as promised.
+        forgetFrame(picture.uri);
+      }
     } catch {
       setFailed(true);
     } finally {
