@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Redirect, Stack, router } from "expo-router";
 import { useAuth } from "@clerk/expo";
-import { useAction, useConvexAuth, useMutation } from "convex/react";
+import { useAction, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Connecting } from "@/components/connecting";
 import { ConfirmHost, ConfirmProvider } from "@/components/confirm-dialog";
@@ -92,8 +92,23 @@ export default function AppLayout() {
     const timer = setTimeout(() => setGraceOver(true), RECONNECT_GRACE_MS);
     return () => clearTimeout(timer);
   }, [admittedOffline, offline, isAuthenticated]);
+  // A first sign-in has no users row until `ensureUser` below makes one, and
+  // every screen's query refuses until then ("Your account isn't set up yet")
+  // — an error thrown in render, which closes a release build. Every sign-in
+  // is a first one after a move to a new Clerk instance (build 7, 2026-12-14:
+  // it closed on the first launch). So the screens wait for the row. Once
+  // seen it stays seen, like `confirmed`; a session already let in offline is
+  // not taken back while the row loads.
+  const user = useQuery(api.users.current, isAuthenticated ? {} : "skip");
+  const [hasUser, setHasUser] = useState(false);
+  if (user != null && !hasUser) {
+    setHasUser(true);
+  }
+  const waitingForUser = isAuthenticated && !hasUser && !(admittedOffline && !graceOver);
+
   const inApp =
     isSignedIn === true &&
+    !waitingForUser &&
     (isAuthenticated || confirmed || offline || (admittedOffline && !graceOver));
 
   const ensureUser = useMutation(api.users.ensureUser);
@@ -110,9 +125,10 @@ export default function AppLayout() {
   // idempotent, so running it on every authenticated mount is safe.
   useEffect(() => {
     if (isAuthenticated) {
-      // Swallowed on purpose: a failure here is recoverable on the next open,
-      // and there is nothing useful to show the user mid-launch. Without the
-      // catch it would be an unhandled rejection instead.
+      // Swallowed on purpose: without the catch it would be an unhandled
+      // rejection. A first sign-in that fails here waits on <Connecting />
+      // (`waitingForUser`), whose Try again remounts this layout and so runs
+      // it again; an account that already has its row goes on as before.
       // Then Apple's code from this sign-in, if one is waiting: the server
       // keeps the refresh token it buys, so deleting the account can revoke it
       // (`apple-sign-in.ts`). After ensureUser, because the token is kept

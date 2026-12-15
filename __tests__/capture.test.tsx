@@ -14,7 +14,7 @@ import { renderRouter } from "expo-router/testing-library";
 import * as native from "@/lib/native";
 import { api } from "@convex/_generated/api";
 import type { Draft } from "@convex/extractionPrompt";
-import { answerByName, given, nameOf, quietCall } from "../test-support/convex-mocks";
+import { answerByName, answerEverything, given, nameOf, quietCall } from "../test-support/convex-mocks";
 import { ConvexError } from "convex/values";
 import { scrollViewAround, scrollsAboveKeyboard } from "../test-support/keyboard";
 import { answerDialog, pressConfirmButton, spyOnConfirm } from "../test-support/dialog";
@@ -2629,7 +2629,7 @@ describe("capture screen review step", () => {
   });
 
   test("should refuse to record until it knows who the note is about", async () => {
-    (useQuery as jest.Mock).mockReturnValue(undefined);
+    answerEverything(useQuery, undefined);
     captureListeners();
 
     const result = renderRouter("src/app", {
@@ -2645,7 +2645,7 @@ describe("capture screen review step", () => {
   });
 
   test("should say so and stay unrecordable when the route names nobody", async () => {
-    (useQuery as jest.Mock).mockReturnValue(null);
+    answerEverything(useQuery, null);
     captureListeners();
 
     const result = renderRouter("src/app", {

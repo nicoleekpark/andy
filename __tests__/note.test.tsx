@@ -3,7 +3,7 @@ import { useMutation, useQuery } from "convex/react";
 import { getFunctionName } from "convex/server";
 import { router } from "expo-router";
 import { renderRouter } from "expo-router/testing-library";
-import { answerByName, given, quietCall } from "../test-support/convex-mocks";
+import { answerByName, answerEverything, SIGNED_UP_USER, given, quietCall } from "../test-support/convex-mocks";
 import { ConvexError } from "convex/values";
 import { scrollsAboveKeyboard } from "../test-support/keyboard";
 import { answerDialog } from "../test-support/dialog";
@@ -108,7 +108,11 @@ describe("note screen", () => {
   test("should come back to reading the note after saving an edit started there", async () => {
     // Only the note answers; search's own name lookup stays quiet.
     (useQuery as jest.Mock).mockImplementation((reference: unknown) =>
-      getFunctionName(reference as never) === "notes:byId" ? savedNote() : undefined,
+      getFunctionName(reference as never) === "notes:byId"
+        ? savedNote()
+        : getFunctionName(reference as never) === "users:current"
+          ? SIGNED_UP_USER
+          : undefined,
     );
     const updateNote = jest.fn(async () => null);
     mockUpdateNote(updateNote);
@@ -168,7 +172,7 @@ describe("note screen", () => {
   });
 
   test("should show a not-found line when the id names nothing of the caller's", async () => {
-    (useQuery as jest.Mock).mockReturnValue(null);
+    answerEverything(useQuery, null);
 
     const result = renderRouter("src/app", { initialUrl: "/note/nope" });
     await result;
@@ -289,7 +293,7 @@ describe("note screen", () => {
   });
 
   test("should keep the user on the screen with the message when saving fails", async () => {
-    (useQuery as jest.Mock).mockReturnValue(savedNote());
+    answerEverything(useQuery, savedNote());
     mockUpdateNote(
       jest.fn(async () => {
         // Not written for a person: a dropped connection, a server fault.
@@ -315,7 +319,7 @@ describe("note screen", () => {
   });
 
   test("should say so rather than show an empty gap when a note has no facts", async () => {
-    (useQuery as jest.Mock).mockReturnValue(
+    answerEverything(useQuery, 
       savedNote({ keyFacts: undefined, source: "manual" }),
     );
 
@@ -400,7 +404,11 @@ describe("note screen", () => {
     // What is stored follows the save, so the second Edit shows three facts.
     let stored = savedNote();
     (useQuery as jest.Mock).mockImplementation((reference: unknown) =>
-      getFunctionName(reference as never) === "notes:byId" ? stored : undefined,
+      getFunctionName(reference as never) === "notes:byId"
+        ? stored
+        : getFunctionName(reference as never) === "users:current"
+          ? SIGNED_UP_USER
+          : undefined,
     );
     mockUpdateNote(
       jest.fn(async (args: { noteId: string; keyFacts: string[] }) => {

@@ -3,7 +3,7 @@ import { useAction, useConvexConnectionState, useQuery } from "convex/react";
 import { StyleSheet } from "react-native";
 import { renderRouter } from "expo-router/testing-library";
 import { api } from "@convex/_generated/api";
-import { answerByName, nameOf } from "../test-support/convex-mocks";
+import { answerByName, nameOf, SIGNED_UP_USER } from "../test-support/convex-mocks";
 
 /**
  * Home's bottom bar (`home-actions.md`, Final choice: S1, V-NOTCHED): a field
@@ -47,6 +47,7 @@ function server(found: unknown = PRIYA_FOUND) {
     if (name === nameOf(api.profiles.people)) return [person("p-nina", "Nina"), person("p-priya", "Priya")];
     // Like Convex: a skipped query answers nothing.
     if (name === nameOf(api.people.search)) return args === "skip" ? undefined : found;
+    if (name === "users:current") return SIGNED_UP_USER;
     return undefined;
   });
 }

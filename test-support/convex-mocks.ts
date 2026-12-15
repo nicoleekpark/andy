@@ -7,6 +7,9 @@ import { getFunctionName } from "convex/server";
  * to land.
  */
 
+/** What `users.current` returns for someone whose account exists. */
+export const SIGNED_UP_USER = { _id: "user_a_row", tokenIdentifier: "issuer|user_a" };
+
 /**
  * The name Convex gives a function reference, for example "notes:byId".
  *
@@ -37,12 +40,25 @@ export function answerByName(
   answers: Record<string, unknown>,
   otherwise: () => unknown = () => undefined,
 ): void {
+  // `(app)/_layout.tsx` keeps the screens behind <Connecting /> until
+  // `users.current` has a row (a first sign-in has none until `ensureUser`
+  // runs). A test about a screen is about someone already signed up, so that
+  // is the default; a test about the wait lists `users:current` itself.
+  const withUser: Record<string, unknown> = { "users:current": SIGNED_UP_USER, ...answers };
   (hook as jest.Mock).mockImplementation((reference: unknown) => {
     const name = nameOf(reference);
-    return Object.prototype.hasOwnProperty.call(answers, name)
-      ? answers[name]
+    return Object.prototype.hasOwnProperty.call(withUser, name)
+      ? withUser[name]
       : otherwise();
   });
+}
+
+/**
+ * Every query answers `value`, except `users.current`, which answers a row —
+ * the screens do not mount without it (see `answerByName`).
+ */
+export function answerEverything(hook: unknown, value: unknown): void {
+  answerByName(hook, {}, () => value);
 }
 
 /** A mutation or action nobody in the test is watching. */
