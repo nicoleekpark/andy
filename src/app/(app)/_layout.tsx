@@ -97,19 +97,37 @@ export default function AppLayout() {
   // — an error thrown in render, which closes a release build. Every sign-in
   // is a first one after a move to a new Clerk instance (build 7, 2026-12-14:
   // it closed on the first launch). So the screens wait for the row. Once
-  // seen it stays seen, like `confirmed`; a session already let in offline is
-  // not taken back while the row loads.
+  // seen, a row merely loading again (a reconnect) keeps them up, like
+  // `confirmed`; a session already let in offline is not taken back while the
+  // row loads. But the server answering "no row" always takes them down: that
+  // is the row gone, as Delete account does before its sign-out lands (build 8
+  // closed there). Not a cue to run `ensureUser` again — that would bring a
+  // deleted account back.
   const user = useQuery(api.users.current, isAuthenticated ? {} : "skip");
   const [hasUser, setHasUser] = useState(false);
   if (user != null && !hasUser) {
     setHasUser(true);
   }
-  const waitingForUser = isAuthenticated && !hasUser && !(admittedOffline && !graceOver);
+  const waitingForUser =
+    isAuthenticated && (user === null || (!hasUser && !(admittedOffline && !graceOver)));
 
   const inApp =
     isSignedIn === true &&
     !waitingForUser &&
     (isAuthenticated || confirmed || offline || (admittedOffline && !graceOver));
+
+  // A row seen and then gone is a deleted account: only Delete account removes
+  // it. Its own sign-out normally follows, but if anything after the deletion
+  // fails (Clerk's half), Settings — and its error line — is already gone, and
+  // <Connecting />'s Try again would run `ensureUser` and hand the person an
+  // empty account in place of the one they deleted. So the sign-out happens
+  // here too; the person chose it by deleting.
+  const accountGone = hasUser && user === null;
+  useEffect(() => {
+    if (!accountGone) return;
+    forgetOnThisPhone();
+    void signOut().catch(() => {});
+  }, [accountGone, signOut]);
 
   const ensureUser = useMutation(api.users.ensureUser);
   const rememberAppleSignIn = useAction(api.appleSignIn.rememberAppleSignIn);
