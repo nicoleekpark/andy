@@ -53,7 +53,7 @@ export function AiSection() {
       <Text style={sectionStyles.label} accessibilityRole="header">
         What Andy sends
       </Text>
-      <Text style={sectionStyles.status}>
+      <Text style={sectionStyles.note}>
         To read your notes and find them again, Andy sends what you write, and photos you choose,
         to Anthropic (Claude) and OpenAI — only to do this for you. They don&apos;t train on it.
       </Text>

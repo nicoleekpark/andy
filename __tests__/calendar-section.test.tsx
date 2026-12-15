@@ -1,4 +1,5 @@
-import { Linking } from "react-native";
+import { Linking, StyleSheet } from "react-native";
+import { fonts } from "../src/constants/theme";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { CalendarSection } from "../src/components/calendar-section";
 import { calendarSetting, setCalendarSetting } from "../src/lib/calendar-setting";
@@ -148,4 +149,24 @@ test("should not show the reminder row while the calendar is off", async () => {
   await shown();
 
   expect(screen.queryByTestId("reminders-row")).toBeNull();
+});
+
+// settings-hierarchy.md, A: the state is the heaviest text in a section, and
+// the note that explains it is not — the owner could not tell them apart
+// when both were one weight (build 7).
+test("should set the state line apart from the note that explains it", async () => {
+  permissions("undetermined", "undetermined");
+  await shown();
+  const note = StyleSheet.flatten(screen.getByText(/nothing leaves it, and nothing is added/).props.style);
+  expect(note.fontWeight).toBeUndefined();
+
+  permissions("granted", "undetermined");
+  await render(<CalendarSection />);
+  await waitFor(() => expect(screen.getByText("On — Andy reads your calendar on this phone.")).toBeTruthy());
+  const state = StyleSheet.flatten(screen.getByText("On — Andy reads your calendar on this phone.").props.style);
+  const offer = StyleSheet.flatten(screen.getByText(/Andy can remind you 10 minutes before/).props.style);
+  expect(state.fontWeight).toBe("600");
+  expect(offer.fontWeight).toBeUndefined();
+  const header = StyleSheet.flatten(screen.getAllByText("Calendar")[0].props.style);
+  expect(header.fontFamily).toBe(fonts.displayMedium);
 });
