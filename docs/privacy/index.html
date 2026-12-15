@@ -3,13 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!--
-  PUBLISH GATE (code review 2026-10-14): do not enable GitHub Pages for this
-  page until build 6 is on every tester's phone and the production
-  `aiPermission` featureFlags row is deleted. Before then "asking before AI
-  reads anything" is not yet true in production, and build 4 still matches
-  calendar names on the server. A promise is added after the code keeps it.
--->
 <title>Andy Privacy Policy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +50,7 @@
   <header>
     <p class="eyebrow">Andy for iPhone</p>
     <h1>Privacy Policy</h1>
-    <p class="dates">Effective <span class="todo">[date of publication]</span> · Last updated <span class="todo">[date]</span></p>
+    <p class="dates">Effective December 14, 2026 · Last updated December 14, 2026</p>
   </header>
 
   <section class="promises">
@@ -88,7 +81,7 @@
   <h2>What Andy keeps, and why</h2>
 
   <h3>Your account</h3>
-  <p>You sign in with Apple. We receive the name and email address Apple shares with us, which may be a private relay address if you choose to hide your email. We use them to identify your account and keep your notes separate from everyone else's.</p>
+  <p>You sign in with Apple. We receive the name and email address Apple shares with us, which may be a private relay address if you choose to hide your email. We use them to identify your account and keep your notes separate from everyone else's. Apple also gives Andy a token for your sign-in, which we keep so that deleting your account can end Andy's access to it.</p>
 
   <h3>Your notes</h3>
   <p>When you record or type a note, Andy stores its text and what it pulls out of it: the names of the people or animals it is about, how you know them, when you first met, facts you want to remember, tags, and short quotes about anyone else the note mentions. You can review and change all of this before a note is saved, and edit it afterwards.</p>
@@ -121,11 +114,11 @@
         <tr><td>Clerk</td><td>Handles sign-in</td><td>Your name, email address and sign-in details</td></tr>
         <tr><td>Anthropic (Claude)</td><td>Reads notes, and the words on photos you add, to organise them; writes answers to your questions and follow-up drafts</td><td>The note or photo being read; the notes relevant to a question you ask; for a follow-up, what you write or paste, a screenshot you add (to read the message on it), and the saved details of your newest notes about that person</td></tr>
         <tr><td>OpenAI</td><td>Turns note text into search data, so you can find notes by meaning</td><td>The text of each note</td></tr>
-        <tr><td>Apple</td><td>Sign in with Apple; speech recognition when it cannot run on your iPhone</td><td>Your sign-in; your speech in that case</td></tr>
+        <tr><td>Apple</td><td>Sign in with Apple; speech recognition when it cannot run on your iPhone</td><td>Your sign-in, and the request to end it when you delete your account; your speech in that case</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Under their terms for API customers, Anthropic and OpenAI do not use what Andy sends them to train their models. They delete it within 30 days, except where they must keep it longer to investigate misuse of their service or by law. We share data only with providers whose terms limit them to using it to provide their service to us and require them to protect it at least as well as this policy does.</p>
+  <p>Under their terms for API customers, Anthropic and OpenAI do not use what Andy sends them to train their models. They delete it within 30 days, except where they must keep it longer to investigate misuse of their service or by law. We share data only with providers whose terms limit them to using it to provide their service to us and require them to keep it secure.</p>
 
   <h2>About the people in your notes</h2>
   <p>Andy exists to help you remember what people chose to tell you — a private notebook, so next time you know what to ask about. The people you write about have not agreed to be in Andy, and they cannot see what you write. A good rule: keep notes you would be comfortable with them reading, and leave out sensitive details you don't need. Andy never contacts anyone: follow-up drafts are shown only to you, and nothing is sent unless you copy it, or open it in Messages, and send it yourself. A screenshot you add is read for its words and not kept.</p>
@@ -142,7 +135,7 @@
   <p>Data is encrypted in transit and stored with providers that encrypt it at rest. It is not end-to-end encrypted: Andy's AI features, when you allow them, have to read the text of a note to organise and search it. Access to your account needs your Apple sign-in, and the app can be locked on your iPhone.</p>
 
   <h2>Keeping and deleting your data</h2>
-  <p>Your data is kept until you delete it. You can delete a single note or a whole person at any time. <strong>Settings → Delete account</strong> deletes every person, note and photo in your account, and your sign-in with it. This cannot be undone. Copies held by service providers are removed under their own retention policies.</p>
+  <p>Your data is kept until you delete it. You can delete a single note or a whole person at any time. <strong>Settings → Delete account</strong> deletes every person, note and photo in your account, and your sign-in with it, and tells Apple to end Andy's access to your Apple sign-in. This cannot be undone. Copies held by service providers are removed under their own retention policies.</p>
 
   <h2>Children</h2>
   <p>Andy is not intended for children under 13, and we do not knowingly keep data from them.</p>
