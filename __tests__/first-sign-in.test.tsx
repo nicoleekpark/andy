@@ -1,5 +1,5 @@
 import React from "react";
-import { act, screen } from "@testing-library/react-native";
+import { act, screen, waitFor } from "@testing-library/react-native";
 import { useAuth } from "@clerk/expo";
 import { useConvexAuth, useConvexConnectionState, useMutation, useQuery } from "convex/react";
 import { renderRouter } from "expo-router/testing-library";
@@ -121,9 +121,32 @@ describe("first sign-in", () => {
 
     await act(async () => change({ user: undefined }));
     expect(newNote()).toBeTruthy();
+  });
+
+  // Build 8 closed on Delete account: the users row went, and home's queries
+  // threw "Your account isn't set up yet" before the sign-out landed. The
+  // server saying "no row" is never a reconnect.
+  test("should take the screens away when the server says the users row is gone", async () => {
+    wire(true);
+    change({ user: SIGNED_UP_USER });
+    await renderRouter("src/app", { initialUrl: "/" });
+    expect(newNote()).toBeTruthy();
 
     await act(async () => change({ user: null }));
-    expect(newNote()).toBeTruthy();
+    expect(newNote()).toBeNull();
+    // And signed out, so Try again cannot make the deleted account anew.
+    const { signOut } = (useAuth as jest.Mock)();
+    await waitFor(() => expect(signOut).toHaveBeenCalledTimes(1));
+  });
+
+  test("should not sign out a first sign-in that is still waiting for its row", async () => {
+    wire(true);
+    change({ user: null });
+    await renderRouter("src/app", { initialUrl: "/" });
+
+    expect(newNote()).toBeNull();
+    const { signOut } = (useAuth as jest.Mock)();
+    expect(signOut).not.toHaveBeenCalled();
   });
 
   test("should not hold back a session let in offline while the users row loads after the connection returns", async () => {
