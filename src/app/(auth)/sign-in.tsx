@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import * as AppleAuthentication from "expo-apple-authentication";
-import { useSignInWithApple } from "@clerk/expo/apple";
 import { useAuth } from "@clerk/expo";
 import { NameMark } from "@/components/name-mark";
+import { useAppleSignIn } from "@/lib/apple-sign-in";
 import { forgetOnThisPhone } from "@/lib/on-phone";
 import { colors, fonts, radius, textOpacity } from "@/constants/theme";
 
@@ -26,7 +26,7 @@ import { colors, fonts, radius, textOpacity } from "@/constants/theme";
 export const STUCK_AFTER_MS = 6000;
 
 export default function SignInScreen() {
-  const { startAppleAuthenticationFlow } = useSignInWithApple();
+  const { startAppleAuthenticationFlow } = useAppleSignIn();
   const { isSignedIn, signOut } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,14 +64,14 @@ export default function SignInScreen() {
         // useConvexAuth, and (auth)/_layout redirects out of this group.
         await setActive({ session: createdSessionId });
       }
-      // A null session is deliberately silent. Clerk's hook catches
+      // A null session is deliberately silent. The flow catches
       // ERR_REQUEST_CANCELED itself and resolves with createdSessionId: null
       // rather than throwing, so this is the branch a user who dismissed the
       // Apple sheet actually lands in — and dismissing it is a choice, not a
       // failure to apologise for. The return value can't distinguish that from
       // the flow simply not being ready, and neither warrants an error.
     } catch (err) {
-      // Defensive only: Clerk swallows the cancel code before it reaches here.
+      // Defensive only: the flow swallows the cancel code before it reaches here.
       // Kept so a future version that stops swallowing it can't regress into
       // showing an error for a dismissed sheet.
       if ((err as { code?: string })?.code === "ERR_REQUEST_CANCELED") {

@@ -2,16 +2,25 @@ import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { AccessibilityInfo } from "react-native";
 import { useConvexAuth } from "convex/react";
 import { useAuth } from "@clerk/expo";
-import { useSignInWithApple } from "@clerk/expo/apple";
+import { useAppleSignIn } from "@/lib/apple-sign-in";
 import { renderRouter } from "expo-router/testing-library";
 import { STUCK_AFTER_MS } from "@/app/(auth)/sign-in";
 import { drawn } from "../test-support/drawn";
 import { WRITE_MS } from "@/lib/use-thread-motion";
 
+// Only the hook is replaced; takeAppleCode and the rest stay real.
+jest.mock("@/lib/apple-sign-in", () => ({
+  ...jest.requireActual("@/lib/apple-sign-in"),
+  useAppleSignIn: jest.fn(() => ({
+    startAppleAuthenticationFlow: jest.fn(async () => ({ createdSessionId: null })),
+  })),
+}));
+
 /**
  * src/app/(auth)/sign-in.tsx wires expo-apple-authentication's button to
- * @clerk/expo/apple's useSignInWithApple(). Both are mocked in
- * jest.setup.ts (see that file for why) — every test below overrides
+ * src/lib/apple-sign-in's useAppleSignIn(). The button is mocked in
+ * jest.setup.ts and the hook below (the real flow has its own tests in
+ * apple-sign-in.test.tsx) — every test below overrides
  * startAppleAuthenticationFlow's resolution/rejection to drive the branches
  * the screen actually has: a completed flow, a cancelled sheet, a genuine
  * failure, and a flow that resolves without a session.
@@ -100,7 +109,7 @@ describe("sign-in screen", () => {
 
   test("should call startAppleAuthenticationFlow once when the button is pressed", async () => {
     const startAppleAuthenticationFlow = jest.fn(async () => ({ createdSessionId: null }));
-    (useSignInWithApple as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
+    (useAppleSignIn as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
 
     await renderSignIn();
     await fireEvent.press(screen.getByRole("button", { name: "Continue with Apple" }));
@@ -114,7 +123,7 @@ describe("sign-in screen", () => {
       createdSessionId: "sess_123",
       setActive,
     }));
-    (useSignInWithApple as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
+    (useAppleSignIn as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
 
     await renderSignIn();
     await fireEvent.press(screen.getByRole("button", { name: "Continue with Apple" }));
@@ -127,7 +136,7 @@ describe("sign-in screen", () => {
     // catches ERR_REQUEST_CANCELED itself and *resolves* with a null
     // session rather than rejecting. Dismissing the Apple sheet lands here.
     const startAppleAuthenticationFlow = jest.fn(async () => ({ createdSessionId: null }));
-    (useSignInWithApple as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
+    (useAppleSignIn as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
 
     await renderSignIn();
     await fireEvent.press(screen.getByRole("button", { name: "Continue with Apple" }));
@@ -142,7 +151,7 @@ describe("sign-in screen", () => {
     const startAppleAuthenticationFlow = jest.fn(async () => {
       throw new Error("network down");
     });
-    (useSignInWithApple as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
+    (useAppleSignIn as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
 
     await renderSignIn();
     await fireEvent.press(screen.getByRole("button", { name: "Continue with Apple" }));
@@ -162,7 +171,7 @@ describe("sign-in screen", () => {
     const startAppleAuthenticationFlow = jest.fn(async () => {
       throw { code: "ERR_REQUEST_CANCELED" };
     });
-    (useSignInWithApple as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
+    (useAppleSignIn as jest.Mock).mockReturnValue({ startAppleAuthenticationFlow });
 
     await renderSignIn();
     await fireEvent.press(screen.getByRole("button", { name: "Continue with Apple" }));

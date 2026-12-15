@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Redirect, Stack, router } from "expo-router";
 import { useAuth } from "@clerk/expo";
-import { useConvexAuth, useMutation } from "convex/react";
+import { useAction, useConvexAuth, useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Connecting } from "@/components/connecting";
 import { ConfirmHost, ConfirmProvider } from "@/components/confirm-dialog";
@@ -12,6 +12,7 @@ import { LockedContext } from "@/lib/lock-context";
 import { OutboxProvider } from "@/lib/outbox";
 import { OfflineCopyProvider } from "@/lib/offline-copy";
 import { AiGoAheadProvider } from "@/lib/ai-go-ahead";
+import { takeAppleCode } from "@/lib/apple-sign-in";
 import { PendingProvider } from "@/lib/pending-changes";
 import { useOffline } from "@/lib/connection";
 import { forgetOnThisPhone, outboxStore } from "@/lib/on-phone";
@@ -96,6 +97,7 @@ export default function AppLayout() {
     (isAuthenticated || confirmed || offline || (admittedOffline && !graceOver));
 
   const ensureUser = useMutation(api.users.ensureUser);
+  const rememberAppleSignIn = useAction(api.appleSignIn.rememberAppleSignIn);
   // `inApp`, not unconditionally: `useAppLock`'s effect fires whether or not
   // this component's *render output* was the lock screen, and a signed-out
   // visitor must never see a biometric prompt for a session that doesn't exist
@@ -111,9 +113,18 @@ export default function AppLayout() {
       // Swallowed on purpose: a failure here is recoverable on the next open,
       // and there is nothing useful to show the user mid-launch. Without the
       // catch it would be an unhandled rejection instead.
-      ensureUser({}).catch(() => {});
+      // Then Apple's code from this sign-in, if one is waiting: the server
+      // keeps the refresh token it buys, so deleting the account can revoke it
+      // (`apple-sign-in.ts`). After ensureUser, because the token is kept
+      // against the users row. A failure only means no revocation later.
+      ensureUser({})
+        .then(() => {
+          const authorizationCode = takeAppleCode();
+          if (authorizationCode !== null) return rememberAppleSignIn({ authorizationCode });
+        })
+        .catch(() => {});
     }
-  }, [isAuthenticated, ensureUser]);
+  }, [isAuthenticated, ensureUser, rememberAppleSignIn]);
 
   // The nudge after a meeting ("Anything to remember about Marcus?") opens that person's capture
   // screen — the briefing flow's last step (PROJECT_SCOPE.md). Only once the

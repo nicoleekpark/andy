@@ -84,7 +84,11 @@ export const rememberAppleSignIn = action({
       throw new ConvexError("You're signed out. Sign in to continue.");
     }
     const config = appleConfig();
-    if (config === null) return { kept: false };
+    if (config === null) {
+      // Loud on purpose: unset, every later deletion revokes nothing (5.1.1(v)).
+      console.error("Apple token not kept: the APPLE_* variables are not set");
+      return { kept: false };
+    }
     const code = args.authorizationCode.trim();
     if (code === "" || code.length > MAX_CODE_CHARS) return { kept: false };
 
@@ -105,6 +109,7 @@ export const rememberAppleSignIn = action({
       }
       const body = (await response.json()) as { refresh_token?: unknown };
       if (typeof body.refresh_token !== "string" || body.refresh_token === "") {
+        console.error("Apple token not kept: Apple's answer had no refresh token");
         return { kept: false };
       }
       await ctx.runMutation(internal.appleTokens.keep, { refreshToken: body.refresh_token });
@@ -126,10 +131,18 @@ export const revokeForCurrentUser = internalAction({
   args: {},
   returns: v.object({ revoked: v.boolean() }),
   handler: async (ctx) => {
+    // Each "not revoked" says why in the log: the deletion goes ahead either
+    // way, and the log is the only place a missed revocation shows.
     const config = appleConfig();
-    if (config === null) return { revoked: false };
+    if (config === null) {
+      console.error("Apple token not revoked: the APPLE_* variables are not set");
+      return { revoked: false };
+    }
     const token: string | null = await ctx.runQuery(internal.appleTokens.forCurrentUser, {});
-    if (token === null) return { revoked: false };
+    if (token === null) {
+      console.error("Apple token not revoked: none was kept for this account");
+      return { revoked: false };
+    }
 
     try {
       const response = await fetch(`${APPLE}/auth/revoke`, {
