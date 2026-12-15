@@ -82,7 +82,7 @@ Each screen lists its captured states, then the parts that belong to it (shared 
 
 | Capture | State | 설명 |
 |---|---|---|
-| — | `connecting` | 서버 확인을 기다리는 화면. 처음 1.5초는 실 고리만 (글자 없음), 그다음 "Connecting…" |
+| — | `connecting` | 서버 확인을 기다리는 화면 (첫 로그인이면 계정이 만들어질 때까지도). 처음 1.5초는 실 고리만 (글자 없음), 그다음 "Connecting…" |
 | — | `connecting--slow` | 8초 후 — "Still connecting. Check your internet connection." |
 | — | `connecting--failed` | 20초 후 — 실 없이 "Andy can't reach the server." |
 

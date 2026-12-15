@@ -78,7 +78,7 @@ function online(isWebSocketConnected: boolean) {
 afterEach(() => {
   jest.restoreAllMocks();
   online(true);
-  (useQuery as jest.Mock).mockImplementation(() => undefined);
+  answerByName(useQuery, {});
 });
 
 describe("offline copy store", () => {
