@@ -13,7 +13,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-580 strings, 13 with a planned change.
+578 strings, 13 with a planned change.
 
 ## Sign-in
 
@@ -396,19 +396,17 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 | What a person reads | Kind | Where | Planned change (STYLE.md → Terminology) |
 |---|---|---|---|
-| Andy couldn't delete your account. Check your connection and try again. | message | `src/app/(app)/settings.tsx:40` |  |
-| {…} Andy hasn't read yet | text | `src/app/(app)/settings.tsx:70` |  |
-| {…} made offline and not synced | text | `src/app/(app)/settings.tsx:73` |  |
-| Cancel | button | `src/app/(app)/settings.tsx:81` |  |
-| Sign out | button | `src/app/(app)/settings.tsx:82` |  |
-| Delete account | button | `src/app/(app)/settings.tsx:97` |  |
-| Settings | title | `src/app/(app)/settings.tsx:104` |  |
-| Manage your account. | note | `src/app/(app)/settings.tsx:104` |  |
-| Privacy policy | label | `src/app/(app)/settings.tsx:116` |  |
-| Sign out | text | `src/app/(app)/settings.tsx:129` |  |
-| Delete account | VoiceOver | `src/app/(app)/settings.tsx:137` |  |
-| Deleting your account… | text | `src/app/(app)/settings.tsx:140` |  |
-| Delete account | text | `src/app/(app)/settings.tsx:140` |  |
+| Andy couldn't delete your account. Check your connection and try again. | message | `src/app/(app)/settings.tsx:39` |  |
+| {…} Andy hasn't read yet | text | `src/app/(app)/settings.tsx:69` |  |
+| {…} made offline and not synced | text | `src/app/(app)/settings.tsx:72` |  |
+| Cancel | button | `src/app/(app)/settings.tsx:80` |  |
+| Sign out | button | `src/app/(app)/settings.tsx:81` |  |
+| Delete account | button | `src/app/(app)/settings.tsx:96` |  |
+| Privacy policy | label | `src/app/(app)/settings.tsx:113` |  |
+| Sign out | text | `src/app/(app)/settings.tsx:126` |  |
+| Delete account | VoiceOver | `src/app/(app)/settings.tsx:134` |  |
+| Deleting your account… | text | `src/app/(app)/settings.tsx:137` |  |
+| Delete account | text | `src/app/(app)/settings.tsx:137` |  |
 
 ## App lock
 
@@ -458,11 +456,11 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 | What a person reads | Kind | Where | Planned change (STYLE.md → Terminology) |
 |---|---|---|---|
-| Andy | title | `src/app/(app)/_layout.tsx:212` |  |
-| New note | title | `src/app/(app)/_layout.tsx:213` |  |
-| Advanced search | title | `src/app/(app)/_layout.tsx:214` |  |
-| Settings | title | `src/app/(app)/_layout.tsx:215` |  |
-| Note | title | `src/app/(app)/_layout.tsx:218` |  |
+| Andy | title | `src/app/(app)/_layout.tsx:239` |  |
+| New note | title | `src/app/(app)/_layout.tsx:240` |  |
+| Advanced search | title | `src/app/(app)/_layout.tsx:241` |  |
+| Settings | title | `src/app/(app)/_layout.tsx:242` |  |
+| Note | title | `src/app/(app)/_layout.tsx:245` |  |
 
 ## Server messages
 
@@ -577,16 +575,16 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Came up in | text | `src/components/name-results.tsx:74` |  |
 | Open the note about {…} | VoiceOver | `src/components/name-results.tsx:79` |  |
 | Offline — showing what Andy had at {…}. | text | `src/components/offline-copy-line.tsx:13` |  |
-| Close | VoiceOver | `src/components/photo-camera.tsx:72` |  |
-| Close | text | `src/components/photo-camera.tsx:81` |  |
-| Andy needs the camera to take a photo. Turn it on in Settings, or choose a photo instead. | text | `src/components/photo-camera.tsx:89` |  |
-| Choose a photo instead | VoiceOver | `src/components/photo-camera.tsx:93` |  |
-| Choose a photo instead | text | `src/components/photo-camera.tsx:97` |  |
-| That photo didn't come through. Try again. | text | `src/components/photo-camera.tsx:106` |  |
-| A card, a page of notes, or a screenshot. | text | `src/components/photo-camera.tsx:106` |  |
-| Choose from library | VoiceOver | `src/components/photo-camera.tsx:114` |  |
-| Album | text | `src/components/photo-camera.tsx:123` |  |
-| Take photo | VoiceOver | `src/components/photo-camera.tsx:131` |  |
+| Close | VoiceOver | `src/components/photo-camera.tsx:89` |  |
+| Close | text | `src/components/photo-camera.tsx:98` |  |
+| Andy needs the camera to take a photo. Turn it on in Settings, or choose a photo instead. | text | `src/components/photo-camera.tsx:106` |  |
+| Choose a photo instead | VoiceOver | `src/components/photo-camera.tsx:110` |  |
+| Choose a photo instead | text | `src/components/photo-camera.tsx:114` |  |
+| That photo didn't come through. Try again. | text | `src/components/photo-camera.tsx:123` |  |
+| A card, a page of notes, or a screenshot. | text | `src/components/photo-camera.tsx:123` |  |
+| Choose from library | VoiceOver | `src/components/photo-camera.tsx:131` |  |
+| Album | text | `src/components/photo-camera.tsx:140` |  |
+| Take photo | VoiceOver | `src/components/photo-camera.tsx:148` |  |
 | Remove {…} | VoiceOver | `src/components/removable-line.tsx:35` |  |
 | Remove | text | `src/components/removable-line.tsx:47` |  |
 | Delete {…} | VoiceOver | `src/components/removable-line.tsx:54` |  |

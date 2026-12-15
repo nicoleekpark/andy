@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text } from "react-native";
-import { colors, radius, size, space, textOpacity, textSize } from "@/constants/theme";
+import { colors, fonts, radius, size, space, textOpacity, textSize } from "@/constants/theme";
 
 /**
  * The three button weights of a `settings` section, as
@@ -52,7 +52,13 @@ export function Quiet({ label, onPress }: { label: string; onPress: () => void }
   );
 }
 
-/** A section's frame, header label and status line — the Calendar section's. */
+/**
+ * A section's frame, header, state line and note — one reading order in every
+ * section (`docs/design/decisions/settings-hierarchy.md`, A): the header in
+ * Lora (STYLE.md: section headers), the state ("On", "You've allowed this.")
+ * as the heaviest text, then the note that explains it at body weight. Before,
+ * all three were one ink tone at one size (owner, build 7).
+ */
 export const sectionStyles = StyleSheet.create({
   section: {
     marginHorizontal: space.xl,
@@ -63,11 +69,11 @@ export const sectionStyles = StyleSheet.create({
   },
   label: {
     color: colors.ink,
-    fontSize: textSize.sm,
-    opacity: textOpacity.quiet,
-    textTransform: "uppercase",
+    fontFamily: fonts.displayMedium,
+    fontSize: textSize.xl,
   },
-  status: { color: colors.ink, fontSize: textSize.base },
+  status: { color: colors.ink, fontSize: textSize.lg, fontWeight: "600" },
+  note: { color: colors.ink, fontSize: textSize.base },
 });
 
 const styles = StyleSheet.create({

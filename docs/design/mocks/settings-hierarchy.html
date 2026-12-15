@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>settings hierarchy</title>
+<style>
+/* HTML approximation of a native screen. A design prototype, not production code. */
+:root{
+  --ink:#2A2622; --paper:#E8E6DE; --moss:#5C6B4F; --line:#B8B3A8; --alert:#9F4C3B; --edge:#857E6D;
+  --space-xs:4px; --space-sm:8px; --space-md:12px; --space-lg:16px; --space-xl:24px; --space-xxl:32px;
+  --textSize-sm:13px; --textSize-md:14px; --textSize-base:15px; --textSize-lg:16px; --textSize-xl:17px;
+  --radius-control:10px; --radius-card:16px; --textOpacity-quiet:.7; --touch:44px;
+  --font-display:Lora,Georgia,serif; --font-utility:"IBM Plex Mono",monospace;
+}
+body{margin:0;padding:24px;background:#ddd;font:var(--textSize-base) -apple-system,system-ui,sans-serif;color:var(--ink)}
+.row{display:flex;gap:24px;align-items:flex-start;overflow-x:auto}
+.col h2{font:600 14px system-ui;margin:0 0 8px}
+.phone{width:390px;flex:none;background:var(--paper);padding-bottom:var(--space-xxl);box-sizing:border-box}
+.nav{height:44px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.page{margin:var(--space-xl);font-size:var(--textSize-base)}.page b{display:block;font:600 28px var(--font-display)}
+.sec{margin:0 var(--space-xl);padding:var(--space-xl) 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start}
+.label{font-size:var(--textSize-sm);opacity:var(--textOpacity-quiet);text-transform:uppercase}
+.status{font-size:var(--textSize-base)} .note{font-size:var(--textSize-base)}
+.sec p{margin:0}
+.btn{min-height:var(--touch);display:flex;align-items:center;font-size:var(--textSize-base)}
+.sec-b{color:var(--moss)} .quiet{opacity:var(--textOpacity-quiet)}
+.signout{margin:var(--space-xl) var(--space-xl) var(--space-md);padding:var(--space-md);border:1px solid var(--edge);border-radius:var(--radius-control);text-align:center;color:var(--moss);font-size:var(--textSize-lg)}
+.del{text-align:center;color:var(--alert);padding:var(--space-md);font-size:var(--textSize-lg)}
+/* A: stronger headers + state line */
+.A .label{font:500 var(--textSize-xl) var(--font-display);opacity:1;text-transform:none;letter-spacing:0}
+.A .status{font-size:var(--textSize-lg);font-weight:600}
+.A .page{display:none}
+/* B: cards */
+.B .sec{margin:0 var(--space-xl) var(--space-lg);padding:var(--space-lg);border:1px solid var(--line);border-radius:var(--radius-card)}
+.B .page{margin-bottom:var(--space-md)}
+/* C: button weights */
+.C .sec-b{border:1px solid var(--edge);border-radius:var(--radius-control);padding:0 var(--space-lg)}
+.C .quiet{text-decoration:underline}
+</style></head><body>
+<div class="row" id="row"></div>
+<script>
+const sec=(h,body)=>`<div class="sec"><div class="label">${h}</div>${body}</div>`;
+const screen=(cls)=>`<div class="phone ${cls}"><div class="nav">Settings</div>
+<div class="page"><b>Settings</b>Manage your account.</div>
+${sec('Calendar',`<p class="status">On — Andy reads your calendar on this phone.</p>
+<div class="btn sec-b">Turn off in Andy</div>
+<p class="note quiet">To take away access completely, turn off Calendars for Andy in iPhone Settings.</p>
+<div class="btn quiet">Open iPhone Settings</div>`)}
+<div class="sec"><p class="status">Reminders on — 10 minutes before, and a nudge after. They show a name, never what you wrote.</p></div>
+${sec('What Andy sends',`<p class="note">[the long explanation paragraph, unchanged]</p><p class="status">You've allowed this.</p><div class="btn quiet">Stop sending</div>`)}
+<div class="sec"><div class="btn sec-b">Privacy policy</div></div>
+<div class="signout">Sign out</div><div class="del">Delete account</div></div>`;
+document.getElementById('row').innerHTML=[['Current',''],['A — Stronger headers + state line','A'],['B — Grouped cards','B'],['C — Button weights','C']]
+ .map(([t,c])=>`<div class="col"><h2>${t}</h2>${screen(c)}</div>`).join('');
+</script></body></html>

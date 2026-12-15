@@ -377,10 +377,10 @@ Each screen lists its captured states, then the parts that belong to it (shared 
 
 | Name | 설명 |
 |---|---|
-| `settings-placeholder` | 임시 컴포넌트의 두 번째 제목 — 지울 예정 |
-| `calendar-section` | CALENDAR 섹션 — 상태 문장 + 그 상태의 버튼들 (A안). 원격 스위치가 꺼졌거나 모듈이 없으면 안 보임 |
-| `calendar-section-label` | CALENDAR |
-| `calendar-status-line` | 상태 문장 — 연결 전 설명 / 거절 / "On — …" / "Off — …" |
+| `calendar-section` | Calendar 섹션 — 제목 + 상태 문장 + 설명 + 그 상태의 버튼들 (A안; 글자 위계는 `settings-hierarchy.md` A). 원격 스위치가 꺼졌거나 모듈이 없으면 안 보임 |
+| `calendar-section-label` | Calendar — 섹션 제목, Lora Medium (2026-12-14 전엔 작은 대문자) |
+| `calendar-status-line` | 상태 문장, 섹션에서 가장 굵은 글씨 — 거절 / "On — …" / "Off — …". 연결 전 설명은 `calendar-note`(보통 굵기) |
+| `calendar-note` | 설명 문단, 보통 굵기 — 연결 전 "Before a meeting, Andy shows…", 알림 제안 "Andy can remind you…" (`sectionStyles.note`) |
 | `calendar-connect-button` | Connect calendar (moss pill) — 이미 허용됐으면 iOS 창 없이 바로 켜짐 |
 | `calendar-off-button` | Turn off in Andy (moss 글씨) — 확인 없이 바로 끔 |
 | `calendar-muted-line` | Muted until tomorrow · `calendar-unmute-button` Turn back on |
@@ -453,7 +453,7 @@ Each screen lists its captured states, then the parts that belong to it (shared 
 | `save-as-written-button` | Not now 한 사람의 Write 주 버튼 — 읽지 않고 그대로 저장. 같은 이름이 있으면 review의 `name-picker`로 |
 | `read-instead-button` | Save as written 아래 작은 Let Andy read it — 누르면 `ai-permission-sheet` |
 | `settings-privacy-link` | Settings의 Privacy policy — 스위치와 상관없이 항상 보임 (App Review 5.1.1(i)) |
-| `ai-section` | Settings → What Andy sends — 허락 상태와 Allow / Stop sending (확인 창 `ai-stop-alert`: "Stop sending?" · Keep sending · Stop sending) |
+| `ai-section` | Settings → What Andy sends — 설명 문단(`note`), 허락 상태 문장(`status`, 굵게)과 Allow / Stop sending (확인 창 `ai-stop-alert`: "Stop sending?" · Keep sending · Stop sending) |
 
 ### `note-delete-alert`
 
