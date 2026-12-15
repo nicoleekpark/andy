@@ -169,3 +169,82 @@ test("should still delete the account when Apple cannot be reached", async () =>
   const users = await t.run(async (ctx) => ctx.db.query("users").collect());
   expect(users).toEqual([]);
 });
+
+function logged(spy: { mock: { calls: unknown[][] } }) {
+  return spy.mock.calls.map((args) => args.join(" ")).join("\n");
+}
+
+test("should log why nothing was kept when the APPLE_* variables are not set", async () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+  servers();
+  const t = await signedIn();
+
+  await t.withIdentity(ALICE).action(api.appleSignIn.rememberAppleSignIn, { authorizationCode: "secret-code" });
+
+  expect(logged(spy)).toContain("the APPLE_* variables are not set");
+  expect(logged(spy)).not.toContain("secret-code");
+  spy.mockRestore();
+});
+
+test("should log that Apple's answer had no refresh token without echoing the code", async () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+  configured();
+  servers({});
+  const t = await signedIn();
+
+  await t.withIdentity(ALICE).action(api.appleSignIn.rememberAppleSignIn, { authorizationCode: "secret-code" });
+
+  expect(logged(spy)).toContain("had no refresh token");
+  expect(logged(spy)).not.toContain("secret-code");
+  spy.mockRestore();
+});
+
+test("should delete the account and log why nothing was revoked when the APPLE_* variables are not set", async () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.stubEnv("CLERK_SECRET_KEY", "sk_test_secret");
+  servers();
+  const t = await signedIn();
+
+  await t.withIdentity(ALICE).action(api.account.deleteMyAccount, {});
+
+  expect(logged(spy)).toContain("Apple token not revoked: the APPLE_* variables are not set");
+  expect(await t.run(async (ctx) => ctx.db.query("users").collect())).toEqual([]);
+  spy.mockRestore();
+});
+
+test("should delete the account and log why nothing was revoked when no token was kept", async () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+  configured();
+  vi.stubEnv("CLERK_SECRET_KEY", "sk_test_secret");
+  const fetchMock = servers();
+  const t = await signedIn();
+
+  await t.withIdentity(ALICE).action(api.account.deleteMyAccount, {});
+
+  expect(logged(spy)).toContain("Apple token not revoked: none was kept for this account");
+  expect(fetchMock.mock.calls.some(([url]) => url.includes("/auth/revoke"))).toBe(false);
+  expect(await t.run(async (ctx) => ctx.db.query("users").collect())).toEqual([]);
+  spy.mockRestore();
+});
+
+test("should never log the refresh token when a revocation is refused", async () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+  configured();
+  vi.stubEnv("CLERK_SECRET_KEY", "sk_test_secret");
+  const t = await signedIn();
+  servers();
+  await t.withIdentity(ALICE).action(api.appleSignIn.rememberAppleSignIn, { authorizationCode: "secret-code" });
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) =>
+      url.includes("appleid.apple.com") ? new Response("", { status: 503 }) : new Response("{}", { status: 200 }),
+    ),
+  );
+
+  await t.withIdentity(ALICE).action(api.account.deleteMyAccount, {});
+
+  expect(logged(spy)).toContain("Apple token revocation failed: 503");
+  expect(logged(spy)).not.toContain("r-secret");
+  expect(logged(spy)).not.toContain("secret-code");
+  spy.mockRestore();
+});

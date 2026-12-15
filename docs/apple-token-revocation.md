@@ -43,18 +43,29 @@ would need (researched 2026-10-11).
    code turns back into line breaks. Repeat each with `--prod` before the
    build that uses it (README → "backend first").
 
-## What is not built yet (app)
+## What is built (app)
 
-The app does not send the authorization code yet. That needs device testing,
-because the sign-in flow has to change:
+- **At sign-in** (`src/lib/apple-sign-in.ts`, `useAppleSignIn`): Andy calls
+  Apple's sheet itself (`expo-apple-authentication`'s `signInAsync`). It hands
+  the identity token to Clerk exactly as `useSignInWithApple` does: still one
+  sheet, still Clerk's sign-up → sign-in transfer. It keeps the
+  `authorizationCode` in memory. The flow is a copy of `@clerk/expo` 4.14.5's
+  `useSignInWithApple.ios.js`, so **re-read that file on a Clerk upgrade**.
+- **Once the server has the session** (`src/app/(app)/_layout.tsx`): after
+  `ensureUser`, the code goes to `rememberAppleSignIn`, which keeps the
+  refresh token. A code older than five minutes is dropped, since Apple's
+  expire. A sign-out before it is sent drops it too.
 
-1. **At sign-in:** get Apple's `authorizationCode` and call
-   `rememberAppleSignIn` right away. `useSignInWithApple` from `@clerk/expo`
-   does not expose it, so the native sheet must be called directly
-   (`expo-apple-authentication`'s `signInAsync`) and its identity token handed
-   to Clerk. Check first that this does not show the Apple sheet twice.
-2. **People who signed in before this ships** have no kept token. On
-   **Delete account**, if nothing is kept, ask them to confirm with Apple
-   once (a fresh code), exchange and revoke in one pass.
+**No fallback at deletion (decided 2026-12-14).** The doc first planned to ask
+people who signed in before this shipped to confirm with Apple again on
+**Delete account**. It is not built. Production signs in to a **new** Clerk
+production instance (`ENVIRONMENTS.md` §6), so everyone who uses the released
+app signs in on a build that keeps the code. Only TestFlight testers on the
+development instance have no kept token. Their deletion still works; it just
+revokes nothing.
 
-Both go through `security-reviewer` and `app-store-reviewer`.
+## Still to do (owner)
+
+The four `APPLE_*` variables are not set (dev checked 2026-12-14; prod per
+`ENVIRONMENTS.md`), so today nothing is exchanged or revoked. Follow "What you set up"
+above, dev first, then `--prod`, then the device check in `QA.md` §22.

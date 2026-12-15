@@ -695,8 +695,9 @@ with a few throwaway notes, not on the account you test everything else with.
 **Needs** `CLERK_SECRET_KEY` on the Convex deployment (`npx convex env set
 CLERK_SECRET_KEY sk_…`). Without it the button refuses and deletes nothing.
 
-**Not yet done, and required by Apple:** revoking the Sign in with Apple tokens.
-Clerk does not do it; it is its own slice.
+**Revoking the Sign in with Apple tokens** (required by Apple) needs the four
+`APPLE_*` variables on the deployment (`docs/apple-token-revocation.md`).
+Without them sign-in and deletion work, and nothing is revoked.
 
 **Not run yet (2026-09-30).** No second Apple ID was available: creating one at
 appleid.apple.com failed every time with "Cannot Verify Email Address", with
@@ -714,6 +715,10 @@ real-device pass. `CLERK_SECRET_KEY` was also not yet set on the dev deployment.
 | 22.4a | Before 22.3 (and again for a plain **Sign out**): leave a delivered Andy reminder in Notification Center, open a profile with a photo, scan a business card, and **Copy the message** of a follow-up draft | After it: **no Andy notification** left in Notification Center; pasting anywhere gives **nothing** (the draft is gone from the clipboard) — but if you copied something in another app after the draft, iOS may ask "Allow Paste?" at sign-out, and that copy **stays** either way; signing in as a **different** account shows none of those photos, even briefly. Signing back in after a plain sign-out brings everything back from the server. Unit-tested that each is cleared; that iOS and the image cache really let go is device-only | ⬜ |
 | 22.5 | Unset `CLERK_SECRET_KEY`, tap Delete | "Andy can't delete accounts right now. Nothing was deleted." and every note still there | ⬜ |
 | 22.6 | Another account's data, checked in `npm run db` after 22.3 | Untouched | ⬜ |
+| 22.7 | `APPLE_*` set. Sign out, then **Continue with Apple** | Apple's sheet appears **once**, then home. Within a minute, `npx convex data appleTokens` shows one row for this user | ⬜ |
+| 22.8 | Same, with an Apple ID that already has an Andy account | Signs in to the existing account (its notes are there), one sheet, one `appleTokens` row | ⬜ |
+| 22.9 | After 22.7, **Delete account** | The Convex log has no "Apple token revocation failed". On the iPhone: Settings → your name → Sign in with Apple → Andy is gone from the list | ⬜ |
+| 22.10 | Dismiss Apple's sheet with **Cancel** | Back on sign-in, no error text | ⬜ |
 
 ## 23. App icon and splash
 

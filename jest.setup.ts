@@ -77,7 +77,11 @@ jest.mock("@clerk/expo", () => {
     React.createElement(View, { testID: "mock-clerk-provider" }, children),
   );
 
-  return { ClerkProvider, useAuth };
+  // Clerk's own predicate, same shape: an error carrying `errors`.
+  const isClerkAPIResponseError = (e: unknown) =>
+    typeof e === "object" && e !== null && Array.isArray((e as { errors?: unknown }).errors);
+
+  return { ClerkProvider, useAuth, isClerkAPIResponseError };
 });
 
 jest.mock("@clerk/expo/token-cache", () => ({
@@ -88,20 +92,19 @@ jest.mock("@clerk/expo/token-cache", () => ({
 }));
 
 /**
- * @clerk/expo/apple's useSignInWithApple is a hook, and (auth)/sign-in.tsx
- * calls it unconditionally at the top of the component — same shape of
- * problem as `useAuth` above, it throws without a real ClerkProvider
- * ancestor. Mocked as a jest.fn() (not a plain object) so individual tests
- * can `mockReturnValue` their own `startAppleAuthenticationFlow` and drive
- * it to resolve or reject differently per test; the default here only needs
- * to be safe to *render* against, since no test outside sign-in.test.tsx
- * presses the button.
+ * `useAppleSignIn` (src/lib/apple-sign-in.ts) is Clerk's Apple flow with the
+ * authorization code kept, built on `useSignIn`/`useSignUp` from
+ * `@clerk/expo/legacy`. Both throw without a real ClerkProvider ancestor, so
+ * they are mocked as controllable jest.fn()s. The defaults are only safe to
+ * *render* against; __tests__/apple-sign-in.test.tsx sets what a sign-in
+ * returns. sign-in.test.tsx mocks `useAppleSignIn` itself instead.
  */
-jest.mock("@clerk/expo/apple", () => ({
-  useSignInWithApple: jest.fn(() => ({
-    startAppleAuthenticationFlow: jest.fn(async () => ({ createdSessionId: null })),
-  })),
+jest.mock("@clerk/expo/legacy", () => ({
+  useSignIn: jest.fn(() => ({ isLoaded: true, signIn: {}, setActive: jest.fn() })),
+  useSignUp: jest.fn(() => ({ isLoaded: true, signUp: {} })),
 }));
+
+jest.mock("expo-crypto", () => ({ randomUUID: jest.fn(() => "nonce-uuid") }));
 
 /**
  * expo-apple-authentication's AppleAuthenticationButton renders a native
@@ -143,6 +146,12 @@ jest.mock("expo-apple-authentication", () => {
   );
 
   return {
+    // The sheet itself: unavailable/cancelled unless a test says otherwise.
+    isAvailableAsync: jest.fn(async () => true),
+    signInAsync: jest.fn(async () => {
+      throw Object.assign(new Error("cancelled"), { code: "ERR_REQUEST_CANCELED" });
+    }),
+    AppleAuthenticationScope: { FULL_NAME: 0, EMAIL: 1 },
     AppleAuthenticationButtonType,
     AppleAuthenticationButtonStyle,
     AppleAuthenticationButton,
@@ -224,7 +233,11 @@ jest.mock("convex/react", () => {
   //    — not even for the same path. Compare with `getFunctionName(reference)`
   //    from `convex/server`, which resolves to a stable string
   //    ("notes:saveCapture"), and branch on that.
-  const useAction = jest.fn(() => jest.fn(async () => undefined));
+  // One function, not a fresh one per render: the real hook is stable, and
+  // (app)/_layout.tsx lists it as an effect dependency, so a new function per
+  // render would re-run ensureUser on every render.
+  const defaultAction = jest.fn(async () => undefined);
+  const useAction = jest.fn(() => defaultAction);
 
   /**
    * `useQuery` defaults to `undefined`, which is Convex's "still loading" — so a

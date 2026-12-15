@@ -47,7 +47,7 @@ Set up on 2026-10-01, for the designer and QA TestFlight hand-off. Its history i
 | `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` | Which Clerk instance the app signs in to | No, public by design | `src/app/_layout.tsx` | `.env.local` | EAS `preview` + `production` env: `pk_test` until launch, `pk_live` after |
 | `CONVEX_DEPLOYMENT` | Where `npx convex dev` pushes | No | Convex CLI | `.env.local` | — |
 
-**The four `APPLE_*` values go together.** With any one missing, nothing is exchanged or revoked and sign-in and deletion work as before. Setup: [`docs/apple-token-revocation.md`](docs/apple-token-revocation.md). The app half (sending Apple's code at sign-in) is not built yet.
+**The four `APPLE_*` values go together.** With any one missing, nothing is exchanged or revoked and sign-in and deletion work as before. Setup: [`docs/apple-token-revocation.md`](docs/apple-token-revocation.md). The app half (sending Apple's code at sign-in) is built (`src/lib/apple-sign-in.ts`).
 
 **Three Clerk values must come from the same Clerk instance:** the publishable key in the build, and the issuer and secret key on the backend that build talks to. If they don't match, sign-in fails ("You're signed out") or account deletion fails at its last step.
 
