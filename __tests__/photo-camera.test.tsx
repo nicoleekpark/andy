@@ -43,6 +43,8 @@ jest.mock("expo-image-manipulator", () => ({
   },
 }));
 
+const photoFiles = () => (jest.requireMock("expo-file-system") as { __files: Map<string, string> }).__files;
+
 function server(readPhoto: jest.Mock) {
   answerByName(useQuery, { "profiles:resolveNames": [], "profiles:people": [] }, () => undefined);
   answerByName(useAction, given({ [nameOf(api.extraction.fromPhoto)]: readPhoto }), quietCall);
@@ -205,5 +207,39 @@ test("should say so and stay on the camera when a picture fails to come through"
 
   expect(screen.getByText("That photo didn't come through. Try again.")).toBeTruthy();
   expect(screen.getByRole("button", { name: "Take photo" })).toBeTruthy();
+  expect(readPhoto).not.toHaveBeenCalled();
+});
+
+test("should delete the full-size frame once the small copy is made, and still pass the small copy on", async () => {
+  server(jest.fn(async () => ({ about: "Priya", text: "coffee" })));
+  photoFiles().set("file:///frame.jpg", "full frame bytes");
+  photoFiles().set("file:///small.jpg", "small bytes");
+  await openPhotoDoor();
+  await waitFor(() => expect(screen.getByTestId("photo-camera")).toBeTruthy());
+
+  await act(async () => {
+    fireEvent.press(screen.getByRole("button", { name: "Take photo" }));
+  });
+
+  await waitFor(() => expect(screen.getByTestId("photo-words")).toBeTruthy());
+  expect(photoFiles().has("file:///frame.jpg")).toBe(false);
+  // The small copy is what the review screen shows, so it stays.
+  expect(photoFiles().has("file:///small.jpg")).toBe(true);
+});
+
+test("should delete the full-size frame and say so when shrinking it fails", async () => {
+  const readPhoto = jest.fn();
+  server(readPhoto);
+  photoFiles().set("file:///frame.jpg", "full frame bytes");
+  mockSaveAsync.mockRejectedValueOnce(new Error("shrink failed"));
+  await openPhotoDoor();
+  await waitFor(() => expect(screen.getByTestId("photo-camera")).toBeTruthy());
+
+  await act(async () => {
+    fireEvent.press(screen.getByRole("button", { name: "Take photo" }));
+  });
+
+  expect(photoFiles().has("file:///frame.jpg")).toBe(false);
+  expect(screen.getByText("That photo didn't come through. Try again.")).toBeTruthy();
   expect(readPhoto).not.toHaveBeenCalled();
 });

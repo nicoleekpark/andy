@@ -99,6 +99,9 @@ export const briefingPicksStore = jsonFileStore("briefing-picks", "picks.json");
  */
 export const captureDraftStore = jsonFileStore("capture-draft", "draft.json");
 
+/** The cache folders the picker, Andy's camera and its shrinking write pictures to. */
+const PICTURE_FOLDERS = ["ImagePicker", "Camera", "ImageManipulator"];
+
 /**
  * Told after everything is forgotten, so anything holding a copy of what was
  * on disk in memory lets go of it too — otherwise the next account on this
@@ -170,9 +173,12 @@ async function forgetAndysCopy(): Promise<void> {
  *   (`forgetWriteToSheets`, also through `onForgetOnThisPhone`);
  * - this app's reminders — pending, and already delivered in Notification
  *   Center (`forgetBriefings`) — which carry a person's name;
- * - photos: `expo-image`'s memory and disk caches (profile photos), and the
+ * - photos: `expo-image`'s memory and disk caches (profile photos), the
  *   copies `expo-image-picker` makes in `Caches/ImagePicker` (profile photos,
- *   and photos taken or chosen for a note — cards, pages of notes, screenshots);
+ *   and photos taken or chosen for a note — cards, pages of notes, screenshots),
+ *   and what Andy's own camera leaves: its frames in `Caches/Camera` and the
+ *   copies made small enough to read in `Caches/ImageManipulator` (folder
+ *   names read in `expo-camera` 57.0.6 and `expo-image-manipulator` 57.0.22);
  * - the clipboard, only while it still holds what Andy copied there
  *   (`forgetAndysCopy`).
  *
@@ -200,11 +206,13 @@ export function forgetOnThisPhone(): void {
       // Still owner-tagged; the next account to load it removes it.
     }
   }
-  try {
-    const picked = new Directory(Paths.cache, "ImagePicker");
-    if (picked.exists) picked.delete();
-  } catch {
-    // iOS clears Caches on its own when space runs low.
+  for (const name of PICTURE_FOLDERS) {
+    try {
+      const folder = new Directory(Paths.cache, name);
+      if (folder.exists) folder.delete();
+    } catch {
+      // iOS clears Caches on its own when space runs low.
+    }
   }
   // Not awaited: the sign-out these belong to must not wait on the native
   // bridge, and a failure leaves nothing worse than before.
