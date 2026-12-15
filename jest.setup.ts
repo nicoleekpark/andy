@@ -247,7 +247,15 @@ jest.mock("convex/react", () => {
    * `null` would be a different lie (Convex uses it for "not found / not
    * yours"). A test about what a screen displays has to say what came back.
    */
-  const useQuery = jest.fn(() => undefined);
+  // The one exception is `users.current`: `(app)/_layout.tsx` holds every
+  // screen back until it returns a row (see first-sign-in.test.tsx), so route
+  // tests that are not about that wait get an account that exists.
+  const useQuery = jest.fn((reference: unknown): unknown => {
+    const { getFunctionName } = jest.requireActual("convex/server");
+    return getFunctionName(reference) === "users:current"
+      ? { _id: "user_a_row", tokenIdentifier: "issuer|user_a" }
+      : undefined;
+  });
 
   /**
    * Connected by default, like `useConvexAuth` above: only tests about being

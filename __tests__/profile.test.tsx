@@ -20,7 +20,7 @@ import { ConvexError } from "convex/values";
 import { getFunctionName } from "convex/server";
 import { renderRouter } from "expo-router/testing-library";
 import { api } from "@convex/_generated/api";
-import { answerByName, nameOf, quietCall } from "../test-support/convex-mocks";
+import { answerByName, answerEverything, nameOf, quietCall } from "../test-support/convex-mocks";
 import { spyOnConfirm } from "../test-support/dialog";
 import { fingerprintOf } from "@/lib/on-phone";
 
@@ -93,7 +93,7 @@ describe("profile screen", () => {
   test("should show a loading state when the query has not resolved yet", async () => {
     // jest.setup.ts's useQuery already defaults to undefined, but set it
     // explicitly so this test still describes the state it's asserting.
-    (useQuery as jest.Mock).mockReturnValue(undefined);
+    answerEverything(useQuery, undefined);
 
     const result = renderRouter("src/app", { initialUrl: "/profile/contact-1" });
     await result;
@@ -102,7 +102,7 @@ describe("profile screen", () => {
   });
 
   test("should show a not-found message when the query resolves to null", async () => {
-    (useQuery as jest.Mock).mockReturnValue(null);
+    answerEverything(useQuery, null);
 
     const result = renderRouter("src/app", { initialUrl: "/profile/contact-1" });
     await result;
@@ -113,7 +113,7 @@ describe("profile screen", () => {
   });
 
   test("should say nothing is remembered yet on a person with no notes", async () => {
-    (useQuery as jest.Mock).mockReturnValue(withNotes([]));
+    answerEverything(useQuery, withNotes([]));
 
     const result = renderRouter("src/app", { initialUrl: "/profile/contact-1" });
     await result;
@@ -122,7 +122,7 @@ describe("profile screen", () => {
   });
 
   test("should render the profile name and notes newest first when the query resolves", async () => {
-    (useQuery as jest.Mock).mockReturnValue({
+    answerEverything(useQuery, {
       ...withNotes([
         {
           _id: "note-2",
@@ -151,7 +151,7 @@ describe("profile screen", () => {
   });
 
   test("should show keyFacts when present and fall back to the raw text when a note has none", async () => {
-    (useQuery as jest.Mock).mockReturnValue(
+    answerEverything(useQuery, 
       withNotes([
         {
           _id: "note-extracted",
@@ -208,7 +208,7 @@ describe("profile screen", () => {
     // transcription is unreliable on exactly the details worth checking — so
     // the original has to stay reachable, or a fact that looks wrong can never
     // be checked against what was actually said.
-    (useQuery as jest.Mock).mockReturnValue(
+    answerEverything(useQuery, 
       withNotes([
         {
           _id: "note-1",
@@ -240,7 +240,7 @@ describe("profile screen", () => {
     // Nobody said a business card out loud. The body stays reachable so a fact
     // that looks wrong can be checked against its source, and a label naming
     // the wrong source defeats the control it opens.
-    (useQuery as jest.Mock).mockReturnValue(
+    answerEverything(useQuery, 
       withNotes([
         {
           _id: "note-card",
@@ -278,7 +278,7 @@ describe("profile screen", () => {
   });
 
   test("should show who came up in a note and route to their profile when tapped", async () => {
-    (useQuery as jest.Mock).mockReturnValue(
+    answerEverything(useQuery, 
       withNotes([
         {
           _id: "note-1",
@@ -302,7 +302,7 @@ describe("profile screen", () => {
   });
 
   test("should render a Mentioned in section and route to the note's own profile when an entry is tapped", async () => {
-    (useQuery as jest.Mock).mockReturnValue(
+    answerEverything(useQuery, 
       withNotes([], [
         {
           noteId: "note-elsewhere",
@@ -327,7 +327,7 @@ describe("profile screen", () => {
   });
 
   test("should render neither a note's mentions nor the Mentioned in section when there is nothing to show", async () => {
-    (useQuery as jest.Mock).mockReturnValue(
+    answerEverything(useQuery, 
       withNotes([
         { _id: "note-1", createdAt: Date.now(), text: "A note that mentions no one." },
       ]),
@@ -366,7 +366,7 @@ describe("profile screen", () => {
 });
 
 test("should keep a deleted person's name in the note but stop it opening anything", async () => {
-  (useQuery as jest.Mock).mockReturnValue(
+  answerEverything(useQuery, 
     withNotes([
       {
         _id: "note-1",
@@ -397,7 +397,7 @@ test("should keep a deleted person's name in the note but stop it opening anythi
 });
 
 test("should show the other names a person answers to", async () => {
-  (useQuery as jest.Mock).mockReturnValue({
+  answerEverything(useQuery, {
     ...withNotes([]),
     profile: { ...buildProfile(), aliases: ["Em", "Emma"] },
   });
@@ -420,12 +420,12 @@ test("should say how many mentions were left out when the list is truncated, and
     aboutName: "Emma",
   };
 
-  (useQuery as jest.Mock).mockReturnValue(withNotes([], [entry], 12));
+  answerEverything(useQuery, withNotes([], [entry], 12));
   const truncated = renderRouter("src/app", { initialUrl: "/profile/contact-1" });
   await truncated;
   expect(screen.getByText("1 of 12")).toBeTruthy();
 
-  (useQuery as jest.Mock).mockReturnValue(withNotes([], [entry]));
+  answerEverything(useQuery, withNotes([], [entry]));
   const complete = renderRouter("src/app", { initialUrl: "/profile/contact-1" });
   await complete;
   expect(screen.queryByText(/of 1$/)).toBeNull();
@@ -957,7 +957,7 @@ describe("follow-up email", () => {
 
   test("should not offer a follow-up on an animal", async () => {
     mockDraft(jest.fn());
-    (useQuery as jest.Mock).mockReturnValue({
+    answerEverything(useQuery, {
       ...withNotes([
         {
           _id: "note-1",
@@ -1040,7 +1040,7 @@ describe("profile photo", () => {
   }
 
   async function reachProfile(photoUrl: string | null = null) {
-    (useQuery as jest.Mock).mockReturnValue({
+    answerEverything(useQuery, {
       ...withNotes([
         {
           _id: "note-1",

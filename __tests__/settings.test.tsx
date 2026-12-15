@@ -33,6 +33,14 @@ describe("settings screen", () => {
     expect(signOut).toHaveBeenCalledTimes(1);
   });
 
+  // settings-hierarchy.md, A: the nav bar says Settings; the page said it twice.
+  test("should not repeat the screen's title inside the page", async () => {
+    await renderRouter("src/app", { initialUrl: "/settings" });
+
+    expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
+    expect(screen.queryByText("Manage your account.")).toBeNull();
+  });
+
   // -------------------------------------------------------------------------
   // Deleting the account (App Store Guideline 5.1.1(v))
   // -------------------------------------------------------------------------

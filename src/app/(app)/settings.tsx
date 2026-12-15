@@ -8,7 +8,6 @@ import { PRIVACY_POLICY_URL } from "@/constants/links";
 import { CalendarSection } from "@/components/calendar-section";
 import { useConfirm } from "@/components/confirm-dialog";
 import { api } from "@convex/_generated/api";
-import { ScreenPlaceholder } from "@/components/screen-placeholder";
 import { colors, radius, space, textSize } from "@/constants/theme";
 import { userMessage } from "@/lib/user-message";
 import { useOutbox } from "@/lib/outbox";
@@ -101,8 +100,6 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <ScreenPlaceholder title="Settings" note="Manage your account." />
-
       <CalendarSection />
 
       <AiSection />

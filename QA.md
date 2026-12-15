@@ -719,6 +719,9 @@ real-device pass. `CLERK_SECRET_KEY` was also not yet set on the dev deployment.
 | 22.8 | Same, with an Apple ID that already has an Andy account | Signs in to the existing account (its notes are there), one sheet, one `appleTokens` row | ⬜ |
 | 22.9 | After 22.7, **Delete account** | The Convex log has no "Apple token revocation failed". On the iPhone: Settings → your name → Sign in with Apple → Andy is gone from the list | ⬜ |
 | 22.10 | Dismiss Apple's sheet with **Cancel** | Back on sign-in, no error text | ⬜ |
+| 22.11 | First sign-in of an account Andy has never seen (after **Delete account**, sign in again with the same Apple ID) | Connecting shows for a moment at most, then home; the app does not close. Convex log: `users:ensureUser`, then `appleSignIn:rememberAppleSignIn`, and no "Your account isn't set up yet". Build 7 closed here on every first launch | ⬜ |
+| 22.12 | After 22.11, airplane mode on, then off, while on home | Home stays; no Connecting screen in between | ⬜ |
+| 22.13 | Settings → **Delete account** → confirm | Andy does not close: a moment of Connecting at most, then sign-in. Convex log: `account:deleteMyAccount` finishes; a "Your account isn't set up yet" from home's queries is fine (they ran once more), the app closing is not. Build 8 closed here | ⬜ |
 
 ## 23. App icon and splash
 

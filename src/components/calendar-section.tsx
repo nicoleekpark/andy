@@ -89,7 +89,7 @@ export function CalendarSection() {
 
       {permissions.calendar === "undetermined" ? (
         <>
-          <Text style={sectionStyles.status}>
+          <Text style={sectionStyles.note}>
             Before a meeting, Andy shows what you wrote about whoever you&apos;re
             meeting. It reads your calendar on this phone — nothing leaves it,
             and nothing is added.
@@ -148,7 +148,7 @@ export function CalendarSection() {
             <View style={styles.reminders} testID="reminders-row">
               {permissions.alerts === "undetermined" ? (
                 <>
-                  <Text style={sectionStyles.status}>
+                  <Text style={sectionStyles.note}>
                     Andy can remind you 10 minutes before a meeting, and ask
                     afterwards what&apos;s new.
                   </Text>
