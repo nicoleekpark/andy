@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { useAuth } from "@clerk/expo";
 import { NameMark } from "@/components/name-mark";
 import { useAppleSignIn } from "@/lib/apple-sign-in";
 import { forgetOnThisPhone } from "@/lib/on-phone";
-import { colors, fonts, radius, textOpacity } from "@/constants/theme";
+import { PRIVACY_POLICY_URL, TERMS_URL } from "@/constants/links";
+import { colors, fonts, radius, textOpacity, textSize } from "@/constants/theme";
 
 /**
  * Apple is the only way in for V1. Adding a second social login would oblige
@@ -141,6 +142,27 @@ export default function SignInScreen() {
                 }
               }}
             />
+            {/* Continuing makes the account, so the agreement is named here,
+                before it, with both documents one tap away. */}
+            <Text style={styles.agree}>
+              By continuing, you agree to the{" "}
+              <Text
+                style={styles.agreeLink}
+                accessibilityRole="link"
+                onPress={() => void Linking.openURL(TERMS_URL)}
+              >
+                Terms of Use
+              </Text>{" "}
+              and{" "}
+              <Text
+                style={styles.agreeLink}
+                accessibilityRole="link"
+                onPress={() => void Linking.openURL(PRIVACY_POLICY_URL)}
+              >
+                Privacy Policy
+              </Text>
+              .
+            </Text>
           </>
         )}
       </View>
@@ -167,6 +189,10 @@ const styles = StyleSheet.create({
   waiting: { color: colors.ink, fontSize: 14, opacity: textOpacity.quiet },
   appleButton: { height: 50 },
   appleButtonBusy: { opacity: 0.5 },
+  // Full ink, not dimmed: an opacity here would dim the moss links inside it
+  // too, below AA on paper.
+  agree: { color: colors.ink, fontSize: textSize.md },
+  agreeLink: { color: colors.moss, textDecorationLine: "underline" },
   signOut: {
     paddingVertical: 14,
     borderRadius: radius.control,

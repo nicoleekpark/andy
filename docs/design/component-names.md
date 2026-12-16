@@ -60,6 +60,7 @@ Each screen lists its captured states, then the parts that belong to it (shared 
 | `sign-in-tagline` | Remember what they told you. (Lora 이탤릭) |
 | `sign-in-description` | 한 줄 설명 |
 | `ios-apple-sign-in-button` | Apple 제공 버튼 — 모양·문구는 Apple 규정 |
+| `sign-in-agreement` | 버튼 아래 "By continuing, you agree to the Terms of Use and Privacy Policy." — 두 이름이 각 페이지 링크 |
 | `ios-apple-sheet` | Apple이 띄우는 시트 전체 — 앱 것이 아님 |
 | `ios-apple-sheet-app-name` | 여기 앱 이름이 소문자 "andy" — Apple 쪽 설정, 빌드 QA에서 확인 |
 | `ios-apple-sheet-account` | Apple 계정 줄 (개인정보라 가림) |

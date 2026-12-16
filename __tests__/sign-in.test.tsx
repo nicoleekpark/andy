@@ -7,6 +7,7 @@ import { renderRouter } from "expo-router/testing-library";
 import { STUCK_AFTER_MS } from "@/app/(auth)/sign-in";
 import { drawn } from "../test-support/drawn";
 import { WRITE_MS } from "@/lib/use-thread-motion";
+import { PRIVACY_POLICY_URL, TERMS_URL } from "@/constants/links";
 
 // Only the hook is replaced; takeAppleCode and the rest stay real.
 jest.mock("@/lib/apple-sign-in", () => ({
@@ -105,6 +106,21 @@ describe("sign-in screen", () => {
     expect(
       screen.getByText("A private notebook for the people you meet, so next time you know what to ask about."),
     ).toBeOnTheScreen();
+  });
+
+  // Continuing makes the account, so the agreement and both documents have to
+  // be in front of the person before it (legal review, 2026-12-16).
+  test("should name the Terms of Use and Privacy Policy before continuing, each opening its page", async () => {
+    const { Linking } = jest.requireActual<typeof import("react-native")>("react-native");
+    const opened = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+    await renderSignIn();
+
+    expect(screen.getByText(/By continuing, you agree to the/)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole("link", { name: "Terms of Use" }));
+    await fireEvent.press(screen.getByRole("link", { name: "Privacy Policy" }));
+
+    expect(opened.mock.calls).toEqual([[TERMS_URL], [PRIVACY_POLICY_URL]]);
+    opened.mockRestore();
   });
 
   test("should call startAppleAuthenticationFlow once when the button is pressed", async () => {
