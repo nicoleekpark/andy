@@ -445,6 +445,7 @@ Each screen lists its captured states, then the parts that belong to it (shared 
 | `ai-permission-sheet-title` | Let Andy read your notes? |
 | `ai-permission-row` | 아이콘(SF Symbol, ink, 장식) + 제목 + 한 줄 — Reads what you write · Anthropic and OpenAI · Stays yours |
 | `ai-permission-policy-link` | Privacy policy — 행 아래, 버튼 위 (Apple의 "About … & Privacy" 자리). 개인정보 페이지를 엶 |
+| `ai-permission-terms-link` | Terms of use — `ai-permission-policy-link` 바로 아래. 이용약관 페이지를 엶 |
 | `ai-permission-sheet-footnote` | Not now면 어떻게 되는지(다시 저절로 묻지 않음) + Settings에서 바꿀 수 있음 |
 | `ai-status-line` | Settings 섹션의 상태 — "You've allowed this." / "Not allowed — …" |
 | `ai-allow-button` | Settings의 Allow — moss pill |
@@ -454,6 +455,7 @@ Each screen lists its captured states, then the parts that belong to it (shared 
 | `save-as-written-button` | Not now 한 사람의 Write 주 버튼 — 읽지 않고 그대로 저장. 같은 이름이 있으면 review의 `name-picker`로 |
 | `read-instead-button` | Save as written 아래 작은 Let Andy read it — 누르면 `ai-permission-sheet` |
 | `settings-privacy-link` | Settings의 Privacy policy — 스위치와 상관없이 항상 보임 (App Review 5.1.1(i)) |
+| `settings-terms-link` | Settings의 Terms of use — `settings-privacy-link` 바로 아래, 항상 보임 |
 | `ai-section` | Settings → What Andy sends — 설명 문단(`note`), 허락 상태 문장(`status`, 굵게)과 Allow / Stop sending (확인 창 `ai-stop-alert`: "Stop sending?" · Keep sending · Stop sending) |
 
 ### `note-delete-alert`

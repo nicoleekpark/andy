@@ -1062,6 +1062,7 @@ Needs the switch on (dev, or production after build 6) and an account that has s
 | 36.10a | Said Not now: + → **Voice**, speak, **Done** | *Is this what you said?* has the **About** line above the words, and **Save as written** — a spoken note is kept as heard, nothing read | ⬜ |
 | 36.11 | Offline, said Not now: write, **Keep this note**; back online, home → **Read it now** | Offline it is kept as before. Read it now asks first (you reached for it); **Not now** → the words with **Save as written**, and saving clears it from home | ⬜ |
 | 36.12 | Settings → **Privacy policy**, and the sheet's **Privacy policy** | Both open the policy page in Safari (after Pages is enabled: `nicoleekpark.github.io/andy/privacy/`). Settings shows it with the switch off too | ⬜ |
+| 36.13 | Settings → **Terms of use**, and the sheet's **Terms of use** (under Privacy policy) | Both open `nicoleekpark.github.io/andy/terms/` in Safari (404 until L9's `docs/terms/` merges). Settings shows it with the switch off too | ⬜ |
 
 ## Moved into the suites (2026-10-14)
 

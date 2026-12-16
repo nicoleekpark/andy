@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { AiSection } from "@/components/ai-section";
 import { Secondary, sectionStyles } from "@/components/section-buttons";
-import { PRIVACY_POLICY_URL } from "@/constants/links";
+import { PRIVACY_POLICY_URL, TERMS_URL } from "@/constants/links";
 import { CalendarSection } from "@/components/calendar-section";
 import { useConfirm } from "@/components/confirm-dialog";
 import { api } from "@convex/_generated/api";
@@ -114,6 +114,12 @@ export default function SettingsScreen() {
           role="link"
           onPress={() => void Linking.openURL(PRIVACY_POLICY_URL)}
           testID="settings-privacy-link"
+        />
+        <Secondary
+          label="Terms of use"
+          role="link"
+          onPress={() => void Linking.openURL(TERMS_URL)}
+          testID="settings-terms-link"
         />
       </View>
 

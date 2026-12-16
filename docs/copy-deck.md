@@ -13,7 +13,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-585 strings, 13 with a planned change.
+587 strings, 13 with a planned change.
 
 ## Sign-in
 
@@ -406,10 +406,11 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Sign out | button | `src/app/(app)/settings.tsx:81` |  |
 | Delete account | button | `src/app/(app)/settings.tsx:96` |  |
 | Privacy policy | label | `src/app/(app)/settings.tsx:113` |  |
-| Sign out | text | `src/app/(app)/settings.tsx:126` |  |
-| Delete account | VoiceOver | `src/app/(app)/settings.tsx:134` |  |
-| Deleting your account… | text | `src/app/(app)/settings.tsx:137` |  |
-| Delete account | text | `src/app/(app)/settings.tsx:137` |  |
+| Terms of use | label | `src/app/(app)/settings.tsx:119` |  |
+| Sign out | text | `src/app/(app)/settings.tsx:132` |  |
+| Delete account | VoiceOver | `src/app/(app)/settings.tsx:140` |  |
+| Deleting your account… | text | `src/app/(app)/settings.tsx:143` |  |
+| Delete account | text | `src/app/(app)/settings.tsx:143` |  |
 
 ## App lock
 
@@ -540,12 +541,13 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Calendar names never leave this phone. Andy never sends anything to the people you write about. | body | `src/components/ai-permission-sheet.tsx:46` |  |
 | Let Andy read your notes? | text | `src/components/ai-permission-sheet.tsx:65` |  |
 | Privacy policy | label | `src/components/ai-permission-sheet.tsx:88` |  |
-| Allow | VoiceOver | `src/components/ai-permission-sheet.tsx:99` |  |
-| Saving… | text | `src/components/ai-permission-sheet.tsx:106` |  |
-| Allow | text | `src/components/ai-permission-sheet.tsx:106` |  |
-| Not now | VoiceOver | `src/components/ai-permission-sheet.tsx:110` |  |
-| Not now | text | `src/components/ai-permission-sheet.tsx:116` |  |
-| Not now: you can still write notes and save them as you wrote them. Andy won't ask again unless you reach for something it reads. You can change this in Settings. | text | `src/components/ai-permission-sheet.tsx:120` |  |
+| Terms of use | label | `src/components/ai-permission-sheet.tsx:94` |  |
+| Allow | VoiceOver | `src/components/ai-permission-sheet.tsx:105` |  |
+| Saving… | text | `src/components/ai-permission-sheet.tsx:112` |  |
+| Allow | text | `src/components/ai-permission-sheet.tsx:112` |  |
+| Not now | VoiceOver | `src/components/ai-permission-sheet.tsx:116` |  |
+| Not now | text | `src/components/ai-permission-sheet.tsx:122` |  |
+| Not now: you can still write notes and save them as you wrote them. Andy won't ask again unless you reach for something it reads. You can change this in Settings. | text | `src/components/ai-permission-sheet.tsx:126` |  |
 | Andy couldn't save that. Check your connection and try again. | message | `src/components/ai-section.tsx:33` |  |
 | Keep sending | button | `src/components/ai-section.tsx:42` |  |
 | Stop sending | button | `src/components/ai-section.tsx:43` |  |
