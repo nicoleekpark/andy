@@ -411,7 +411,7 @@ Each screen lists its captured states, then the parts that belong to it (shared 
 | `draft-format-option` | 형식 하나 — 고르면 새 초안을 씀. 이미 고른 걸 다시 누르면 아무것도 안 함 |
 | `draft-tone-chip` | 말투 칩 — Friendly · Professional · Brief (VoiceOver 그룹 "Tone", 힌트 "Writes a new draft."). 고른 칩은 `draft-tone-chip--selected`. 쓰는 중이거나 오프라인이면 기다림 |
 | `draft-replace-alert` | 고친 초안이 있을 때 새로 쓰기 전에 묻는 창 — "Write another?" / "Your edits to this draft will be replaced." · Write another (moss) · Keep my edits. `confirm-dialog`로 그림 |
-| `draft-footnote` | Andy는 보내지 않는다는 안내 |
+| `draft-footnote` | 틀릴 수 있으니 보내기 전에 확인하라는 말, 그리고 Andy는 보내지 않는다는 안내 |
 
 ### `write-to` (draft-editing.md — Final design F, 2026-10-30)
 
