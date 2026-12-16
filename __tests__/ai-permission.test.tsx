@@ -373,3 +373,36 @@ test("should open the privacy policy from the sheet", async () => {
 
   expect(opened).toHaveBeenCalledWith("https://nicoleekpark.github.io/andy/privacy/");
 });
+
+// The terms sit beside the policy in both places, as sign-in names them
+// together (legal review, 2026-12-16).
+test("should open the terms of use from Settings, even with the switch off", async () => {
+  const { Linking } = jest.requireActual<typeof import("react-native")>("react-native");
+  // A spy made by an earlier test is handed back with its calls; start clean.
+  const opened = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+  opened.mockClear();
+  server({ switchedOff: ["aiPermission"] });
+  await open("/settings");
+
+  await act(async () => {
+    fireEvent.press(screen.getByRole("link", { name: "Terms of use" }));
+  });
+
+  expect(opened.mock.calls).toEqual([["https://nicoleekpark.github.io/andy/terms/"]]);
+});
+
+test("should open the terms of use from the sheet", async () => {
+  const { Linking } = jest.requireActual<typeof import("react-native")>("react-native");
+  // A spy made by an earlier test is handed back with its calls; start clean.
+  const opened = jest.spyOn(Linking, "openURL").mockResolvedValue(true);
+  opened.mockClear();
+  server();
+  await open();
+  await askAndy("who moved to Berlin");
+
+  await act(async () => {
+    fireEvent.press(screen.getByRole("link", { name: "Terms of use" }));
+  });
+
+  expect(opened.mock.calls).toEqual([["https://nicoleekpark.github.io/andy/terms/"]]);
+});

@@ -1,7 +1,7 @@
 import { SymbolView, type SFSymbol } from "expo-symbols";
 import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Secondary } from "@/components/section-buttons";
-import { PRIVACY_POLICY_URL } from "@/constants/links";
+import { PRIVACY_POLICY_URL, TERMS_URL } from "@/constants/links";
 import {
   colors,
   disabledOpacity,
@@ -89,6 +89,12 @@ export function AiPermissionSheet({
           role="link"
           onPress={() => void Linking.openURL(PRIVACY_POLICY_URL)}
           testID="ai-permission-policy-link"
+        />
+        <Secondary
+          label="Terms of use"
+          role="link"
+          onPress={() => void Linking.openURL(TERMS_URL)}
+          testID="ai-permission-terms-link"
         />
 
         {error !== null ? <Text style={styles.error}>{error}</Text> : null}
