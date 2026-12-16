@@ -25,6 +25,7 @@ import type * as emailPrompt from "../emailPrompt.js";
 import type * as embeddingModel from "../embeddingModel.js";
 import type * as embeddings from "../embeddings.js";
 import type * as entityType from "../entityType.js";
+import type * as eventPrompt from "../eventPrompt.js";
 import type * as extraction from "../extraction.js";
 import type * as extractionPrompt from "../extractionPrompt.js";
 import type * as featureFlags from "../featureFlags.js";
@@ -71,6 +72,7 @@ declare const fullApi: ApiFromModules<{
   embeddingModel: typeof embeddingModel;
   embeddings: typeof embeddings;
   entityType: typeof entityType;
+  eventPrompt: typeof eventPrompt;
   extraction: typeof extraction;
   extractionPrompt: typeof extractionPrompt;
   featureFlags: typeof featureFlags;

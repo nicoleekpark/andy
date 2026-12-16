@@ -13,7 +13,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-581 strings, 13 with a planned change.
+582 strings, 13 with a planned change.
 
 ## Sign-in
 
@@ -480,11 +480,12 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | That one was long and Andy lost the thread. Try splitting it into two. | server error | `convex/claude.ts:153` |  |
 | Andy couldn't put that into words. Try again in a moment. | server error | `convex/email.ts:124` |  |
 | Andy couldn't index that note for search. | server error | `convex/embeddings.ts:122` |  |
-| There's nothing to save yet — try recording again. | server error | `convex/extraction.ts:88` |  |
-| That note is longer than Andy can take in one go. Try splitting it into two. | server error | `convex/extraction.ts:99` |  |
-| Andy couldn't tell who that note was about. Try recording it again. | server error | `convex/extraction.ts:110` |  |
-| That photo didn't come through. Try again. | server error | `convex/extraction.ts:148` |  |
-| That photo is too large for Andy to read. Try taking it again, closer in. | server error | `convex/extraction.ts:152` |  |
+| Andy couldn't tell what day it is. Try again. | server error | `convex/extraction.ts:80` |  |
+| There's nothing to save yet — try recording again. | server error | `convex/extraction.ts:109` |  |
+| That note is longer than Andy can take in one go. Try splitting it into two. | server error | `convex/extraction.ts:120` |  |
+| Andy couldn't tell who that note was about. Try recording it again. | server error | `convex/extraction.ts:131` |  |
+| That photo didn't come through. Try again. | server error | `convex/extraction.ts:213` |  |
+| That photo is too large for Andy to read. Try taking it again, closer in. | server error | `convex/extraction.ts:217` |  |
 | Choose how it should sound first. | server error | `convex/followUp.ts:243` |  |
 | That's more notes than one message can be about. Pick fewer. | server error | `convex/followUp.ts:245` |  |
 | That's more than Andy can take in. Try saying it in fewer words. | server error | `convex/followUp.ts:248` |  |
@@ -499,11 +500,11 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Andy couldn't update that name. Look at it again and save. | server error | `convex/notes.ts:563` |  |
 | That name is longer than Andy can store. | server error | `convex/notes.ts:571` |  |
 | That is more names than Andy can keep for one person. | server error | `convex/notes.ts:575` |  |
-| Name the event. | server error | `convex/notes.ts:708` |  |
-| Andy can keep 32 people from one note. Save this, then add the rest in another note. | server error | `convex/notes.ts:717` |  |
-| That's longer than a fact. Try splitting it up. | server error | `convex/notes.ts:751` | That's too long for one detail. Try splitting it in two. |
-| Andy couldn't find that note. | server error | `convex/notes.ts:878` |  |
-| A note needs some words. To remove it, delete the note instead. | server error | `convex/notes.ts:893` |  |
+| Name the event. | server error | `convex/notes.ts:698` |  |
+| Andy can keep 32 people from one note. Save this, then add the rest in another note. | server error | `convex/notes.ts:707` |  |
+| That's longer than a fact. Try splitting it up. | server error | `convex/notes.ts:741` | That's too long for one detail. Try splitting it in two. |
+| Andy couldn't find that note. | server error | `convex/notes.ts:868` |  |
+| A note needs some words. To remove it, delete the note instead. | server error | `convex/notes.ts:883` |  |
 | Andy couldn't use that photo. | server error | `convex/photos.ts:93` |  |
 | That photo didn't finish uploading. Try again. | server error | `convex/photos.ts:100` |  |
 | That photo is too large. Try a smaller one. | server error | `convex/photos.ts:123` |  |

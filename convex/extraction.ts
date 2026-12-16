@@ -24,6 +24,14 @@ import {
   photoWordsValidator,
 } from "./extractionPrompt";
 import type { CardDraft, Draft, PhotoWords } from "./extractionPrompt";
+import {
+  EVENT_MAX_TOKENS,
+  EVENT_SCHEMA,
+  EVENT_SYSTEM_PROMPT,
+  cleanEventDraft,
+  eventDraftValidator,
+} from "./eventPrompt";
+import type { EventDraft } from "./eventPrompt";
 import { askClaude } from "./claude";
 
 
@@ -61,6 +69,18 @@ import { askClaude } from "./claude";
 // Anthropic, so none of them run for a stranger, nor for someone who has not
 // said yes to that (`requireAiAllowed`, which refuses signed-out callers too).
 
+/**
+ * `today` reaches the prompt, so it is a client string bound for a paid API
+ * like the transcript is. The screen sends `localToday()` ("2026-12-16", or the
+ * day a waiting note was kept, which came from the same function), so anything
+ * else is not a date and is refused before Claude is asked. Both readings.
+ */
+function checkToday(today: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) {
+    throw new ConvexError("Andy couldn't tell what day it is. Try again.");
+  }
+}
+
 export const fromTranscript = action({
   args: {
     text: v.string(),
@@ -82,6 +102,7 @@ export const fromTranscript = action({
   returns: draftValidator,
   handler: async (ctx, args) => {
     await requireAiAllowed(ctx);
+    checkToday(args.today);
 
     const text = args.text.trim();
     if (text === "") {
@@ -125,6 +146,50 @@ export const fromTranscript = action({
       label: "Extraction",
     })) as Draft;
     return peopleOnly(draft);
+  },
+});
+
+/**
+ * An event note: one recording about a gathering, read into the event and
+ * each person's own part (`docs/design/decisions/event-notes.md`; R2, R4).
+ *
+ * `fromTranscript` in every way that is not the shape — the same consent, the
+ * same empty and length refusals in the same words, the same model, the same
+ * user message with no subject (an event has none), the same error ladder in
+ * `askClaude`. It writes nothing; review confirms and `notes.saveEvent` saves.
+ */
+export const fromEventTranscript = action({
+  args: {
+    text: v.string(),
+    // The user's own today, as for `fromTranscript`.
+    today: v.string(),
+  },
+  returns: eventDraftValidator,
+  handler: async (ctx, args): Promise<EventDraft> => {
+    await requireAiAllowed(ctx);
+    checkToday(args.today);
+
+    const text = args.text.trim();
+    if (text === "") {
+      throw new ConvexError("There's nothing to save yet — try recording again.");
+    }
+    if (text.length > MAX_TRANSCRIPT_CHARS) {
+      throw new ConvexError(
+        "That note is longer than Andy can take in one go. Try splitting it into two.",
+      );
+    }
+
+    const raw = await askClaude({
+      model: EXTRACTION_MODEL,
+      maxTokens: EVENT_MAX_TOKENS,
+      system: EVENT_SYSTEM_PROMPT,
+      schema: EVENT_SCHEMA,
+      content: [{ type: "text", text: buildUserMessage(text, args.today) }],
+      label: "Event extraction",
+    });
+    // Quotes checked against what was said, facts and names cut to what
+    // `saveEvent` takes, animals out, and more than 32 people said, not hidden.
+    return cleanEventDraft(raw, text);
   },
 });
 
