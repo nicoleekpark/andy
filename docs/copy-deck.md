@@ -13,7 +13,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-583 strings, 13 with a planned change.
+581 strings, 13 with a planned change.
 
 ## Sign-in
 
@@ -567,7 +567,6 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Advanced search needs a connection. Names and words still work. | text | `src/components/home-bottom-bar.tsx:136` |  |
 | New note | VoiceOver | `src/components/home-bottom-bar.tsx:145` |  |
 | New note | text | `src/components/home-bottom-bar.tsx:154` |  |
-| M-4 118 C 24 114, 36 90, 46 74 C 54 60, 72 56, 84 64 C 70 56, 56 66, 56 82 C 56 100, 80 100, 85 68 C 84 84, 86 96, 94 98 C 100 96, 104 72, 106 62 C 108 80, 108 94, 108 100 C 110 80, 118 60, 128 62 C 138 64, 134 88, 138 98 C 140 102, 146 100, 150 92 C 153 72, 160 56, 174 56 C 180 56, 184 60, 185 64 C 172 58, 158 68, 158 84 C 158 100, 184 100, 188 70 C 190 50, 192 32, 190 20 C 188 40, 186 80, 192 98 C 194 102, 202 102, 206 94 C 208 86, 210 72, 212 62 C 212 80, 214 96, 224 96 C 234 96, 236 78, 238 62 C 238 90, 238 120, 232 136 C 226 150, 208 146, 216 130 C 224 116, 252 104, 270 96 C 288 90, 300 84, 312 76 C 328 64, 338 42, 324 38 C 310 34, 304 54, 318 64 C 332 74, 356 60, 404 46 | text | `src/components/name-mark.tsx:25` |  |
 | Andy | VoiceOver | `src/components/name-mark.tsx:46` |  |
 | People | text | `src/components/name-results.tsx:19` |  |
 | Open {…} | VoiceOver | `src/components/name-results.tsx:24` |  |
@@ -594,7 +593,6 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Remove | text | `src/components/removable-line.tsx:47` |  |
 | Delete {…} | VoiceOver | `src/components/removable-line.tsx:54` |  |
 | Delete | text | `src/components/removable-line.tsx:59` |  |
-| M-4 80 C 14 76, 28 68, 38 60 C 54 48, 64 26, 50 22 C 36 18, 30 38, 44 48 C 58 58, 80 44, 104 30 | text | `src/components/thread-loop.tsx:19` |  |
 | Andy couldn't write that just now. Your text is still here. Try again. | text | `src/components/write-to.tsx:115` |  |
 | Nothing was sent. Tap the arrow when you want Andy to write it. | text | `src/components/write-to.tsx:116` |  |
 | Andy couldn't reach the clipboard. Your text is still here — select it to copy it by hand. | text | `src/components/write-to.tsx:117` |  |

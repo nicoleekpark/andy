@@ -28,3 +28,11 @@ test("should not list text only a development build shows", () => {
   expect(deck).not.toContain("| lang: {…} |");
   expect(deck).not.toContain("| on-device: {…} |");
 });
+
+// The name mark and the launch loop are drawn from SVG path strings. Nobody
+// reads "M-4 118 C 24 114, …"; the legal review asked the script to skip them.
+test("should not list an SVG path", () => {
+  expect(deck).not.toMatch(/^\| M-4 /m);
+  // Words that start with M are still sentences.
+  expect(deck).toContain("| Message |");
+});
