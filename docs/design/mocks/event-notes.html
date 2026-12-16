@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event notes — three options</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Token values, named as in src/constants/theme.ts */
+:root{
+  --ink:#2A2622; --paper:#E8E6DE; --moss:#5C6B4F; --brass:#B8935A; --line:#B8B3A8;
+  --alert:#9F4C3B; --edge:#857E6D; --placeholder:#63605A; --scrim:rgba(42,38,34,.42);
+  --space-xs:4px; --space-sm:8px; --space-md:12px; --space-lg:16px; --space-xl:24px; --space-xxl:32px; --space-xxxl:48px;
+  --text-xs:12px; --text-sm:13px; --text-md:14px; --text-base:15px; --text-lg:16px; --text-xl:17px; --text-xxl:18px;
+  --radius-control:10px; --radius-card:16px; --radius-pill:999px;
+  --size-avatar:40px; --size-icon:22px; --size-touch:44px; --size-round:72px; --size-rule:2px;
+  --opacity-secondary:.8; --opacity-quiet:.7; --opacity-disabled:.5;
+  --display:"Lora",Georgia,serif; --utility:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d7cf;color:var(--ink);font:var(--text-base)/1.35 -apple-system,"SF Pro Text",system-ui,sans-serif;padding:var(--space-xl)}
+h1{font:500 22px var(--display);margin:0 0 var(--space-sm)}
+.note{max-width:900px;font-size:var(--text-md);margin:0 0 var(--space-lg)}
+.opt{margin:var(--space-xxl) 0 var(--space-lg)}
+.opt h2{font:500 20px var(--display);margin:0}
+.opt p{margin:var(--space-xs) 0 0;max-width:900px;font-size:var(--text-md)}
+.rowx{display:flex;gap:var(--space-xl);overflow-x:auto;padding:var(--space-md) 0 var(--space-lg);align-items:flex-start}
+figure{margin:0;flex:none}
+figcaption{font-size:var(--text-sm);margin:0 0 var(--space-sm);width:390px;font-weight:600}
+.phone{width:390px;height:780px;background:var(--paper);border:1px solid var(--edge);border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:44px;flex:none;font-size:var(--text-md);font-weight:600;padding:var(--space-md) var(--space-xl)}
+.nav{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 var(--space-lg);border-bottom:1px solid var(--line)}
+.nav .t{font:500 var(--text-xxl) var(--display)}
+.nav .i{width:var(--size-touch);height:var(--size-touch);display:flex;align-items:center;justify-content:center;font-size:var(--text-xxl)}
+.body{flex:1;overflow:hidden;padding:var(--space-lg)}
+.body.flush{padding:0}
+.fade{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+/* briefing */
+.brief{border-left:4px solid var(--brass);padding:var(--space-md) var(--space-lg);background:var(--paper);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:var(--space-md)}
+.brief b{font:500 var(--text-lg) var(--display)}
+.brief div{font-size:var(--text-md);opacity:var(--opacity-secondary)}
+/* rows */
+.prow{display:flex;align-items:center;gap:var(--space-md);min-height:56px;padding:var(--space-sm) 0;border-bottom:1px solid var(--line)}
+.av{width:var(--size-avatar);height:var(--size-avatar);border-radius:var(--radius-pill);background:var(--moss);color:var(--paper);display:flex;align-items:center;justify-content:center;font:var(--text-md) var(--display);flex:none}
+.av.ev{background:transparent;border:1px solid var(--edge);color:var(--ink);font-size:var(--text-xl)}
+.prow .n{font:var(--text-xl) var(--display)}
+.meta{font:var(--text-xs) var(--utility);opacity:var(--opacity-quiet)}
+.hd{font:500 var(--text-lg) var(--display);padding:var(--space-md) 0 var(--space-xs)}
+.hd.sticky{background:var(--paper);font-size:var(--text-md)}
+.strip{position:absolute;right:2px;top:150px;font:var(--text-xs) var(--utility);line-height:15px;text-align:center;width:20px}
+/* bottom bar */
+.bbar{flex:none;height:96px;border-top:1px solid var(--line);position:relative;padding:var(--space-lg) var(--space-lg) 0;background:var(--paper)}
+.search{height:var(--size-touch);border:1px solid var(--edge);border-radius:var(--radius-control);padding:var(--space-md);color:var(--placeholder);font-size:var(--text-lg);margin-right:56px}
+.plus{position:absolute;right:var(--space-lg);top:-24px;width:var(--size-round);height:var(--size-round);border-radius:var(--radius-pill);background:var(--moss);color:var(--paper);font-size:36px;display:flex;align-items:center;justify-content:center}
+/* controls */
+.seg{display:flex;border:1px solid var(--edge);border-radius:var(--radius-control);overflow:hidden}
+.seg span{flex:1;min-height:var(--size-touch);display:flex;align-items:center;justify-content:center;font-size:var(--text-base)}
+.seg span.on{background:var(--moss);color:var(--paper)}
+.pill{background:var(--moss);color:var(--paper);border-radius:var(--radius-pill);min-height:var(--size-touch);display:flex;align-items:center;justify-content:center;font-size:var(--text-lg);font-weight:600}
+.pill.off{opacity:var(--opacity-disabled)}
+.lnk{color:var(--moss);font-size:var(--text-base);min-height:var(--size-touch);display:flex;align-items:center}
+.label{font-size:var(--text-xs);letter-spacing:.6px;text-transform:uppercase;font-weight:600;margin:var(--space-lg) 0 var(--space-xs)}
+.field{border:1px solid var(--edge);border-radius:var(--radius-control);min-height:var(--size-touch);padding:var(--space-md);font-size:var(--text-lg);background:var(--paper)}
+.quiet{font-size:var(--text-md);opacity:var(--opacity-quiet)}
+.card{border:1px solid var(--edge);border-radius:var(--radius-card);padding:var(--space-lg)}
+.words{font-size:var(--text-base);line-height:1.45}
+.hint{font-size:var(--text-sm);opacity:var(--opacity-quiet);margin-top:var(--space-xs)}
+.sel{border:1px solid var(--moss);background:rgba(92,107,79,.1);border-radius:var(--radius-control);padding:var(--space-md);margin-top:var(--space-sm)}
+.opt1{border:1px solid var(--edge);border-radius:var(--radius-control);padding:var(--space-md);margin-top:var(--space-sm)}
+/* review blocks */
+.blk{border:1px solid var(--edge);border-radius:var(--radius-card);padding:var(--space-md) var(--space-lg);margin-top:var(--space-sm)}
+.blk .nm{font:500 var(--text-xl) var(--display)}
+.det{border-bottom:1px solid var(--line);min-height:var(--size-touch);display:flex;align-items:center;font-size:var(--text-md)}
+.col{display:flex;align-items:center;gap:var(--space-md);min-height:56px;border-bottom:1px solid var(--line)}
+.col .nm{font:var(--text-xl) var(--display)}
+.col .s{font-size:var(--text-sm);opacity:var(--opacity-quiet)}
+.chev{margin-left:auto;font-size:var(--text-md)}
+.sum{font-size:var(--text-md);font-weight:600;margin:var(--space-sm) 0}
+.warn{border-left:var(--size-rule) solid var(--alert);padding-left:var(--space-sm);font-size:var(--text-md);color:var(--alert);margin-top:var(--space-sm)}
+.rule{border-left:var(--size-rule) solid var(--line);padding-left:var(--space-sm)}
+/* profile */
+.tl{border-left:var(--size-rule) solid var(--line);margin-left:var(--space-xs);padding-left:var(--space-lg)}
+.ent{padding-bottom:var(--space-lg)}
+.src{color:var(--moss);font-size:var(--text-md);font-weight:600;display:flex;align-items:center;min-height:var(--size-touch);gap:var(--space-xs)}
+.src .d{font:var(--text-sm) var(--utility);color:var(--ink);font-weight:400}
+.dot{font-size:var(--text-md);margin:var(--space-xs) 0}
+.legend{font-size:var(--text-xs);opacity:var(--opacity-quiet);margin-top:var(--space-sm)}
+.tag{display:inline-block;border:1px solid var(--edge);border-radius:var(--radius-pill);padding:2px 10px;font-size:var(--text-sm);margin-right:var(--space-xs)}
+.rec{display:inline-block;color:var(--alert);font-weight:600}
+.chk{display:flex;align-items:center;gap:var(--space-md);min-height:var(--size-touch);margin-top:var(--space-lg);font-size:var(--text-lg)}
+.chk .box{width:var(--size-icon);height:var(--size-icon);border:1px solid var(--edge);border-radius:var(--space-xs);display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--paper);font-size:var(--text-md)}
+.chk .box.on{background:var(--moss);border-color:var(--moss)}
+.chip{display:inline-flex;align-items:center;min-height:var(--size-touch);border:1px solid var(--edge);border-radius:var(--radius-pill);padding:0 var(--space-md);color:var(--moss);font-size:var(--text-md);font-weight:600;margin:0 var(--space-sm) var(--space-sm) 0}
+.del{color:var(--alert);font-size:var(--text-lg);min-height:var(--size-touch);display:flex;align-items:center;justify-content:center;font-weight:600}
+.srcrow{display:flex;align-items:center;min-height:var(--size-touch);border-bottom:1px solid var(--line);color:var(--moss);font-size:var(--text-lg)}
+/* Restyle 2026-12-16: no boxed cards, Lora section headers, hairline rules, moss links (Settings' language) */
+.flat .label{font:500 var(--text-xl) var(--display);text-transform:none;letter-spacing:0;margin:var(--space-xl) 0 var(--space-xs)}
+.flat .hd{font:500 var(--text-xl) var(--display);padding:var(--space-lg) 0 var(--space-xs)}
+.flat .card{border:0;border-radius:0;padding:0 0 var(--space-md);border-bottom:1px solid var(--line)}
+.flat .words{font-size:var(--text-base)}
+.flat .pk{margin-top:0;border-bottom:1px solid var(--line);padding:var(--space-md) 0}
+.flat .pk .nm{font:700 var(--text-xl) var(--display);min-height:var(--size-touch)}
+/* People are separate rows: bold name, full-width hairline between, space.md above and below */
+.flat .pr{padding:var(--space-md) 0 var(--space-md) var(--space-lg);border-bottom:1px solid var(--line);font-size:var(--text-md)}
+.flat .pr b{font:700 var(--text-xl) var(--display);display:block}
+.flat .col{padding:var(--space-md) 0}
+.flat .col .nm{font-weight:700}
+.flat .blk{border-bottom:1px solid var(--line);padding-bottom:var(--space-md)}
+.flat .det:last-child{border-bottom:0}
+.flat .blk{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 var(--space-md);margin-top:var(--space-xs)}
+.flat .blk .nm{font:500 var(--text-xl) var(--display)}
+.flat .sel,.flat .opt1{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:var(--space-sm) 0;margin-top:0;min-height:var(--size-touch)}
+.flat .sel b{color:var(--moss)}
+.flat .sel::after{content:"✓ chosen";color:var(--moss);font-size:var(--text-sm);float:right}
+.flat .sum{font:500 var(--text-xl) var(--display);margin:var(--space-lg) 0 var(--space-xs)}
+.pk{margin-top:var(--space-md)}
+.pk .nm{color:var(--moss);font:500 var(--text-xl) var(--display);display:flex;min-height:var(--size-touch);align-items:center}
+</style>
+</head>
+<body>
+<h1>Event notes — three options, side by side</h1>
+<p class="note">HTML approximation of native screens: a design prototype, not production code. Token values are declared at the top under the names in <code>src/constants/theme.ts</code>. Copy is the brief's proposed copy. Row A, B and C are three different bundles (home, toggle, review, profile); the recommendation in <code>docs/design/decisions/event-notes.md</code> takes A's home and toggle, B's review ordering, and A's profile. The people and the party are invented for the mock.</p>
+
+<!-- ================= OPTION A ================= -->
+<div class="opt"><h2>Option A — Same list, one more section</h2>
+<p>Events sit under People. <code>about-kind-toggle</code> sits above <code>read-button</code>. <code>review</code> is stacked blocks, first 3 open. The source line is the first line of the timeline entry.</p></div>
+<div class="rowx">
+
+<figure><figcaption>A1 · home — 22 people, so the A–Z strip shows; Events under the Z</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i"></span><span class="t">Andy</span><span class="i">⚙</span></div>
+<div class="body">
+ <div class="brief"><b>Nothing coming up</b><div>Meetings with people you've written about show up here.</div></div>
+ <div class="hd sticky">A</div>
+ <div class="prow"><div class="av">AB</div><div><div class="n">Amara Bello</div><div class="meta">friend · 2 notes · 2026-12-14</div></div></div>
+ <div class="prow"><div class="av">CK</div><div><div class="n">Chris Kovacs</div><div class="meta">neighbor · 1 note · 2026-12-02</div></div></div>
+ <div class="hd sticky">D</div>
+ <div class="prow"><div class="av">DP</div><div><div class="n">Dana Park</div><div class="meta">1 note · 2026-12-14</div></div></div>
+ <div class="prow"><div class="av">…</div><div><div class="n quiet">… 17 more people</div></div></div>
+ <div class="hd" style="border-top:1px solid var(--line);margin-top:var(--space-sm)">Events</div>
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Holiday party</div><div class="meta">6 people · Dec 14</div></div></div>
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Anna's wedding</div><div class="meta">11 people · Oct 3</div></div></div>
+</div>
+<div class="strip">A<br>B<br>C<br>D<br>E<br>F<br>G<br>H<br>I<br>J<br>K<br>L<br>M<br>N<br>O<br>P<br>…<br>Z<br>#</div>
+<div class="fade" style="bottom:96px"></div>
+<div class="bbar"><div class="search">Find a name or a word</div><div class="plus">+</div></div></div>
+<div class="legend">Events sit past the Z. The strip is People only. Search finds events (labelled "Event"). With no event yet this screen is today's.</div></figure>
+
+<figure><figcaption>A2 · record--transcript — toggle above read-button</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">New note</span><span class="i"></span></div>
+<div class="body">
+ <p class="quiet" style="margin:0 0 var(--space-md)">Is this what you said? Fix any name or word, then let Andy read it.</p>
+ <div class="card"><div class="label" style="margin-top:0">What you said</div>
+ <div class="words">Holiday party at Dana's. Priya just started at the hospital in Austin, her son plays cello. Marcus is training for a marathon. Chen brought his sourdough, allergic to walnuts. Dana is moving to Denver in March. Sam's dog had puppies. Lena is learning to sail.</div></div>
+ <div class="label">About</div>
+ <div class="seg" role="radiogroup" aria-label="About"><span>About a person</span><span class="on">About an event</span></div>
+ <div class="hint">One person, or an evening with several? Andy keeps what you said about each one on their own page.</div>
+ <div class="pill" style="margin-top:var(--space-lg)">Let Andy read it</div>
+ <div class="lnk" style="justify-content:center">Record again</div>
+</div></div>
+<div class="legend">Default <b>About a person</b> every time. Hidden on a note started from a person's page and on photo-words.</div></figure>
+
+<figure><figcaption>A3 · review — 6 people: 3 open, 3 collapsed, one needs you</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">New note</span><span class="i"></span></div>
+<div class="body">
+ <div class="label" style="margin-top:0">What was it?</div>
+ <div class="field">Holiday party</div>
+ <div class="label">Who was there · 6</div>
+ <div class="sum">6 people · 1 needs you</div>
+ <div class="blk"><div class="nm">Marcus</div>
+  <div class="label" style="margin-top:var(--space-xs)">Which Marcus?</div>
+  <div class="sel" style="margin-top:0"><b>Marcus Hale</b><div class="meta">coworker · 3 notes · last 2026-11-20</div></div>
+  <div class="opt1"><b>Marcus Reyes</b><div class="meta">friend · 1 note · last 2026-09-02</div></div>
+  <div class="opt1">Someone new</div>
+  <div class="det">Training for a marathon</div></div>
+ <div class="blk"><div class="nm">Priya <span class="meta">· someone new</span></div>
+  <div class="det">Just started at the hospital in Austin</div><div class="det">Her son plays cello</div>
+  <div class="lnk">Leave Priya out</div></div>
+ <div class="col"><div><div class="nm">Chen</div><div class="s">2 details · Brought his sourdough…</div></div><span class="chev">›</span></div>
+ <div class="col"><div><div class="nm">Dana</div><div class="s">1 detail · Moving to Denver in March</div></div><span class="chev">›</span></div>
+ <div class="col"><div><div class="nm">Sam</div><div class="s">1 detail · His dog had puppies</div></div><span class="chev">›</span></div>
+</div><div class="fade" style="bottom:0"></div></div>
+<div class="legend">Scrolls on to Lena, the words, then <b>Remember this</b> (disabled, "Choose which Marcus."). 32 people ≈ 2,700pt, about 3.5 screens at normal text.</div></figure>
+
+<figure><figcaption>A4 · profile — Dana: the event as a source line in the timeline</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t"></span><span class="i">Edit</span></div>
+<div class="body">
+ <div style="display:flex;gap:var(--space-md);align-items:center"><div class="av" style="width:56px;height:56px;font-size:var(--text-xxl)">DP</div><div><div style="font:500 24px var(--display)">Dana Park</div><div class="meta">neighbor · first met 2024-05-11</div></div></div>
+ <div class="label">Notes</div>
+ <div class="tl">
+  <div class="ent"><div class="src">Holiday party · <span class="d">Dec 14</span> ›</div>
+   <div class="det">Moving to Denver in March</div><div class="det">Hosted; made the pie</div><div class="hint">▸ What you said</div></div>
+  <div class="ent"><div class="meta">2026-11-02</div><div class="det">Started a new job at the bank</div><div class="det">Sister visiting at Thanksgiving</div></div>
+ </div>
+ <div class="label">Mentioned in</div>
+ <div class="prow" style="min-height:var(--size-touch)"><div><span style="color:var(--moss)">Chris Kovacs</span> <span class="meta">· 2026-12-02</span><div class="quiet">"Dana lent me her ladder."</div></div></div>
+</div></div>
+<div class="legend">The event is not repeated under MENTIONED IN, which is only for people who came up in a note about someone else.</div></figure>
+</div>
+
+<!-- ================= OPTION B ================= -->
+<div class="opt"><h2>Option B — A tab, and review by exception</h2>
+<p><b>Revised 2026-12-16 after owner review (the lean).</b> <code>home-kind-toggle</code> (People | Events) shows once an event exists. B0 weighs the label. The choice is an "It's an event" checkbox directly above Let Andy read it (B3a–c). <code>review</code> opens only people who need you. The source line sits in the person's timeline (B5), opens the event page (B6), and the search answer cites it (B7).</p></div>
+<div class="rowx">
+
+<figure><figcaption>B1 · home — People tab (today's list, strip kept)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i"></span><span class="t">Andy</span><span class="i">⚙</span></div>
+<div class="body">
+ <div class="brief"><b>Nothing coming up</b><div>Meetings with people you've written about show up here.</div></div>
+ <div class="seg"><span class="on">People</span><span>Events</span></div>
+ <div class="hd sticky">A</div>
+ <div class="prow"><div class="av">AB</div><div><div class="n">Amara Bello</div><div class="meta">friend · 2 notes · 2026-12-14</div></div></div>
+ <div class="prow"><div class="av">CK</div><div><div class="n">Chris Kovacs</div><div class="meta">neighbor · 1 note · 2026-12-02</div></div></div>
+ <div class="hd sticky">D</div>
+ <div class="prow"><div class="av">DP</div><div><div class="n">Dana Park</div><div class="meta">1 note · 2026-12-14</div></div></div>
+</div>
+<div class="strip">A<br>B<br>C<br>D<br>E<br>F<br>G<br>H<br>I<br>J<br>K<br>L<br>M<br>N<br>O<br>P<br>…<br>Z<br>#</div>
+<div class="fade" style="bottom:96px"></div>
+<div class="bbar"><div class="search">Find a name or a word</div><div class="plus">+</div></div></div>
+<div class="legend">Segmented control only once an event exists. Always opens on People.</div></figure>
+
+<figure><figcaption>B2 · home — Events tab (no strip: it is a name index)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i"></span><span class="t">Andy</span><span class="i">⚙</span></div>
+<div class="body">
+ <div class="brief"><b>Nothing coming up</b><div>Meetings with people you've written about show up here.</div></div>
+ <div class="seg"><span>People</span><span class="on">Events</span></div>
+ <div class="prow" style="margin-top:var(--space-sm)"><div class="av ev">▦</div><div><div class="n">Holiday party</div><div class="meta">6 people · Dec 14</div></div></div>
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Anna's wedding</div><div class="meta">11 people · Oct 3</div></div></div>
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Book club, October</div><div class="meta">5 people · Oct 19</div></div></div>
+</div>
+<div class="bbar"><div class="search">Find a name or a word</div><div class="plus">+</div></div></div>
+<div class="legend">Newest first. Search ignores the tab and finds both.</div></figure>
+
+<figure class="flat"><figcaption>B0a · home — tab: People | Events (label decided: Events)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i"></span><span class="t">Andy</span><span class="i">⚙</span></div>
+<div class="body">
+ <div class="brief"><b>Nothing coming up</b><div>Meetings with people you've written about show up here.</div></div>
+ <div class="seg"><span class="on">People</span><span>Events</span></div>
+ <div class="prow"><div class="av">AB</div><div><div class="n">Amara Bello</div><div class="meta">friend · 2 notes · 2026-12-14</div></div></div>
+ <div class="prow"><div class="av">CK</div><div><div class="n">Chris Kovacs</div><div class="meta">neighbor · 1 note · 2026-12-02</div></div></div>
+ <div class="prow"><div class="av">DP</div><div><div class="n">Dana Park</div><div class="meta">1 note · 2026-12-14</div></div></div>
+ <div class="prow"><div class="av">PS</div><div><div class="n">Priya Shah</div><div class="meta">friend · 2 notes · 2026-12-14</div></div></div>
+</div>
+<div class="bbar"><div class="search">Find a name or a word</div><div class="plus">+</div></div></div>
+<div class="legend">Tab: one control above the list (the existing <code>draft-format-picker</code> look), People opens first. Events is one tap away at any length. Under 20 people there are no letter headings, as today.</div></figure>
+
+<figure class="flat"><figcaption>B0b · home — section: People, then Events</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i"></span><span class="t">Andy</span><span class="i">⚙</span></div>
+<div class="body">
+ <div class="brief"><b>Nothing coming up</b><div>Meetings with people you've written about show up here.</div></div>
+ <div class="hd">People</div>
+ <div class="prow"><div class="av">AB</div><div><div class="n">Amara Bello</div><div class="meta">friend · 2 notes · 2026-12-14</div></div></div>
+ <div class="prow"><div class="av">CK</div><div><div class="n">Chris Kovacs</div><div class="meta">neighbor · 1 note · 2026-12-02</div></div></div>
+ <div class="prow"><div class="av">DP</div><div><div class="n">Dana Park</div><div class="meta">1 note · 2026-12-14</div></div></div>
+ <div class="prow"><div class="av">PS</div><div><div class="n">Priya Shah</div><div class="meta">friend · 2 notes · 2026-12-14</div></div></div>
+ <div class="hd">Events</div>
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Holiday party</div><div class="meta">6 people · Dec 14</div></div></div>
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Anna's wedding</div><div class="meta">11 people · Oct 3</div></div></div>
+</div>
+<div class="bbar"><div class="search">Find a name or a word</div><div class="plus">+</div></div></div>
+<div class="legend">Section: two Lora headings (<code>fonts.displayMedium</code>, <code>textSize.xl</code>), same rows, nothing added to the chrome. With 20+ people Events sits past the Z; the strip is People only.</div></figure>
+
+<figure class="flat"><figcaption>B3a · record--transcript — "It's an event" checkbox, unchecked (default every note)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">New note</span><span class="i"></span></div>
+<div class="body">
+ <p class="quiet" style="margin:0 0 var(--space-md)">Is this what you said? Fix any name or word, then let Andy read it.</p>
+ <div class="card"><div class="label" style="margin-top:0">What you said</div>
+ <div class="words">Holiday party at Dana's. Priya is training for a marathon, her son plays cello. Marcus just started at the hospital in Austin. Chen brought his sourdough, allergic to walnuts. Dana is moving to Denver in March. Sam's dog had puppies. Lena is learning to sail.</div></div>
+ <div class="chk" role="checkbox" aria-checked="false"><span class="box"></span><span>It's an event</span></div>
+ <div class="pill" style="margin-top:var(--space-xs)">Let Andy read it</div>
+ <div class="lnk" style="justify-content:center">Record again</div>
+</div></div>
+<div class="legend">Whole row is the target, at least 44pt tall; box 22pt (size.icon) with an <code>edge</code> border (3.2:1). VoiceOver: "It's an event, checkbox, not checked". Always unchecked on a new note. Absent on a note started from a person's page and on photo-words.</div></figure>
+
+<figure class="flat"><figcaption>B3b · checked</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">New note</span><span class="i"></span></div>
+<div class="body">
+ <p class="quiet" style="margin:0 0 var(--space-md)">Is this what you said? Fix any name or word, then let Andy read it.</p>
+ <div class="card"><div class="label" style="margin-top:0">What you said</div>
+ <div class="words">Holiday party at Dana's. Priya is training for a marathon, her son plays cello. Marcus just started at the hospital in Austin. Chen brought his sourdough, allergic to walnuts. Dana is moving to Denver in March. Sam's dog had puppies. Lena is learning to sail.</div></div>
+ <div class="chk" role="checkbox" aria-checked="true"><span class="box on">✓</span><span>It's an event</span></div>
+ <div class="hint" style="margin:0 0 var(--space-sm) 34px">Andy keeps what you said about each person on their own page.</div>
+ <div class="pill">Let Andy read it</div>
+ <div class="lnk" style="justify-content:center">Record again</div>
+</div></div>
+<div class="legend">The hint appears only when checked (one line, quiet 0.7, 5.0:1). Checked is a ✓ in a moss box: shape and fill, not colour alone.</div></figure>
+
+<figure class="flat"><figcaption>B3c · checked, and AI reading not allowed (declined the permission sheet)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">New note</span><span class="i"></span></div>
+<div class="body">
+ <div class="card"><div class="label" style="margin-top:0">What you wrote</div>
+ <div class="words">Holiday party at Dana's. Priya is training for a marathon, her son plays cello. Marcus just started at the hospital in Austin…</div></div>
+ <div class="chk" role="checkbox" aria-checked="true"><span class="box on">✓</span><span>It's an event</span></div>
+ <div class="hint" style="margin:0 0 var(--space-sm) 34px">Andy has to read it to keep each person's part. Reading is off until you allow it.</div>
+ <div class="pill">Let Andy read it</div>
+ <div class="hint" style="text-align:center">Pressing it asks first (the same sheet as always).</div>
+ <div class="legend" style="margin-top:var(--space-lg)">Unchecked, this person still gets "Save as written" as today. Checked, <code>save-as-written-button</code> is replaced by this hint, because it cannot split people. Nothing is sent before Allow.</div>
+</div></div>
+</figure>
+
+<figure class="flat"><figcaption>B4 · review — people who need you open; the rest "Ready", collapsed</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">New note</span><span class="i"></span></div>
+<div class="body">
+ <div class="label" style="margin-top:0">What was it?</div>
+ <div class="field">Holiday party</div>
+ <div class="sum" style="margin-top:var(--space-lg)">6 people · 1 needs you</div>
+ <div class="blk"><div class="nm">Marcus</div>
+  <div class="label" style="margin-top:var(--space-xs)">Which Marcus?</div>
+  <div class="sel" style="margin-top:0"><b>Marcus Hale</b><div class="meta">coworker · 3 notes · last 2026-11-20</div></div>
+  <div class="opt1"><b>Marcus Reyes</b><div class="meta">friend · 1 note · last 2026-09-02</div></div>
+  <div class="opt1">Someone new</div></div>
+ <div class="label">Ready · 5</div>
+ <div class="col"><div><div class="nm">Priya</div><div class="s">Training for a marathon · Her son plays cello</div></div><span class="chev">›</span></div>
+ <div class="col"><div><div class="nm">Chen</div><div class="s">Brought his sourdough · Allergic to walnuts</div></div><span class="chev">›</span></div>
+ <div class="col"><div><div class="nm">Dana</div><div class="s">Moving to Denver in March</div></div><span class="chev">›</span></div>
+ <div class="col"><div><div class="nm">Sam</div><div class="s">His dog had puppies</div></div><span class="chev">›</span></div>
+</div><div class="fade" style="bottom:0"></div></div>
+<div class="legend">Each Ready row shows its first two details, so skimming works. Skipping is the risk: opening is optional.</div></figure>
+
+<figure class="flat"><figcaption>B5 · profile — Priya, existing, after the event is saved (revised: in the timeline, no "At events" section)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t"></span><span class="i">Edit</span></div>
+<div class="body">
+ <div style="display:flex;gap:var(--space-md);align-items:center"><div class="av" style="width:56px;height:56px;font-size:var(--text-xxl)">PS</div><div><div style="font:500 24px var(--display)">Priya Shah</div><div class="meta">friend · first met 2025-09-14</div></div></div>
+ <div class="label">Notes</div>
+ <div class="tl">
+  <div class="ent"><div class="src">Holiday party · <span class="d">Dec 14</span> ›</div>
+   <div class="det">Training for a marathon</div><div class="det">Her son plays cello</div><div class="hint">▸ What you said at the party</div></div>
+  <div class="ent"><div class="meta">2026-11-02</div><div class="det">Works at the clinic on Main Street</div><div class="det">Likes hiking</div><div class="hint">▸ What you said</div></div>
+ </div>
+ <div class="pill" style="margin-top:var(--space-md)">Write to Priya</div>
+</div></div>
+<div class="legend">Tapping the source line opens the event page (B6). It is the whole line, 44pt tall. Her earlier note keeps today's date line; a party entry swaps the date for the source line, which already holds the date. Sorted by the event's date among her notes.</div></figure>
+
+<figure class="flat"><figcaption>B6 · profile--event — Holiday party (from the Events tab or Priya's line)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t"></span><span class="i">Edit</span></div>
+<div class="body">
+ <div style="font:500 26px var(--display)">Holiday party</div>
+ <div class="meta">Dec 14 · 6 people</div>
+ <div class="label">What to remember</div>
+ <div class="det">At Dana's house</div><div class="det">Everyone brought a dish</div>
+ <div class="label">Who was there · 6</div>
+ <div class="pk"><div class="nm">Priya Shah ›</div><div class="det">Training for a marathon</div><div class="det">Her son plays cello</div></div>
+ <div class="pk"><div class="nm">Marcus Hale ›</div><div class="det">Just started at the hospital in Austin</div></div>
+ <div class="pk"><div class="nm">Chen ›</div><div class="det">Brought his sourdough</div><div class="det">Allergic to walnuts</div></div>
+ <div class="quiet" style="margin-top:var(--space-sm)">Dana, Sam, Lena below…</div>
+</div><div class="fade"></div></div>
+<div class="legend">Each name is a <code>moss</code> link to that person (44pt). Below: <b>What you said</b> in full (<code>note-source-text</code>, copyable), then <b>Delete this event</b> (<code>alert</code>, below). No Add a note, no Write to: you do not write to a party. Edit fixes the name, the details and the words.</div></figure>
+
+<figure class="flat"><figcaption>B6b · profile--event, bottom — the words and Delete</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t"></span><span class="i">Edit</span></div>
+<div class="body">
+ <div class="pk" style="margin-top:0"><div class="nm" style="color:var(--moss)">Lena ›</div><div class="det">Learning to sail</div></div>
+ <div class="pk"><div class="nm">Sam ›</div><div class="det">His dog had puppies</div></div>
+ <div class="label">What you said</div>
+ <div class="card words">Holiday party at Dana's. Priya is training for a marathon, her son plays cello. Marcus just started at the hospital in Austin. Chen brought his sourdough, allergic to walnuts. Dana is moving to Denver in March. Sam's dog had puppies. Lena is learning to sail.</div>
+ <div class="del" style="margin-top:var(--space-xl)">Delete this event</div>
+ <div class="hint" style="text-align:center">Asks first: "The note, and what Andy kept for each person from it, go. People you chose stay."</div>
+</div></div>
+<div class="legend">A person Andy made only for this event is removed too (<code>convex/cleanup.ts</code>); the dialog says so.</div></figure>
+
+<figure class="flat"><figcaption>B7 · ask — "Who's training for a marathon?" (Advanced search answer)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">Advanced search</span><span class="i"></span></div>
+<div class="body">
+ <div class="field">Who's training for a marathon?</div>
+ <div class="label">Answer</div>
+ <div style="font-size:var(--text-lg);line-height:1.4">Priya is training for a marathon. You wrote that after the Holiday party.</div>
+ <div class="label">From the marked notes below</div>
+ <div class="det" style="min-height:var(--size-touch)"><b>Priya:&nbsp;</b>training for a marathon</div>
+ <div class="meta" style="padding:var(--space-sm) 0;border-bottom:1px solid var(--line)">used in the answer · event</div>
+ <div class="srcrow"><span>Holiday party · Dec 14</span><span class="chev">›</span></div>
+ <div class="srcrow"><span>Priya</span><span class="chev">›</span></div>
+ <div class="lnk">1 note not used ›</div>
+ <div class="hint">The marathon sits in the event's own lines for each person, so a long party is not cut before Priya.</div>
+</div></div>
+<div class="legend">Two plain moss text rows, both 44pt: the event opens B6, the person opens B5. VoiceOver: "Source: the event Holiday party, December 14" / "Source: Priya". Real behaviour needs the server change in Options.</div></figure>
+
+<figure class="flat"><figcaption>B7b · ask — several people in the answer</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">Advanced search</span><span class="i"></span></div>
+<div class="body">
+ <div class="field">Who's training for a marathon?</div>
+ <div class="label">Answer</div>
+ <div style="font-size:var(--text-lg);line-height:1.4">Priya and Tom are both training. Priya is running the Boston marathon in April. Tom started training for his first half marathon after the holiday party.</div>
+ <div class="label">Sources</div>
+ <div class="srcrow" style="border-bottom:0"><span>Holiday party · Dec 14</span><span class="chev">›</span></div>
+ <div class="pr"><b>Priya</b><div>Training for the April marathon</div></div>
+ <div class="pr"><b>Tom</b><div>First half marathon</div></div>
+ <div class="srcrow" style="margin-top:var(--space-sm);border-top:1px solid var(--line)"><span>Coffee with Tom · Nov 30</span><span class="chev">›</span></div>
+ <div class="srcrow"><span>Priya</span><span class="chev">›</span></div>
+ <div class="srcrow"><span>Tom</span><span class="chev">›</span></div>
+</div></div>
+<div class="legend">Each person is its own row: bold name, a full-width <code>line</code> hairline between people, <code>space.md</code> above and below. People of one event sit grouped under that event's row. The event, the coffee note and each person are separate 44pt moss rows that open B6, that note, B5.</div></figure>
+</div>
+
+<!-- ================= OPTION C ================= -->
+<div class="opt"><h2>Option C — A door, a suggestion, one person at a time</h2>
+<p>One <code>home-events-row</code> opens <code>events-list</code>. There is no toggle; <code>about-kind-switch</code> and a suggestion line do it. <code>review</code> is a pager. Profile as A.</p></div>
+<div class="rowx">
+
+<figure><figcaption>C1 · home — one row to events, top of the list</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i"></span><span class="t">Andy</span><span class="i">⚙</span></div>
+<div class="body">
+ <div class="brief"><b>Nothing coming up</b><div>Meetings with people you've written about show up here.</div></div>
+ <div class="prow"><div class="av ev">▦</div><div class="n">Events</div><span class="meta" style="margin-left:auto">3</span><span class="chev">›</span></div>
+ <div class="hd sticky">A</div>
+ <div class="prow"><div class="av">AB</div><div><div class="n">Amara Bello</div><div class="meta">friend · 2 notes · 2026-12-14</div></div></div>
+ <div class="prow"><div class="av">CK</div><div><div class="n">Chris Kovacs</div><div class="meta">neighbor · 1 note · 2026-12-02</div></div></div>
+ <div class="hd sticky">D</div>
+ <div class="prow"><div class="av">DP</div><div><div class="n">Dana Park</div><div class="meta">1 note · 2026-12-14</div></div></div>
+</div>
+<div class="strip">A<br>B<br>C<br>D<br>E<br>F<br>G<br>H<br>I<br>J<br>K<br>L<br>M<br>N<br>O<br>P<br>…<br>Z<br>#</div>
+<div class="fade" style="bottom:96px"></div>
+<div class="bbar"><div class="search">Find a name or a word</div><div class="plus">+</div></div></div>
+<div class="legend">The row exists only once there is an event.</div></figure>
+
+<figure><figcaption>C2 · events-list (pushed screen)</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">Events</span><span class="i"></span></div>
+<div class="body">
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Holiday party</div><div class="meta">6 people · Dec 14</div></div></div>
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Anna's wedding</div><div class="meta">11 people · Oct 3</div></div></div>
+ <div class="prow"><div class="av ev">▦</div><div><div class="n">Book club, October</div><div class="meta">5 people · Oct 19</div></div></div>
+</div></div>
+<div class="legend">An ordinary list, the same row as the other two options.</div></figure>
+
+<figure><figcaption>C3 · record--transcript — no toggle; a suggestion because 3 saved names were found</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">New note</span><span class="i"></span></div>
+<div class="body">
+ <p class="quiet" style="margin:0 0 var(--space-md)">Is this what you said? Fix any name or word, then let Andy read it.</p>
+ <div class="card"><div class="label" style="margin-top:0">What you said</div>
+ <div class="words">Holiday party at Dana's. Priya just started at the hospital in Austin, her son plays cello. Marcus is training for a marathon. Chen brought his sourdough, allergic to walnuts. Dana is moving to Denver in March…</div></div>
+ <div class="rule" style="margin-top:var(--space-lg)"><div style="font-size:var(--text-base)">Several people came up. Keep each one's part?</div>
+  <div class="lnk" style="font-weight:600">Yes, it was an event</div></div>
+ <div class="pill" style="margin-top:var(--space-sm)">Let Andy read it</div>
+ <div class="lnk" style="justify-content:center">Record again</div>
+ <div class="hint" style="text-align:center">With fewer saved names, only a quiet "About an evening with several people?" shows here.</div>
+</div></div>
+<div class="legend">Never switches silently. A party of strangers gets the quiet line only: the discoverability cost.</div></figure>
+
+<figure><figcaption>C4 · review — pager, 2 of 6; Remember fixed below</figcaption>
+<div class="phone"><div class="status">9:41</div>
+<div class="nav"><span class="i">‹</span><span class="t">New note</span><span class="i"></span></div>
+<div class="body">
+ <div class="label" style="margin-top:0">What was it?</div>
+ <div class="field">Holiday party</div>
+ <div style="display:flex;align-items:center;justify-content:space-between;margin:var(--space-lg) 0 var(--space-xs)">
+  <div class="seg" style="width:var(--size-touch);min-height:var(--size-touch);align-items:center;justify-content:center"><span style="min-height:var(--size-touch)">‹</span></div>
+  <div class="sum" style="margin:0">2 of 6</div>
+  <div class="seg" style="width:var(--size-touch)"><span>›</span></div></div>
+ <div class="blk"><div class="nm">Priya <span class="meta">· someone new</span></div>
+  <div class="det">Just started at the hospital in Austin</div><div class="det">Her son plays cello</div>
+  <div class="lnk" style="font-size:var(--text-sm)">+ Add a detail</div>
+  <div class="lnk">Leave Priya out</div></div>
+ <div class="warn">Page 3: choose which Marcus.</div>
+</div>
+<div class="bbar" style="height:auto;padding-bottom:var(--space-lg)"><div class="pill off">Remember this</div></div></div>
+<div class="legend">Same height at 6 or 32 people; 32 steps for 32. Everyone but one is hidden.</div></figure>
+</div>
+
+<p class="note"><b>Contrast pairings used, no new ones:</b> moss text on paper 4.58:1 · paper on moss 4.58:1 · ink on paper · meta at opacity 0.7 5.0:1 · alert on paper 4.71:1. Targets 44pt or more. No dark mode, no new token.</p>
+</body>
+</html>
