@@ -64,7 +64,7 @@ against the live system (app-store-reviewer, 2026-10-15):
 > • Gone when you say. Delete a note, a person, or everything, in the app.
 >
 > ASKED FIRST
-> Reading your notes, searching them by meaning and drafting follow-ups are done by Anthropic (Claude) and OpenAI. Andy asks before anything is sent. They don't train on it, and they delete it within 30 days. Say no, and you can still keep notes exactly as you wrote them. Change your mind any time in Settings.
+> Reading your notes, searching them by meaning and drafting follow-ups are done by Anthropic (Claude) and OpenAI. Andy asks before anything is sent. They don't train on it. Say no, and you can still keep notes exactly as you wrote them. Change your mind any time in Settings.
 >
 > Andy can be locked with Face ID. English at launch.
 
@@ -76,7 +76,6 @@ Length: about 1,900 characters. Check each line against the code on submission d
 | "and shows which ones" | Advanced search cites its sources (day 5) |
 | "Calendar names … never leave it" | On-phone matching (#127) **and build 4 retired** |
 | "Asked first …" | **The production `aiPermission` row is deleted.** Before that it is untrue (the same gate as the policy) |
-| "they delete it within 30 days" | Anthropic and OpenAI API terms, re-read on the day |
 | "Face ID" | App lock (day 9) |
 
 ## Screenshot captions (one line each, in order)

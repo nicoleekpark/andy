@@ -144,7 +144,9 @@ Functionality 목적의 서비스 제공자 공유로 밝히며, Apple은 이를
   - Reads what you write
   - Anthropic and OpenAI: *"Read it only to do this for you. They don't
     train on it, and delete it within 30 days."* (두 회사의 API 정책으로 확인함.
-    "저장하지 않는다"는 zero-data-retention 계약이 있어야 해서 출시 후 과제)
+    "저장하지 않는다"는 zero-data-retention 계약이 있어야 해서 출시 후 과제).
+    **2026-12-16 대체 (법률 검토):** 이제 시트는 "Read it only to do this for you.
+    They don't train on it."만 말한다. 보관 기간은 Andy가 약속할 수 없다.
   - Stays yours
 
   그 아래 Privacy policy 링크, Allow, Not now.

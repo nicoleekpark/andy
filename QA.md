@@ -1030,7 +1030,7 @@ Needs the switch **on**: on a dev build against the dev deployment (no `aiPermis
 | # | Do this | Expect | |
 |---|---|---|---|
 | 35.1 | Sign in, unlock | **Nothing is asked.** Home as usual | ⬜ |
-| 35.2 | + → Write, type, **Let Andy read it** | **Let Andy read your notes?** slides up: three rows (reads what you write · Anthropic and OpenAI — *don't train on it, delete it within 30 days* · stays yours), **Allow**, **Not now** | ⬜ |
+| 35.2 | + → Write, type, **Let Andy read it** | **Let Andy read your notes?** slides up: three rows (reads what you write · Anthropic and OpenAI — *don't train on it*, and no retention period anywhere · stays yours), **Allow**, **Not now** | ⬜ |
 | 35.3 | **Allow** | It reads at once. Settings → What Andy sends says *You've allowed this.* | ⬜ |
 | 35.4 | Fresh account: **Not now** at 35.2 | Words stay, nothing read. Force-quit and reopen, write another note: **no sheet appears by itself** | ⬜ |
 | 35.5 | After 35.4, tap **Let Andy read it**, **Photo**, **Advanced search** or **Draft a follow-up** | Each asks — you reached for it — and Not now sends nothing (the photo is dropped, not read) | ⬜ |
