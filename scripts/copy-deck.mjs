@@ -148,10 +148,18 @@ function sentenceLike(text) {
   return /^[A-Z{]/.test(text) && /\s/.test(text) || /[.?!…]$/.test(text);
 }
 
+/**
+ * Shown only in a development build: `__DEV__ && …`, `if (__DEV__)`, or the
+ * true side of `__DEV__ ? … : …` (the capture screen's measurement panel). The
+ * false side of that ternary is what a release build shows, so it stays in.
+ */
 function insideDevOnly(node) {
-  for (let n = node.parent; n; n = n.parent) {
+  for (let from = node, n = node.parent; n; from = n, n = n.parent) {
     if (ts.isBinaryExpression(n) && n.left.getText() === "__DEV__") return true;
     if (ts.isIfStatement(n) && n.expression.getText() === "__DEV__") return true;
+    if (ts.isConditionalExpression(n) && n.condition.getText() === "__DEV__" && from === n.whenTrue) {
+      return true;
+    }
   }
   return false;
 }

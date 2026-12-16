@@ -18,3 +18,13 @@ test("should not list what only a model or a log reads", () => {
   expect(deck).not.toContain("You help the sender write a message");
   expect(deck).not.toContain("| Write to screenshot | server error |");
 });
+
+// The capture screen's measurement panel sits on the true side of
+// `{__DEV__ ? (…) : null}`. A release build never shows it, so neither does
+// the deck: the legal review read "not started yet" as text shipped to people.
+test("should not list text only a development build shows", () => {
+  expect(deck).not.toContain("| not started yet |");
+  expect(deck).not.toContain("| scoped to: {…} |");
+  expect(deck).not.toContain("| lang: {…} |");
+  expect(deck).not.toContain("| on-device: {…} |");
+});

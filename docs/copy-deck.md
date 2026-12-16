@@ -13,7 +13,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-587 strings, 13 with a planned change.
+583 strings, 13 with a planned change.
 
 ## Sign-in
 
@@ -239,10 +239,6 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Pause | label | `src/components/capture-screen.tsx:2881` |  |
 | Done | label | `src/components/capture-screen.tsx:2889` |  |
 | Record | label | `src/components/capture-screen.tsx:2900` |  |
-| not started yet | text | `src/components/capture-screen.tsx:2924` |  |
-| scoped to: {…} | text | `src/components/capture-screen.tsx:2926` |  |
-| lang: {…} | text | `src/components/capture-screen.tsx:2936` |  |
-| on-device: {…} | text | `src/components/capture-screen.tsx:2942` |  |
 
 ## Profile
 
