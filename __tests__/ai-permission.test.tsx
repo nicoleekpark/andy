@@ -166,7 +166,9 @@ test("should ask at the first thing that reads, and remember a yes on the server
 
   await askAndy("who moved to Berlin");
   expect(screen.getByText(SHEET_TITLE)).toBeTruthy();
-  expect(screen.getByText(/delete it within 30 days/)).toBeTruthy();
+  expect(screen.getByText("Read it only to do this for you. They don't train on it.")).toBeTruthy();
+  // A retention period is not Andy's to promise (legal review, 2026-12-16).
+  expect(screen.queryByText(/30 days/)).toBeNull();
   await press("Allow");
 
   expect(allow).toHaveBeenCalledTimes(1);

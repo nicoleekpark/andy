@@ -531,17 +531,17 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Reads what you write | title | `src/components/ai-permission-sheet.tsx:31` |  |
 | Pulls out who it's about and what to remember, and finds it again when you ask. | body | `src/components/ai-permission-sheet.tsx:32` |  |
 | Anthropic and OpenAI | title | `src/components/ai-permission-sheet.tsx:36` |  |
-| Read it only to do this for you. They don't train on it, and delete it within 30 days. | body | `src/components/ai-permission-sheet.tsx:37` |  |
-| Stays yours | title | `src/components/ai-permission-sheet.tsx:41` |  |
-| Calendar names never leave this phone. Andy never sends anything to the people you write about. | body | `src/components/ai-permission-sheet.tsx:42` |  |
-| Let Andy read your notes? | text | `src/components/ai-permission-sheet.tsx:61` |  |
-| Privacy policy | label | `src/components/ai-permission-sheet.tsx:84` |  |
-| Allow | VoiceOver | `src/components/ai-permission-sheet.tsx:95` |  |
-| Saving… | text | `src/components/ai-permission-sheet.tsx:102` |  |
-| Allow | text | `src/components/ai-permission-sheet.tsx:102` |  |
-| Not now | VoiceOver | `src/components/ai-permission-sheet.tsx:106` |  |
-| Not now | text | `src/components/ai-permission-sheet.tsx:112` |  |
-| Not now: you can still write notes and save them as you wrote them. Andy won't ask again unless you reach for something it reads. You can change this in Settings. | text | `src/components/ai-permission-sheet.tsx:116` |  |
+| Read it only to do this for you. They don't train on it. | body | `src/components/ai-permission-sheet.tsx:40` |  |
+| Stays yours | title | `src/components/ai-permission-sheet.tsx:44` |  |
+| Calendar names never leave this phone. Andy never sends anything to the people you write about. | body | `src/components/ai-permission-sheet.tsx:45` |  |
+| Let Andy read your notes? | text | `src/components/ai-permission-sheet.tsx:64` |  |
+| Privacy policy | label | `src/components/ai-permission-sheet.tsx:87` |  |
+| Allow | VoiceOver | `src/components/ai-permission-sheet.tsx:98` |  |
+| Saving… | text | `src/components/ai-permission-sheet.tsx:105` |  |
+| Allow | text | `src/components/ai-permission-sheet.tsx:105` |  |
+| Not now | VoiceOver | `src/components/ai-permission-sheet.tsx:109` |  |
+| Not now | text | `src/components/ai-permission-sheet.tsx:115` |  |
+| Not now: you can still write notes and save them as you wrote them. Andy won't ask again unless you reach for something it reads. You can change this in Settings. | text | `src/components/ai-permission-sheet.tsx:119` |  |
 | Andy couldn't save that. Check your connection and try again. | message | `src/components/ai-section.tsx:33` |  |
 | Keep sending | button | `src/components/ai-section.tsx:42` |  |
 | Stop sending | button | `src/components/ai-section.tsx:43` |  |

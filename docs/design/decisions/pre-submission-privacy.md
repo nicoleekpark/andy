@@ -156,7 +156,9 @@ Owner, 2026-10-14. Built in #175, #176, #177 and #178 (all merged).
   - Anthropic and OpenAI: *"Read it only to do this for you. They don't
     train on it, and delete it within 30 days."* (checked against both API
     policies; "don't save" would need zero-data-retention agreements, a
-    task for after launch)
+    task for after launch). **Superseded 2026-12-16 (legal review):** the
+    sheet now says only "Read it only to do this for you. They don't train
+    on it." A retention period isn't Andy's to promise.
   - Stays yours
 
   Then the Privacy policy link, Allow and Not now.

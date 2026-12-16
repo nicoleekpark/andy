@@ -34,7 +34,11 @@ const ROWS: { symbol: SFSymbol; title: string; body: string }[] = [
   {
     symbol: "arrow.left.arrow.right",
     title: "Anthropic and OpenAI",
-    body: "Read it only to do this for you. They don't train on it, and delete it within 30 days.",
+    // No retention period: Andy cannot keep a promise about how long the
+    // providers hold it, and their published policies can change (legal
+    // review, 2026-12-16). The revised privacy policy names no period either
+    // and links to their terms.
+    body: "Read it only to do this for you. They don't train on it.",
   },
   {
     symbol: "lock",
