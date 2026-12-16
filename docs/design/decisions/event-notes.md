@@ -257,7 +257,7 @@ B is the better tool only if QA shows events are common. The designer's point ho
 
 ## Final design
 
-The owner chose this on 2026-12-15 and 2026-12-16. **Build order:** after the home widget, which stays first after V1 (`PROJECT_SCOPE.md`). Designed, not built.
+The owner chose this on 2026-12-15 and 2026-12-16. **Build order (owner, 2026-12-16):** in V1, built now and shipped in this submission. 1.0.1 is the home widget, then Write to (`PROJECT_SCOPE.md`, "The submission cut").
 
 - **Name: Events.** One word everywhere ("It's an event", the Events tab, iOS Calendar later).
 - **Capture (B3a–c):** an **It's an event** checkbox directly above **Let Andy read it**, unticked on every new note. If AI reading was declined, the hint says "Andy needs to read it to keep each person's part." Declining sends the note back to a person note with Save as written. The checkbox is hidden on `photo-words` until QA shows a real group photo.
