@@ -117,6 +117,9 @@ function readable(text) {
   if (/^[A-Z0-9_]+$/.test(t)) return false; // CONSTANTS
   if (/^(https?:|andy:|\/)/.test(t)) return false;
   if (/^[a-z]{2}-[A-Z]{2}$/.test(t)) return false; // locale codes
+  // An SVG path ("M-4 118 C 24 114, …"): a drawing's coordinates, not words.
+  // It must hold a digit, so a word spelled from path letters ("Match") stays.
+  if (/^[Mm][\d\s,.\-MmLlHhVvCcSsQqTtAaZz]*\d[\d\s,.\-MmLlHhVvCcSsQqTtAaZz]*$/.test(t)) return false;
   return /[A-Za-z]/.test(t);
 }
 
