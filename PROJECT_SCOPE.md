@@ -271,6 +271,14 @@ Submission is set for **2026-12-14**. On 2026-12-11 every Must-have was audited 
 
 **Added to V1 on 2026-12-16 (owner): Event notes** (Could Have entry and `docs/design/decisions/event-notes.md`). A tester recorded one note about a whole holiday party, and Andy kept one person and only a quote for everyone else. Submission moves until it is built and checked; build 9 is not submitted. **1.0.1 is now the home widget, then Write to** (owner, 2026-12-16). This replaces "1.0.1 means finishing a feature V1 already contains" above.
 
+**Also added to V1 on 2026-12-16 (owner): keeping never needs AI or a connection.** Only Andy reading a note (pulling out details) and Advanced search need either.
+- **AI declined:** an event can be kept by typing its name and who was there. It gets no per-person details; the note is saved as written.
+- **Offline, anything (typed or spoken, person or event):** kept as a **draft** on the phone, word for word, with whether it is an event. Home says how many drafts are waiting.
+- **Reopening a draft is like writing it just now.** Names are checked against who is kept *now* (This X? / Someone new). Then the person chooses Let Andy read it, or Save as written. So saving always happens online and against the current list, and nothing has to be merged or synced. A draft is not on anyone's page until it is saved.
+- The two stores become one **Drafts** list: the offline outbox, which Andy used to read by itself, and the capture screen's drafts. It holds up to **20**, up from 3.
+
+This replaces how "Offline notes" above worked: Andy reading waiting notes by itself, and its own count on home.
+
 **Known issue, not fixed for V1: opening a new build offline for the first time.** Read from the code but not reproduced on a device (`dev-reports/day-16.dev.md` §3.1): Clerk 4.14 keys its session cache differently from 4.6. A phone that opens build 6 with no connection before it has opened it online may land on sign-in. The release note says to open the update once online. App Review tests online.
 
 **Small gaps, each its own PR, all before submission:**
