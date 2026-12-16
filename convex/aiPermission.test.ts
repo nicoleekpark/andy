@@ -97,6 +97,8 @@ const IMAGE = { imageBase64: "aGVsbG8=", mediaType: "image/jpeg" as const };
 function everyAiAction(as: ReturnType<ReturnType<typeof convexTest>["withIdentity"]>, profileId: string) {
   return {
     fromTranscript: () => as.action(api.extraction.fromTranscript, { text: "Met Priya.", today: "2026-10-14" }),
+    fromEventTranscript: () =>
+      as.action(api.extraction.fromEventTranscript, { text: "Party at Mina's. Priya ran.", today: "2026-10-14" }),
     fromPhoto: () => as.action(api.extraction.fromPhoto, IMAGE),
     fromBusinessCard: () => as.action(api.extraction.fromBusinessCard, IMAGE),
     recall: () => as.action(api.search.recall, { query: "who runs a climbing gym" }),
@@ -137,8 +139,8 @@ test("should let every AI action through once the person says yes", async () => 
     // Past the guard, each fails on the stubbed provider instead.
     await expect(call(), name).rejects.not.toThrow(AI_NOT_ALLOWED);
   }
-  // The four Claude calls, and the question's embedding.
-  expect(createMessage).toHaveBeenCalledTimes(4);
+  // The five Claude calls, and the question's embedding.
+  expect(createMessage).toHaveBeenCalledTimes(5);
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 

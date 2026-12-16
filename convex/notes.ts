@@ -17,6 +17,8 @@ import schema from "./schema";
 import { getAuthenticatedUser } from "./users";
 import {
   MAX_DRAFT_CHARS,
+  MAX_FACT_CHARS,
+  MAX_MENTIONS,
   MAX_NAME_CHARS,
   MAX_TRANSCRIPT_CHARS,
   draftValidator,
@@ -34,8 +36,6 @@ import {
  * through which one user could reach another user's row, so there is nothing to
  * forget to check.
  */
-
-const MAX_MENTIONS = 32;
 
 /** How far back a kept-offline note may be dated. */
 export const MAX_KEPT_AGE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -629,16 +629,6 @@ export const saveCapture = mutation({
     return { profileId, noteId, createdProfile, createdMentionCount };
   },
 });
-
-/**
- * How long a single fact may run.
- *
- * `MAX_DRAFT_CHARS` bounded a whole draft on the way in, but that ceiling lived
- * on the capture path and this is a second public door into the same rows. A
- * fact is a short sentence; anything past this is somebody pasting a document
- * into a field, which costs them storage and costs every later read.
- */
-const MAX_FACT_CHARS = 500;
 
 /**
  * Saving an event: one recording about a gathering, with each person's part
