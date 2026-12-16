@@ -532,26 +532,26 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Reads what you write | title | `src/components/ai-permission-sheet.tsx:31` |  |
 | Pulls out who it's about and what to remember, and finds it again when you ask. | body | `src/components/ai-permission-sheet.tsx:32` |  |
 | Anthropic and OpenAI | title | `src/components/ai-permission-sheet.tsx:36` |  |
-| Read it only to do this for you. They don't train on it. | body | `src/components/ai-permission-sheet.tsx:40` |  |
-| Stays yours | title | `src/components/ai-permission-sheet.tsx:44` |  |
-| Calendar names never leave this phone. Andy never sends anything to the people you write about. | body | `src/components/ai-permission-sheet.tsx:45` |  |
-| Let Andy read your notes? | text | `src/components/ai-permission-sheet.tsx:64` |  |
-| Privacy policy | label | `src/components/ai-permission-sheet.tsx:87` |  |
-| Allow | VoiceOver | `src/components/ai-permission-sheet.tsx:98` |  |
-| Saving… | text | `src/components/ai-permission-sheet.tsx:105` |  |
-| Allow | text | `src/components/ai-permission-sheet.tsx:105` |  |
-| Not now | VoiceOver | `src/components/ai-permission-sheet.tsx:109` |  |
-| Not now | text | `src/components/ai-permission-sheet.tsx:115` |  |
-| Not now: you can still write notes and save them as you wrote them. Andy won't ask again unless you reach for something it reads. You can change this in Settings. | text | `src/components/ai-permission-sheet.tsx:119` |  |
+| Read it only to do this for you. They don't train on it. | body | `src/components/ai-permission-sheet.tsx:41` |  |
+| Stays yours | title | `src/components/ai-permission-sheet.tsx:45` |  |
+| Calendar names never leave this phone. Andy never sends anything to the people you write about. | body | `src/components/ai-permission-sheet.tsx:46` |  |
+| Let Andy read your notes? | text | `src/components/ai-permission-sheet.tsx:65` |  |
+| Privacy policy | label | `src/components/ai-permission-sheet.tsx:88` |  |
+| Allow | VoiceOver | `src/components/ai-permission-sheet.tsx:99` |  |
+| Saving… | text | `src/components/ai-permission-sheet.tsx:106` |  |
+| Allow | text | `src/components/ai-permission-sheet.tsx:106` |  |
+| Not now | VoiceOver | `src/components/ai-permission-sheet.tsx:110` |  |
+| Not now | text | `src/components/ai-permission-sheet.tsx:116` |  |
+| Not now: you can still write notes and save them as you wrote them. Andy won't ask again unless you reach for something it reads. You can change this in Settings. | text | `src/components/ai-permission-sheet.tsx:120` |  |
 | Andy couldn't save that. Check your connection and try again. | message | `src/components/ai-section.tsx:33` |  |
 | Keep sending | button | `src/components/ai-section.tsx:42` |  |
 | Stop sending | button | `src/components/ai-section.tsx:43` |  |
 | What Andy sends | text | `src/components/ai-section.tsx:54` |  |
-| To read your notes and find them again, Andy sends what you write, and photos you choose, to Anthropic (Claude) and OpenAI — only to do this for you. They don't train on it. | text | `src/components/ai-section.tsx:57` |  |
-| You've allowed this. | text | `src/components/ai-section.tsx:62` |  |
-| Stop sending | label | `src/components/ai-section.tsx:63` |  |
-| Not allowed — Andy won't read notes, answer questions or draft follow-ups. | text | `src/components/ai-section.tsx:68` |  |
-| Allow | label | `src/components/ai-section.tsx:70` |  |
+| To read your notes and find them again, Andy sends what you write to Anthropic (Claude) and OpenAI, and photos you choose to Anthropic — only to do this for you. They don't train on it. | text | `src/components/ai-section.tsx:59` |  |
+| You've allowed this. | text | `src/components/ai-section.tsx:65` |  |
+| Stop sending | label | `src/components/ai-section.tsx:66` |  |
+| Not allowed — Andy won't read notes, answer questions or draft follow-ups. | text | `src/components/ai-section.tsx:71` |  |
+| Allow | label | `src/components/ai-section.tsx:73` |  |
 | Jump to a letter | VoiceOver | `src/components/az-index.tsx:65` |  |
 | Find a name or a word | placeholder | `src/components/home-bottom-bar.tsx:74` |  |
 | Find a name or a word | VoiceOver | `src/components/home-bottom-bar.tsx:76` |  |
