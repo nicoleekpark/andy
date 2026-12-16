@@ -764,6 +764,7 @@ fault, not the code's: `npm run build:ios`, then `npm run ios:install`.
 | 24.3 | Turn on VoiceOver, swipe to the top of the screen | Reads "Andy, heading", once. Not "image", not silent, not the drawing's parts | ⬜ |
 | 24.4 | Rotate / use the largest and smallest iPhone you have | The thread still reaches both edges and the word is never clipped | ⬜ |
 | 24.5 | Sign in | Nothing else changed: the Apple button, the "Finishing sign-in…" and stuck states behave as before | ⬜ |
+| 24.6 | Under the Apple button (`sign-in-agreement`) | "By continuing, you agree to the Terms of Use and Privacy Policy." Tap **Terms of Use** → `nicoleekpark.github.io/andy/terms/` in Safari (404 until L9's `docs/terms/` is merged); **Privacy Policy** → the privacy page. With VoiceOver, both read as links. At the largest text size the line wraps and is not clipped | ⬜ |
 
 ## 25. Launch thread
 

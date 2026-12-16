@@ -13,18 +13,21 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-582 strings, 13 with a planned change.
+585 strings, 13 with a planned change.
 
 ## Sign-in
 
 | What a person reads | Kind | Where | Planned change (STYLE.md → Terminology) |
 |---|---|---|---|
-| Couldn't reach Apple. Check your connection and try again. | message | `src/app/(auth)/sign-in.tsx:80` |  |
-| Remember what they told you. | text | `src/app/(auth)/sign-in.tsx:92` |  |
-| A private notebook for the people you meet, so next time you know what to ask about. | text | `src/app/(auth)/sign-in.tsx:94` |  |
-| You're signed in with Apple, but Andy can't reach your account. Sign out and try again. | text | `src/app/(auth)/sign-in.tsx:104` |  |
-| Sign out | text | `src/app/(auth)/sign-in.tsx:120` |  |
-| Finishing sign-in… | text | `src/app/(auth)/sign-in.tsx:124` |  |
+| Couldn't reach Apple. Check your connection and try again. | message | `src/app/(auth)/sign-in.tsx:81` |  |
+| Remember what they told you. | text | `src/app/(auth)/sign-in.tsx:93` |  |
+| A private notebook for the people you meet, so next time you know what to ask about. | text | `src/app/(auth)/sign-in.tsx:95` |  |
+| You're signed in with Apple, but Andy can't reach your account. Sign out and try again. | text | `src/app/(auth)/sign-in.tsx:105` |  |
+| Sign out | text | `src/app/(auth)/sign-in.tsx:121` |  |
+| Finishing sign-in… | text | `src/app/(auth)/sign-in.tsx:125` |  |
+| By continuing, you agree to the | text | `src/app/(auth)/sign-in.tsx:148` |  |
+| Terms of Use | text | `src/app/(auth)/sign-in.tsx:154` |  |
+| Privacy Policy | text | `src/app/(auth)/sign-in.tsx:162` |  |
 
 ## Home
 
