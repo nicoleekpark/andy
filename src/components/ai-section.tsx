@@ -53,9 +53,12 @@ export function AiSection() {
       <Text style={sectionStyles.label} accessibilityRole="header">
         What Andy sends
       </Text>
+      {/* Photos go to Claude alone (`convex/extraction.ts`); OpenAI only ever
+          gets text, to find notes again (`convex/embeddings.ts`). */}
       <Text style={sectionStyles.note}>
-        To read your notes and find them again, Andy sends what you write, and photos you choose,
-        to Anthropic (Claude) and OpenAI — only to do this for you. They don&apos;t train on it.
+        To read your notes and find them again, Andy sends what you write to Anthropic (Claude) and
+        OpenAI, and photos you choose to Anthropic — only to do this for you. They don&apos;t train
+        on it.
       </Text>
       {allowed ? (
         <>

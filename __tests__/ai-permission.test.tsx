@@ -319,6 +319,9 @@ test("should say in Settings that nothing is allowed, and allow from there", asy
   await open("/settings");
 
   expect(screen.getByTestId("ai-section")).toBeTruthy();
+  // Photos go to Anthropic only; saying OpenAI gets them too over-declares.
+  expect(screen.getByText(/and photos you choose to Anthropic —/)).toBeTruthy();
+  expect(screen.queryByText(/photos you choose,\s+to Anthropic \(Claude\) and OpenAI/)).toBeNull();
   expect(screen.getByText(/Not allowed/)).toBeTruthy();
   await press("Allow");
 
