@@ -1,4 +1,5 @@
 import { v } from "convex/values";
+import { entityTypeValidator } from "./entityType";
 import { query } from "./_generated/server";
 import { searchView, withoutEmbedding } from "./offlineViews";
 import { searchKey } from "./peopleSearch";
@@ -31,7 +32,7 @@ export const search = query({
         name: v.string(),
         /** The name that matched — an alias, when that is what you typed. */
         matchedName: v.string(),
-        entityType: v.union(v.literal("person"), v.literal("animal")),
+        entityType: entityTypeValidator,
         relationshipContext: v.optional(v.string()),
         noteCount: v.number(),
         /**

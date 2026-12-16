@@ -1,4 +1,5 @@
 import { ConvexError, v } from "convex/values";
+import { entityTypeValidator } from "./entityType";
 import { query } from "./_generated/server";
 import { matchEventsIn } from "./calendarMatch";
 import { getAuthenticatedUser } from "./users";
@@ -60,7 +61,7 @@ const eventInput = v.object({
 const matchedPerson = v.object({
   profileId: v.id("profiles"),
   name: v.string(),
-  entityType: v.union(v.literal("person"), v.literal("animal")),
+  entityType: entityTypeValidator,
   /** Which name matched — the spelling the calendar used is not kept. */
   matchedAs: v.string(),
   /** Where it was found. An attendee is a stronger signal than a title. */

@@ -28,11 +28,12 @@
  */
 
 import { rememberedFacts } from "./embeddingModel";
+import type { EntityType } from "./entityType";
 
 /** Everything the decision turns on, from whichever end is asking. */
 export type FollowUpScope = {
   name: string;
-  entityType: "person" | "animal";
+  entityType: EntityType;
   /** Notes *about* them — the timeline. Mentions are not these. */
   ownNoteCount: number;
   /** How many of those carry at least one fact the user endorsed. */

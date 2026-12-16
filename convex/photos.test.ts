@@ -155,6 +155,27 @@ test("should refuse to put a photo on another user's person", async () => {
   expect(result?.profile.photoStorageId).toBeUndefined();
 });
 
+test("should refuse to put a photo on an event", async () => {
+  const t = convexTest(schema, modules);
+  const { userId } = await seed(t);
+  const party = await t.run((ctx) =>
+    ctx.db.insert("profiles", {
+      userId,
+      name: "Holiday party",
+      entityType: "event",
+      tags: [],
+      autoCreated: false,
+    }),
+  );
+  const storageId = await storeFile(t, "a photo");
+
+  await expect(
+    t.withIdentity(ALICE).mutation(api.photos.attach, { profileId: party, storageId }),
+  ).rejects.toThrow(/couldn't find that person/);
+  const event = await t.run((ctx) => ctx.db.get(party));
+  expect(event?.photoStorageId).toBeUndefined();
+});
+
 test("should refuse a file another person already holds, whoever owns them", async () => {
   const t = convexTest(schema, modules);
   const { profileId: alicesProfile } = await seed(t);

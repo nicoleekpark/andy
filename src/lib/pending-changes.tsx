@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState } fro
 import { useConfirm } from "@/components/confirm-dialog";
 import { api } from "@convex/_generated/api";
 import type { OfflineCopy } from "./offline-copy";
+import type { EntityType } from "@convex/entityType";
 import { cleanAliases, mergeTags } from "@convex/naming";
 import { pendingStore, type PhoneStore } from "./on-phone";
 import { userMessage } from "./user-message";
@@ -90,7 +91,7 @@ export function storedPerson(fields: PersonFields): PersonFields {
 /** A person's fields as the edit screen holds them. */
 export function personFields(profile: {
   name: string;
-  entityType: "person" | "animal";
+  entityType: EntityType;
   relationshipContext?: string;
   firstMetDate?: string;
   tags: string[];
@@ -98,7 +99,10 @@ export function personFields(profile: {
 }): PersonFields {
   return {
     name: profile.name,
-    entityType: profile.entityType,
+    // The person edit screen edits a person or an animal. An event never
+    // reaches it with a save — `updateProfile` refuses one — so its kind is
+    // not something this form can carry back.
+    entityType: profile.entityType === "animal" ? "animal" : "person",
     relationshipContext: profile.relationshipContext ?? "",
     firstMetDate: profile.firstMetDate ?? "",
     tags: profile.tags,

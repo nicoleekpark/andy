@@ -69,6 +69,11 @@ export const attach = mutation({
       // cannot read exists.
       throw new ConvexError("Andy couldn't find that person.");
     }
+    // A photo is of somebody. An event page has none (event-notes.md, B6),
+    // and a picture of a party is a picture of everyone at it.
+    if (profile.entityType === "event") {
+      throw new ConvexError("Andy couldn't find that person.");
+    }
 
     // The file has to be checked, not only the profile.
     //

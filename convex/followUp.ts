@@ -1,4 +1,5 @@
 import { ConvexError, v } from "convex/values";
+import { entityTypeValidator, type EntityType } from "./entityType";
 import { internal } from "./_generated/api";
 import { action, internalMutation, internalQuery } from "./_generated/server";
 import {
@@ -75,7 +76,7 @@ export const notesForFollowUp = internalQuery({
     v.null(),
     v.object({
       personName: v.string(),
-      entityType: v.union(v.literal("person"), v.literal("animal")),
+      entityType: entityTypeValidator,
       /** Notes about them, before the factless ones are dropped. */
       ownNoteCount: v.number(),
       /** Whether anybody else's note names them. */
@@ -97,6 +98,10 @@ export const notesForFollowUp = internalQuery({
     // One `null` for "no such person" and "not yours", the same as every other
     // route-id read in this codebase.
     if (profile === null || profile.userId !== user._id) return null;
+    // An event is not somebody to write to: its notes are about everyone who
+    // was there, and none of them may reach Claude addressed to "Holiday
+    // party". Refused before a single note of it is read.
+    if (profile.entityType === "event") return null;
 
     const notes = await ctx.db
       .query("notes")
@@ -245,7 +250,7 @@ export const draft = action({
     }
     const scope: {
       personName: string;
-      entityType: "person" | "animal";
+      entityType: EntityType;
       ownNoteCount: number;
       hasMentions: boolean;
       notes: EmailNote[];

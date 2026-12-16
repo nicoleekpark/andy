@@ -22,6 +22,7 @@ import { useAction, useMutation, useQuery } from "convex/react";
 import { useOffline } from "@/lib/connection";
 import { api } from "@convex/_generated/api";
 import { MAX_TRANSCRIPT_CHARS, type Draft } from "@convex/extractionPrompt";
+import type { EntityType } from "@convex/entityType";
 import { matchKey } from "@convex/naming";
 import { useJustAdded } from "@/lib/use-just-added";
 import { FORM_SCROLL } from "@/lib/form-scroll";
@@ -135,7 +136,7 @@ function NamePicker({
       profileId: string;
       name: string;
       relationshipContext?: string;
-      entityType: "person" | "animal";
+      entityType: EntityType;
       noteCount: number;
       lastNoteAt: number | null;
     }[];
@@ -290,7 +291,7 @@ function Fate({
         profileId: string;
         name: string;
         relationshipContext?: string;
-        entityType: "person" | "animal";
+        entityType: EntityType;
         noteCount: number;
         lastNoteAt: number | null;
       }[]

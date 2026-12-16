@@ -1,7 +1,8 @@
 import { ConvexError, v } from "convex/values";
+import { entityTypeValidator } from "./entityType";
 import { mutation, query } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
-import { removeOrphanedAutoCreated } from "./cleanup";
+import { forgetDetailsOnLinksTo, removeOrphanedAutoCreated } from "./cleanup";
 import { MAX_NAME_CHARS } from "./extractionPrompt";
 import {
   candidatesForSpokenName,
@@ -265,6 +266,8 @@ export const updateProfile = mutation({
   args: {
     profileId: v.string(),
     name: v.string(),
+    // Deliberately not `entityTypeValidator`: this edits a person or an
+    // animal, and accepting "event" would let a person be turned into one.
     entityType: v.union(v.literal("person"), v.literal("animal")),
     /** Empty string clears it — the table spells "not known" as an absent field. */
     relationshipContext: v.string(),
@@ -288,6 +291,13 @@ export const updateProfile = mutation({
       // One message for "no such profile" and "not yours", so a guessed id
       // cannot be used to find out which.
       throw new ConvexError("Andy couldn't find that person.");
+    }
+    // This edits a person or an animal. An event is neither, and writing a
+    // person's kind onto one would make it answer to names (`namesOf`) and
+    // be offered as somebody a note is about. Editing an event is its own
+    // screen, not built yet.
+    if (profile.entityType === "event") {
+      throw new ConvexError("Andy can't edit an event here yet.");
     }
 
     const name = args.name.trim();
@@ -378,7 +388,7 @@ export const resolveNames = query({
           profileId: v.id("profiles"),
           name: v.string(),
           relationshipContext: v.optional(v.string()),
-          entityType: v.union(v.literal("person"), v.literal("animal")),
+          entityType: entityTypeValidator,
           noteCount: v.number(),
           lastNoteAt: v.union(v.number(), v.null()),
           /**
@@ -554,6 +564,8 @@ export const remove = mutation({
     // happened, and a note that loses a name it recorded is a different note.
     // The link keeps the name it was written with, and `withNotes` reports it
     // as no longer existing so the screen stops offering to open it.
+    // Their own details on those links do go, though (event-notes.md, R6).
+    await forgetDetailsOnLinksTo(ctx, user._id, profileId);
 
     for (const metric of await ctx.db
       .query("metrics")

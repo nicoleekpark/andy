@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { matchEventsIn } from "@convex/calendarMatch";
+import type { EntityType } from "@convex/entityType";
 import { useReadingCopy } from "./offline-copy";
 import {
   applyPicks,
@@ -97,7 +98,7 @@ export type BriefingCandidate = {
   profileId: string;
   name: string;
   relationshipContext?: string;
-  entityType: "person" | "animal";
+  entityType: EntityType;
   noteCount: number;
   lastNoteAt: number | null;
 };

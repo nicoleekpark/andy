@@ -1,4 +1,5 @@
 import { formatDate } from "./dates";
+import type { EntityType } from "@convex/entityType";
 
 /**
  * What separates two people who share a name: how you know them, how much is
@@ -12,7 +13,7 @@ import { formatDate } from "./dates";
  */
 export function describePerson(candidate: {
   relationshipContext?: string;
-  entityType: "person" | "animal";
+  entityType: EntityType;
   noteCount: number;
   lastNoteAt: number | null;
 }): string {
