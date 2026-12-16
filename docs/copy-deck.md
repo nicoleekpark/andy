@@ -302,7 +302,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Copy with subject | text | `src/components/draft-sheet.tsx:460` |  |
 | Write another draft | VoiceOver | `src/components/draft-sheet.tsx:467` |  |
 | Write another | text | `src/components/draft-sheet.tsx:473` |  |
-| Nothing is sent by Andy. Copy this into whatever you use. | text | `src/components/draft-sheet.tsx:478` |  |
+| Andy can get things wrong. Check it before you send. Nothing is sent by Andy. Copy this into whatever you use. | text | `src/components/draft-sheet.tsx:481` |  |
 
 ## Edit a person
 

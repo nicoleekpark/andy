@@ -474,8 +474,12 @@ export function DraftPanel({
             </Text>
           </Pressable>
 
-          <Text style={styles.footnote}>
-            Nothing is sent by Andy. Copy this into whatever you use.
+          {/* The draft is Claude's words about a real person, sent under the
+              person's own name: say it can be wrong before they send it
+              (Terms §7). */}
+          <Text testID="draft-footnote" style={styles.footnote}>
+            Andy can get things wrong. Check it before you send. Nothing is
+            sent by Andy. Copy this into whatever you use.
           </Text>
         </ScrollView>
         {/*
@@ -587,7 +591,7 @@ const styles = StyleSheet.create({
   sources: { color: colors.ink, fontSize: textSize.sm, opacity: textOpacity.quiet, lineHeight: 18 },
   footnote: {
     color: colors.ink,
-    fontSize: 13,
+    fontSize: textSize.sm,
     opacity: textOpacity.quiet,
     lineHeight: 19,
     textAlign: "center",
