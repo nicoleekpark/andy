@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  PUBLISH GATE (legal review, 2026-12-16). GitHub Pages is off; do not turn it
+  on until every line below is true. Both pages go live together, with the
+  build that ships event notes, because they describe event notes.
+  - The yellow placeholders are filled: [LAUNCH DATE] on both pages,
+    [MAILING ADDRESS] in the terms (a PO box or virtual mailbox, not a home).
+  - The Convex production deployment and the Clerk production instance are
+    confirmed to store data in the US, then the [CONFIRM: …] mark is removed.
+  - The event-notes build is the one in review: manual event notes (no AI)
+    and "deleting a person clears what event notes said about them" are what
+    the policy describes.
+  - A lawyer has read both pages (see the PR that added this comment).
+  Source text: the owner's privacy-policy.md and terms-of-use.md of
+  2026-12-16, with the two fixes in that PR.
+-->
+<title>Andy Terms of Use</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+  /* Andy's own paper world (STYLE.md), light only by choice: the app is. */
+  :root {
+    --ink: #2A2622; --paper: #E8E6DE; --moss: #5C6B4F; --brass: #B8935A;
+    --line: #B8B3A8; --soft: #5A544D; --todo: #F3E3B8;
+    --display: "Lora", Georgia, "Times New Roman", serif;
+    --utility: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.65; padding-inline: 20px; padding-block: 48px 80px; overflow-x: clip; }
+  main { max-width: 680px; margin: 0 auto; }
+  nav { font-family: var(--utility); font-size: 13px; margin-bottom: 28px; display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a[aria-current] { color: var(--ink); text-decoration: none; }
+  header { border-left: 3px solid var(--brass); padding-left: 18px; margin-bottom: 40px; }
+  .eyebrow { font-family: var(--utility); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 0 0 6px; }
+  h1 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 5vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+  .dates { font-family: var(--utility); font-size: 13px; color: var(--soft); margin: 0; font-variant-numeric: tabular-nums; }
+  h2 { font-family: var(--display); font-weight: 500; font-size: 22px; margin: 44px 0 10px; text-wrap: balance; }
+  h3 { font-size: 16px; font-weight: 600; margin: 22px 0 4px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--moss); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+  .promises { border-left: 3px solid var(--brass); padding: 2px 0 2px 18px; margin-bottom: 28px; }
+  .promises h2 { margin-top: 0; font-size: 19px; }
+  .promises ol { margin: 0; padding-left: 20px; }
+  .short { background: #F1EFE8; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; }
+  .short h2 { margin-top: 0; font-size: 19px; }
+  .short ul { margin-bottom: 0; }
+  .table-wrap { overflow-x: auto; margin: 8px 0 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--utility); font-size: 12px; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); }
+  td:first-child { font-weight: 600; white-space: nowrap; padding-right: 18px; }
+  .todo { background: var(--todo); padding: 0 4px; border-radius: 3px; font-family: var(--utility); font-size: 14px; }
+  .draft { background: var(--todo); border-radius: 8px; padding: 12px 16px; font-size: 14px; margin-bottom: 32px; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../terms/" aria-current="page">Terms of Use</a></nav>
+
+  <header>
+    <p class="eyebrow">Andy for iPhone</p>
+    <h1>Terms of Use</h1>
+    <p class="dates">Effective <span class="todo">[LAUNCH DATE]</span> · Last updated December 16, 2026</p>
+  </header>
+  <div class="short">
+  <h2>The short version</h2>
+  <ul>
+    <li>Andy is a private notebook. What you write is yours, and so is the responsibility for it, especially what you write about other people.</li>
+    <li>Don't use Andy to stalk, harass, track or harm anyone, or to record people's conversations without the consent the law requires.</li>
+    <li>Andy's AI can be wrong. Check what matters before you rely on it.</li>
+    <li>Andy is free and provided as it is. Our liability is limited, and disputes are decided under New York law, in New York courts or small-claims court.</li>
+    <li>Your data is handled as the <a href="../privacy/">Privacy Policy</a> says.</li>
+  </ul>
+  </div>
+  <h2>1. This agreement</h2>
+  <p>These Terms of Use ("Terms") are an agreement between you and Eunkyung Park, the developer of Andy ("we", "us"). They cover the Andy app for iPhone and the services behind it ("Andy"). By creating an account or using Andy, you agree to these Terms and to the <a href="../privacy/">Privacy Policy</a>. If you don't agree, don't use Andy.</p>
+  <p>These Terms are between you and us only, not Apple. Apple is not responsible for Andy or its content (see section 14).</p>
+  <h2>2. Who can use Andy</h2>
+  <p>You must be at least 13 years old. If you are under 18, or under the age of majority where you live, you need a parent or guardian's permission, and they agree to these Terms for you. You may not use Andy if you are barred from receiving it under the laws of the United States or where you live. You are responsible for keeping your Apple ID and device secure; activity in your account is treated as yours.</p>
+  <h2>3. Your licence to use Andy</h2>
+  <p>We give you a personal, non-exclusive, non-transferable, revocable licence to use Andy on Apple-branded devices you own or control, as allowed by the Usage Rules in the Apple Media Services Terms and Conditions, for your own personal, non-commercial use. You may not copy, sell, rent or sublicense Andy, reverse engineer it except where the law allows it, get around its security or limits, use bots or scrapers on it, or use it to build a competing product.</p>
+  <h2>4. Your notes and content</h2>
+  <p>You own what you put into Andy: notes, photos, and anything else ("your content"). You give us a limited licence to store, copy, process and transmit your content, including through the providers named in the Privacy Policy, only to run Andy for you, keep it secure, and meet legal obligations. This licence ends when you delete your content, except for copies held by providers for the time the Privacy Policy describes.</p>
+  <p>You confirm that you have the right to put your content into Andy and that it does not break the law or these Terms. We do not review your content and are not responsible for it.</p>
+  <h2>5. Notes about other people</h2>
+  <p>Andy is for remembering what people chose to tell you. The people in your notes have not agreed to these Terms, so you take on these responsibilities for them:</p>
+  <ul>
+    <li>You are solely responsible for what you write, record or photograph about anyone, and for following the privacy, recording and data laws that apply to you.</li>
+    <li>Keep notes you would be comfortable with the person reading. Leave out sensitive details you don't need, such as health, sex life or sexual orientation, religion, immigration status, criminal history, or government ID, bank or card numbers.</li>
+    <li>Keep notes about children to ordinary things their family told you. Don't add photos of other people's children without their parent or guardian's permission.</li>
+    <li>If someone asks you to delete what you keep about them, we encourage you to do so.</li>
+  </ul>
+  <h2>6. What you may not do</h2>
+  <p>You may not use Andy to:</p>
+  <ul>
+    <li>stalk, harass, intimidate, threaten, track the location or movements of, or monitor anyone;</li>
+    <li>record or transcribe other people's conversations without the consent the law requires (some states require everyone's consent). Record is for dictating your own notes;</li>
+    <li>build profiles of people for an employer, landlord, lender, insurer, or any decision about someone's eligibility for work, housing, credit or insurance, or for any screening covered by the Fair Credit Reporting Act;</li>
+    <li>collect data about people for marketing, resale, or a commercial database;</li>
+    <li>discriminate against anyone, or dox or expose someone's private information;</li>
+    <li>store passwords, government ID numbers, payment card or bank account numbers, or medical records;</li>
+    <li>break the law, infringe anyone's rights, or upload malware;</li>
+    <li>try to get into another person's account or our systems, overload Andy, or get around its limits;</li>
+    <li>use Andy's AI features to produce anything the <a href="https://www.anthropic.com/legal/aup">Anthropic Usage Policy</a> or <a href="https://openai.com/policies/usage-policies/">OpenAI Usage Policies</a> prohibit.</li>
+  </ul>
+  <h2>7. AI features</h2>
+  <p>With your permission, Andy uses AI services to organise notes, read photos, answer questions, and draft follow-up messages. AI output can be incomplete, out of date or wrong, including names, dates, facts about people and tone. It is a suggestion, not advice. You are responsible for checking it before you save it, rely on it, or send anything based on it. Andy does not send messages for you; you decide what to send. Nothing in Andy is medical, legal, financial or professional advice.</p>
+  <h2>8. Free service and changes</h2>
+  <p>Andy is free today. We may change, add or remove features, set limits, or stop offering Andy, with notice by email or in the app where practical. If we stop Andy entirely, we will try to give you at least 30 days' notice so you can save what you need. If we add paid features, we will show their price and terms before you pay, and purchases will go through Apple.</p>
+  <h2>9. Ending your use</h2>
+  <p>You can stop using Andy at any time and delete your account in Settings → Delete account. We may suspend or end your account, with or without notice, if you break these Terms, if we must to comply with the law, or to protect another person or Andy. Sections 4 (the part about your responsibility), 5, 7, and 10 to 15 continue after your account ends.</p>
+  <h2>10. Disclaimers</h2>
+  <p>ANDY IS PROVIDED "AS IS" AND "AS AVAILABLE". TO THE FULLEST EXTENT THE LAW ALLOWS, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. WE DO NOT PROMISE THAT ANDY WILL BE UNINTERRUPTED, ERROR-FREE OR SECURE, THAT DATA WILL NEVER BE LOST, OR THAT AI OUTPUT WILL BE ACCURATE. Keep your own copy of anything you can't afford to lose. Some places don't allow these exclusions, so some may not apply to you.</p>
+  <h2>11. Limit of liability</h2>
+  <p>TO THE FULLEST EXTENT THE LAW ALLOWS, WE WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR LOST PROFITS, DATA, GOODWILL OR RELATIONSHIPS, ARISING FROM ANDY OR THESE TERMS, EVEN IF WE WERE TOLD THEY WERE POSSIBLE. OUR TOTAL LIABILITY FOR ALL CLAIMS IS LIMITED TO THE GREATER OF (A) WHAT YOU PAID US FOR ANDY IN THE 12 MONTHS BEFORE THE CLAIM AND (B) US$50. These limits do not apply to liability that cannot be limited by law, such as for gross negligence, wilful misconduct, or death or personal injury caused by negligence.</p>
+  <h2>12. Your responsibility to us</h2>
+  <p>To the extent the law allows, you will defend, indemnify and hold us harmless from claims, losses and costs (including reasonable legal fees) brought by anyone else that arise from your content, including what you wrote about other people, your misuse of Andy, or your breach of these Terms or the law. We will tell you about such a claim and may choose to control its defence.</p>
+  <h2>13. Disputes, governing law and courts</h2>
+  <p><b>Talk to us first.</b> Before filing a claim, write to <a href="mailto:hello.andyapp@gmail.com">hello.andyapp@gmail.com</a> describing it and what you want. We will try to resolve it within 60 days, and you agree to do the same for us.</p>
+  <p><b>Governing law.</b> These Terms, and any dispute arising from Andy or these Terms, are governed by the laws of the State of New York and applicable US federal law, without regard to conflict-of-law rules.</p>
+  <p><b>Courts.</b> Any dispute that is not resolved will be brought only in the state or federal courts located in New York County, New York, and you and we consent to their jurisdiction and venue. Either of us may instead bring an individual claim in a small-claims court that has jurisdiction.</p>
+  <p><b>Time to bring a claim.</b> To the extent the law allows, any claim must be brought within one year after it arises, or it is permanently barred.</p>
+  <p>This section does not take away protections that the consumer laws of the state where you live give you and that cannot be waived.</p>
+  <h2>14. Apple</h2>
+  <p>If you got Andy from the Apple App Store, you and we agree that:</p>
+  <ul>
+    <li>These Terms are between you and us only, not Apple, and we, not Apple, are solely responsible for Andy and its content.</li>
+    <li>Your licence is limited to using Andy on Apple-branded products you own or control, as the Usage Rules in the Apple Media Services Terms and Conditions allow, except that Andy may be accessed by other accounts in your Family Sharing group or by volume purchasing.</li>
+    <li>We alone are responsible for maintenance and support. Apple has no obligation to provide any.</li>
+    <li>If Andy fails to meet any applicable warranty, you may notify Apple, and Apple will refund the purchase price you paid for Andy, if any. To the fullest extent the law allows, Apple has no other warranty obligation for Andy, and any other claims, losses or costs from a failure to meet a warranty are our responsibility, as far as these Terms do not disclaim them.</li>
+    <li>We, not Apple, are responsible for any claims by you or a third party relating to Andy or your use of it, including product liability claims, claims that Andy fails to meet a legal or regulatory requirement, and claims under consumer protection, privacy or similar laws.</li>
+    <li>If anyone claims that Andy or your use of it infringes their intellectual property, we, not Apple, are responsible for investigating, defending, settling and discharging that claim.</li>
+    <li>You confirm that you are not located in a country subject to a US government embargo or designated by the US government as a "terrorist supporting" country, and that you are not on any US government list of prohibited or restricted parties.</li>
+    <li>You must follow any third-party terms that apply when using Andy, such as your wireless carrier's.</li>
+    <li>Apple and its subsidiaries are third-party beneficiaries of these Terms. Once you accept them, Apple has the right, and is deemed to have accepted the right, to enforce these Terms against you as a third-party beneficiary.</li>
+  </ul>
+  <p>Questions, complaints or claims about Andy go to us: Eunkyung Park, <span class="todo">[MAILING ADDRESS]</span>, <a href="mailto:hello.andyapp@gmail.com">hello.andyapp@gmail.com</a>.</p>
+  <h2>15. General</h2>
+  <ul>
+    <li><b>Changes to these Terms.</b> We may update these Terms. We will change the date at the top, and tell you by email or in the app before a material change takes effect. If you keep using Andy after that, you accept the new Terms. Changes do not apply to a dispute that arose before them.</li>
+    <li><b>Transfer.</b> We may transfer these Terms, for example to a company we form to run Andy or in a sale of Andy. You may not transfer them without our written consent.</li>
+    <li><b>Events beyond our control.</b> We are not responsible for failures caused by things outside our reasonable control, such as provider outages, network failures, or natural disasters.</li>
+    <li><b>Entire agreement.</b> These Terms and the Privacy Policy are the whole agreement between you and us about Andy. If any part is unenforceable, the rest stays in effect. If we don't enforce a part, we haven't waived it.</li>
+    <li><b>Notices.</b> We may send notices in the app or to the email on your account. You can send notices to <a href="mailto:hello.andyapp@gmail.com">hello.andyapp@gmail.com</a>.</li>
+    <li><b>Feedback.</b> If you send us ideas or suggestions, we may use them without owing you anything.</li>
+  </ul>
+  <footer>Andy · Eunkyung Park · <a href="mailto:hello.andyapp@gmail.com">hello.andyapp@gmail.com</a> · <a href="../privacy/">Privacy Policy</a></footer>
+</main>
+</body>
+</html>
