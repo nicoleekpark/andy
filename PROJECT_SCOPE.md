@@ -271,6 +271,13 @@ Submission is set for **2026-12-14**. On 2026-12-11 every Must-have was audited 
 
 **Added to V1 on 2026-12-16 (owner): Event notes** (Could Have entry and `docs/design/decisions/event-notes.md`). A tester recorded one note about a whole holiday party, and Andy kept one person and only a quote for everyone else. Submission moves until it is built and checked; build 9 is not submitted. **1.0.1 is now the home widget, then Write to** (owner, 2026-12-16). This replaces "1.0.1 means finishing a feature V1 already contains" above.
 
+**Also added to V1 on 2026-12-16 (owner): keeping never needs AI or a connection.** Only Andy reading a note (pulling out details) and Advanced search need either.
+- **AI declined:** an event can be kept by typing its name and who was there. It gets no per-person details; the note is saved as written.
+- **Offline, typed:** saved at once, exactly as for someone who declined AI (the Save as written screen and flow). It shows on the phone straight away and reaches the server when the connection is back.
+- **Offline, spoken:** the transcript is kept as a draft, with whether it is an event. Later, from that draft, the person chooses Let Andy read it, or keeps it as written.
+
+This extends "Offline notes" above. Until now a typed offline note waited for Andy to read it.
+
 **Known issue, not fixed for V1: opening a new build offline for the first time.** Read from the code but not reproduced on a device (`dev-reports/day-16.dev.md` §3.1): Clerk 4.14 keys its session cache differently from 4.6. A phone that opens build 6 with no connection before it has opened it online may land on sign-in. The release note says to open the update once online. App Review tests online.
 
 **Small gaps, each its own PR, all before submission:**
