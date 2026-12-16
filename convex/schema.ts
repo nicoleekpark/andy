@@ -3,6 +3,7 @@ import { v } from "convex/values";
 import { followUpStyleValidator } from "./emailPrompt";
 import { writeToStyleValidator } from "./writeToPrompt";
 import { EMBEDDING_DIMENSIONS } from "./embeddingModel";
+import { entityTypeValidator } from "./entityType";
 
 /**
  * Andy — core data model.
@@ -45,7 +46,10 @@ export default defineSchema({
   profiles: defineTable({
     userId: v.id("users"),
     name: v.string(),
-    entityType: v.union(v.literal("person"), v.literal("animal")),
+    // "event" (additive, 2026-12-16): a gathering kept as one note, each
+    // person's part on their own `noteMentions` row. Never offered as a
+    // person for a name — `namesOf` gives an event no names to answer to.
+    entityType: entityTypeValidator,
     /**
      * Other names this person answers to — a nickname, a fuller name, what
      * their family calls them.
@@ -183,6 +187,18 @@ export default defineSchema({
     // actually said, which is the only version worth showing next to a name
     // that transcription may have got wrong.
     quote: v.string(),
+    /**
+     * What this note said about this person — only from an event note
+     * (`docs/design/decisions/event-notes.md`, R2), where one recording
+     * names several people and each one's details live on their own link.
+     * Absent on every link written before events, and on any mention in a
+     * note about one person, which keeps its details on the note.
+     *
+     * Cleared when the person is deleted (R6, promise 5: "gone when you
+     * say"); the link keeps its name and quote, as every link does.
+     * Additive.
+     */
+    facts: v.optional(v.array(v.string())),
   })
     .index("by_user", ["userId"])
     .index("by_user_and_note", ["userId", "noteId"])

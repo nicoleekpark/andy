@@ -49,7 +49,14 @@ export function mergeTags(existing: string[], incoming: string[]): string[] {
 export function namesOf(profile: {
   name: string;
   aliases?: string[];
+  entityType?: string;
 }): string[] {
+  // An event answers to no name (event-notes.md, Q7). "Holiday party" is
+  // something that happened, not somebody a note can be about, so it is never
+  // a candidate for a spoken name, a calendar attendee or a briefing — and
+  // because every one of those goes through here, this is the one place
+  // that says so. Screens that list or search events read `profile.name`.
+  if (profile.entityType === "event") return [];
   const given = givenName(profile.name);
   const names = [profile.name, ...(profile.aliases ?? [])];
   // Derived, never stored (owner, 2026-10-19, device QA B5-8): "Barbara
@@ -230,7 +237,7 @@ export function withNameUpdate(
  * the first match.
  */
 export function candidatesForSpokenName<
-  T extends { name: string; aliases?: string[] },
+  T extends { name: string; aliases?: string[]; entityType?: string },
 >(owned: readonly T[], spokenName: string): T[] {
   const exact: T[] = [];
   const overlap: T[] = [];

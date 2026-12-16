@@ -1,4 +1,5 @@
 import { ConvexError, v } from "convex/values";
+import { entityTypeValidator } from "./entityType";
 import type { Infer } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -79,7 +80,7 @@ const resultValidator = v.object({
   profile: v.object({
     profileId: v.id("profiles"),
     name: v.string(),
-    entityType: v.union(v.literal("person"), v.literal("animal")),
+    entityType: entityTypeValidator,
     relationshipContext: v.optional(v.string()),
   }),
   // Whether the written answer above actually drew on this note. Not decoration:

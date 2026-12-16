@@ -1,4 +1,5 @@
 import { ConvexError, v } from "convex/values";
+import { entityTypeValidator, type EntityType } from "./entityType";
 import { internal } from "./_generated/api";
 import { action, internalQuery, mutation } from "./_generated/server";
 import type { MutationCtx } from "./_generated/server";
@@ -45,7 +46,7 @@ export const notesForWriteTo = internalQuery({
     v.null(),
     v.object({
       personName: v.string(),
-      entityType: v.union(v.literal("person"), v.literal("animal")),
+      entityType: entityTypeValidator,
       notes: v.array(v.object({ recordedOn: v.string(), facts: v.array(v.string()) })),
       style: v.optional(writeToStyleValidator),
     }),
@@ -56,6 +57,10 @@ export const notesForWriteTo = internalQuery({
     if (profileId === null) return null;
     const profile = await ctx.db.get("profiles", profileId);
     if (profile === null || profile.userId !== user._id) return null;
+    // An event is not somebody to write to: its notes are about everyone who
+    // was there, and none of them may reach Claude addressed to "Holiday
+    // party". Refused before a single note of it is read.
+    if (profile.entityType === "event") return null;
 
     const notes = await ctx.db
       .query("notes")
@@ -172,7 +177,7 @@ export const write = action({
 
     const scope: {
       personName: string;
-      entityType: "person" | "animal";
+      entityType: EntityType;
       notes: EmailNote[];
       style?: WriteToStyle;
     } | null = await ctx.runQuery(internal.writeTo.notesForWriteTo, {

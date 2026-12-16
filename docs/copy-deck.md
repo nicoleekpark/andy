@@ -13,7 +13,7 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 
 **For the designer:** read top to bottom and mark anything that sounds wrong, unclear, or unlike the rest. Quote the string and its `Where` when you report it.
 
-578 strings, 13 with a planned change.
+581 strings, 13 with a planned change.
 
 ## Sign-in
 
@@ -111,135 +111,135 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Needs a connection | text | `src/components/capture-orbit.tsx:159` |  |
 | Close | VoiceOver | `src/components/capture-orbit.tsx:243` |  |
 | Close | text | `src/components/capture-orbit.tsx:255` |  |
-| Is “{…}” one of these? | label | `src/components/capture-screen.tsx:161` |  |
-| Which {…}? | label | `src/components/capture-screen.tsx:163` |  |
-| This {…}? | label | `src/components/capture-screen.tsx:164` |  |
-| Andy heard a name that might belong to somebody you already keep. Pick them, or keep it as a new person. | text | `src/components/capture-screen.tsx:176` | Andy heard a name that might belong to someone you've written about. Pick them, or choose someone new. |
-| You've written about more than one person by this name. Whichever you pick is who this name links to. | text | `src/components/capture-screen.tsx:183` |  |
-| You already keep somebody by this name. Is this them? | text | `src/components/capture-screen.tsx:190` | You've written about someone by this name. Is this them? |
-| This note goes to whoever you pick — or to somebody new. | text | `src/components/capture-screen.tsx:191` | This note goes to whoever you pick — or to someone new. |
-| View {…}, {…} | VoiceOver | `src/components/capture-screen.tsx:225` |  |
-| View | text | `src/components/capture-screen.tsx:235` |  |
-| Someone new: a different person, also called {…} | VoiceOver | `src/components/capture-screen.tsx:258` |  |
-| Someone new | text | `src/components/capture-screen.tsx:269` |  |
-| A different person, also called {…} | text | `src/components/capture-screen.tsx:271` |  |
-| Someone new — no one by this name yet. | text | `src/components/capture-screen.tsx:310` |  |
-| Adding to {…}· {…} | text | `src/components/capture-screen.tsx:315` |  |
-| Not this {…}? | VoiceOver | `src/components/capture-screen.tsx:331` |  |
-| Different person? | text | `src/components/capture-screen.tsx:335` |  |
-| Discard | button | `src/components/capture-screen.tsx:1044` |  |
-| Andy couldn't make sense of that one. Try again. | message | `src/components/capture-screen.tsx:1112` |  |
-| Andy couldn't read that photo. Try again. | message | `src/components/capture-screen.tsx:1175` |  |
-| Andy needs the camera to take a photo. Turn it on in Settings, or choose a photo instead. | message | `src/components/capture-screen.tsx:1203` |  |
-| That photo didn't come through. Try again. | message | `src/components/capture-screen.tsx:1230` |  |
-| Andy couldn't keep this note on the phone. Copy it somewhere before leaving. | message | `src/components/capture-screen.tsx:1306` |  |
-| Take a photo | button | `src/components/capture-screen.tsx:1323` |  |
-| Choose from library | button | `src/components/capture-screen.tsx:1324` |  |
-| Start over | button | `src/components/capture-screen.tsx:1575` |  |
-| Keep recording | button | `src/components/capture-screen.tsx:1576` |  |
-| Read it again | button | `src/components/capture-screen.tsx:1640` |  |
-| Andy couldn't save that one. Try again. | message | `src/components/capture-screen.tsx:1765` |  |
-| New note | title | `src/components/capture-screen.tsx:1907` |  |
-| This is what Andy will remember. Change anything first. | text | `src/components/capture-screen.tsx:1920` |  |
-| Name | label | `src/components/capture-screen.tsx:1923` |  |
-| Who is this about? | placeholder | `src/components/capture-screen.tsx:1928` |  |
-| Name | VoiceOver | `src/components/capture-screen.tsx:1930` |  |
-| How you know them | label | `src/components/capture-screen.tsx:1979` |  |
-| client, friend, foster… | placeholder | `src/components/capture-screen.tsx:1990` |  |
-| How you know them | VoiceOver | `src/components/capture-screen.tsx:1992` |  |
-| First met | label | `src/components/capture-screen.tsx:1996` |  |
-| This was the first time we met | VoiceOver | `src/components/capture-screen.tsx:2007` |  |
-| This was the first time we met | text | `src/components/capture-screen.tsx:2034` |  |
-| YYYY-MM-DD | placeholder | `src/components/capture-screen.tsx:2047` |  |
-| First met date | VoiceOver | `src/components/capture-screen.tsx:2049` |  |
-| To change how you know {…}or when you first met, edit their page. | text | `src/components/capture-screen.tsx:2055` |  |
-| What to remember | label | `src/components/capture-screen.tsx:2061` |  |
-| Nothing pulled out of this one. | text | `src/components/capture-screen.tsx:2063` |  |
-| Fact {…} | VoiceOver | `src/components/capture-screen.tsx:2079` | Detail {…} *(by rule)* |
-| Remove fact {…} | VoiceOver | `src/components/capture-screen.tsx:2083` | Remove detail {…} *(by rule)* |
-| Add a fact | VoiceOver | `src/components/capture-screen.tsx:2106` | Add a detail *(by rule)* |
-| Add a fact | text | `src/components/capture-screen.tsx:2113` | Add a detail *(by rule)* |
-| Tags | label | `src/components/capture-screen.tsx:2121` |  |
-| Tag {…} | VoiceOver | `src/components/capture-screen.tsx:2135` |  |
-| Remove tag {…} | VoiceOver | `src/components/capture-screen.tsx:2139` |  |
-| Add a tag | VoiceOver | `src/components/capture-screen.tsx:2154` |  |
-| Add a tag | text | `src/components/capture-screen.tsx:2161` |  |
-| Also came up | label | `src/components/capture-screen.tsx:2170` |  |
-| Mentioned name {…} | VoiceOver | `src/components/capture-screen.tsx:2179` |  |
-| Remove mention {…} | VoiceOver | `src/components/capture-screen.tsx:2183` |  |
-| What the note says about them | placeholder | `src/components/capture-screen.tsx:2219` |  |
-| Mentioned quote {…} | VoiceOver | `src/components/capture-screen.tsx:2221` |  |
-| Add someone | VoiceOver | `src/components/capture-screen.tsx:2264` |  |
-| Add someone | text | `src/components/capture-screen.tsx:2277` |  |
-| The details above still come from the old wording. | text | `src/components/capture-screen.tsx:2297` |  |
-| Read it again | VoiceOver | `src/components/capture-screen.tsx:2308` |  |
-| Reading… | text | `src/components/capture-screen.tsx:2314` |  |
-| Read it again | text | `src/components/capture-screen.tsx:2314` |  |
-| Remember this | VoiceOver | `src/components/capture-screen.tsx:2333` |  |
-| Remembering… | text | `src/components/capture-screen.tsx:2339` |  |
-| Remember this | text | `src/components/capture-screen.tsx:2339` |  |
-| Add a name first — Andy couldn't tell who this is about. | text | `src/components/capture-screen.tsx:2344` |  |
-| Say which person each name above means, and this can be saved. | text | `src/components/capture-screen.tsx:2349` |  |
-| Discard and start over | VoiceOver | `src/components/capture-screen.tsx:2355` |  |
-| Discard and start over | text | `src/components/capture-screen.tsx:2360` |  |
-| Choose another | text | `src/components/capture-screen.tsx:2381` |  |
-| See the photo full size | VoiceOver | `src/components/capture-screen.tsx:2395` |  |
-| Tap to see it full size | text | `src/components/capture-screen.tsx:2401` |  |
-| Andy couldn't find any words in this photo. Try again closer, with more light. | text | `src/components/capture-screen.tsx:2406` |  |
-| Fix any name or word, then let Andy read it. | text | `src/components/capture-screen.tsx:2410` |  |
-| What the photo says about | text | `src/components/capture-screen.tsx:2411` |  |
-| who? | placeholder | `src/components/capture-screen.tsx:2421` |  |
-| What the photo says about | VoiceOver | `src/components/capture-screen.tsx:2424` |  |
-| What the photo says | VoiceOver | `src/components/capture-screen.tsx:2438` |  |
-| You're offline. Andy will keep this note on this phone and read it when you're back online. | text | `src/components/capture-screen.tsx:2451` |  |
-| Keep this note | VoiceOver | `src/components/capture-screen.tsx:2455` |  |
-| Keep this note | text | `src/components/capture-screen.tsx:2460` |  |
-| Let Andy read it | VoiceOver | `src/components/capture-screen.tsx:2466` |  |
-| Let Andy read it | text | `src/components/capture-screen.tsx:2472` |  |
-| Is this what you said? Fix any name or word, then let Andy read it. | text | `src/components/capture-screen.tsx:2551` |  |
-| About | text | `src/components/capture-screen.tsx:2566` |  |
-| Who is this about? (optional) | placeholder | `src/components/capture-screen.tsx:2571` |  |
-| About | VoiceOver | `src/components/capture-screen.tsx:2573` |  |
-| In what you wrote: | text | `src/components/capture-screen.tsx:2585` |  |
-| About {…} | VoiceOver | `src/components/capture-screen.tsx:2590` |  |
-| What you said | text | `src/components/capture-screen.tsx:2599` |  |
-| Write or paste what you want to remember — one person's notes at a time. | placeholder | `src/components/capture-screen.tsx:2620` |  |
-| Write what you want to remember about {…}. | placeholder | `src/components/capture-screen.tsx:2621` |  |
-| What you said | VoiceOver | `src/components/capture-screen.tsx:2627` |  |
-| Write or paste what you want to remember | VoiceOver | `src/components/capture-screen.tsx:2629` |  |
-| Write what you want to remember about {…} | VoiceOver | `src/components/capture-screen.tsx:2630` |  |
-| That note is longer than Andy can take in one go. Try splitting it into two. | text | `src/components/capture-screen.tsx:2645` |  |
-| You're offline. This note is still kept on this phone — Andy will read it when you're back online. | text | `src/components/capture-screen.tsx:2658` |  |
-| Choose who it's about to save it as written. | text | `src/components/capture-screen.tsx:2680` |  |
-| Andy won't read this. It's kept as you wrote it. | text | `src/components/capture-screen.tsx:2681` |  |
-| Save as written | VoiceOver | `src/components/capture-screen.tsx:2685` |  |
-| Saving… | text | `src/components/capture-screen.tsx:2695` |  |
-| Save as written | text | `src/components/capture-screen.tsx:2695` |  |
-| Record again | VoiceOver | `src/components/capture-screen.tsx:2727` |  |
-| Record again | text | `src/components/capture-screen.tsx:2736` |  |
-| Andy needs the microphone and speech recognition to take a voice note. Turn them on in Settings, or write it instead. | text | `src/components/capture-screen.tsx:2755` |  |
-| Speech needs a connection for this language — write it instead. | text | `src/components/capture-screen.tsx:2757` |  |
-| Write instead | VoiceOver | `src/components/capture-screen.tsx:2813` |  |
-| Write instead | text | `src/components/capture-screen.tsx:2823` |  |
-| Listening — say what's new. | text | `src/components/capture-screen.tsx:2829` |  |
-| Reading the card… | text | `src/components/capture-screen.tsx:2834` |  |
-| Reading the photo… | text | `src/components/capture-screen.tsx:2836` |  |
-| That note isn't waiting on this phone any more — it may already be saved. Tap record to start a new one. | text | `src/components/capture-screen.tsx:2839` |  |
-| Andy doesn't have anyone by that link. | text | `src/components/capture-screen.tsx:2841` |  |
-| Finding out who this is about… | text | `src/components/capture-screen.tsx:2843` |  |
-| Tap record. This note goes to {…}, whoever else comes up. | text | `src/components/capture-screen.tsx:2845` |  |
-| Tap record. Say who it's about and what you want to remember. | text | `src/components/capture-screen.tsx:2846` |  |
-| Paused | text | `src/components/capture-screen.tsx:2858` |  |
-| {…} {…} {…} {…} elapsed | VoiceOver | `src/components/capture-screen.tsx:2861` |  |
-| Start over | label | `src/components/capture-screen.tsx:2870` |  |
-| Resume | label | `src/components/capture-screen.tsx:2880` |  |
-| Pause | label | `src/components/capture-screen.tsx:2880` |  |
-| Done | label | `src/components/capture-screen.tsx:2888` |  |
-| Record | label | `src/components/capture-screen.tsx:2899` |  |
-| not started yet | text | `src/components/capture-screen.tsx:2923` |  |
-| scoped to: {…} | text | `src/components/capture-screen.tsx:2925` |  |
-| lang: {…} | text | `src/components/capture-screen.tsx:2935` |  |
-| on-device: {…} | text | `src/components/capture-screen.tsx:2941` |  |
+| Is “{…}” one of these? | label | `src/components/capture-screen.tsx:162` |  |
+| Which {…}? | label | `src/components/capture-screen.tsx:164` |  |
+| This {…}? | label | `src/components/capture-screen.tsx:165` |  |
+| Andy heard a name that might belong to somebody you already keep. Pick them, or keep it as a new person. | text | `src/components/capture-screen.tsx:177` | Andy heard a name that might belong to someone you've written about. Pick them, or choose someone new. |
+| You've written about more than one person by this name. Whichever you pick is who this name links to. | text | `src/components/capture-screen.tsx:184` |  |
+| You already keep somebody by this name. Is this them? | text | `src/components/capture-screen.tsx:191` | You've written about someone by this name. Is this them? |
+| This note goes to whoever you pick — or to somebody new. | text | `src/components/capture-screen.tsx:192` | This note goes to whoever you pick — or to someone new. |
+| View {…}, {…} | VoiceOver | `src/components/capture-screen.tsx:226` |  |
+| View | text | `src/components/capture-screen.tsx:236` |  |
+| Someone new: a different person, also called {…} | VoiceOver | `src/components/capture-screen.tsx:259` |  |
+| Someone new | text | `src/components/capture-screen.tsx:270` |  |
+| A different person, also called {…} | text | `src/components/capture-screen.tsx:272` |  |
+| Someone new — no one by this name yet. | text | `src/components/capture-screen.tsx:311` |  |
+| Adding to {…}· {…} | text | `src/components/capture-screen.tsx:316` |  |
+| Not this {…}? | VoiceOver | `src/components/capture-screen.tsx:332` |  |
+| Different person? | text | `src/components/capture-screen.tsx:336` |  |
+| Discard | button | `src/components/capture-screen.tsx:1045` |  |
+| Andy couldn't make sense of that one. Try again. | message | `src/components/capture-screen.tsx:1113` |  |
+| Andy couldn't read that photo. Try again. | message | `src/components/capture-screen.tsx:1176` |  |
+| Andy needs the camera to take a photo. Turn it on in Settings, or choose a photo instead. | message | `src/components/capture-screen.tsx:1204` |  |
+| That photo didn't come through. Try again. | message | `src/components/capture-screen.tsx:1231` |  |
+| Andy couldn't keep this note on the phone. Copy it somewhere before leaving. | message | `src/components/capture-screen.tsx:1307` |  |
+| Take a photo | button | `src/components/capture-screen.tsx:1324` |  |
+| Choose from library | button | `src/components/capture-screen.tsx:1325` |  |
+| Start over | button | `src/components/capture-screen.tsx:1576` |  |
+| Keep recording | button | `src/components/capture-screen.tsx:1577` |  |
+| Read it again | button | `src/components/capture-screen.tsx:1641` |  |
+| Andy couldn't save that one. Try again. | message | `src/components/capture-screen.tsx:1766` |  |
+| New note | title | `src/components/capture-screen.tsx:1908` |  |
+| This is what Andy will remember. Change anything first. | text | `src/components/capture-screen.tsx:1921` |  |
+| Name | label | `src/components/capture-screen.tsx:1924` |  |
+| Who is this about? | placeholder | `src/components/capture-screen.tsx:1929` |  |
+| Name | VoiceOver | `src/components/capture-screen.tsx:1931` |  |
+| How you know them | label | `src/components/capture-screen.tsx:1980` |  |
+| client, friend, foster… | placeholder | `src/components/capture-screen.tsx:1991` |  |
+| How you know them | VoiceOver | `src/components/capture-screen.tsx:1993` |  |
+| First met | label | `src/components/capture-screen.tsx:1997` |  |
+| This was the first time we met | VoiceOver | `src/components/capture-screen.tsx:2008` |  |
+| This was the first time we met | text | `src/components/capture-screen.tsx:2035` |  |
+| YYYY-MM-DD | placeholder | `src/components/capture-screen.tsx:2048` |  |
+| First met date | VoiceOver | `src/components/capture-screen.tsx:2050` |  |
+| To change how you know {…}or when you first met, edit their page. | text | `src/components/capture-screen.tsx:2056` |  |
+| What to remember | label | `src/components/capture-screen.tsx:2062` |  |
+| Nothing pulled out of this one. | text | `src/components/capture-screen.tsx:2064` |  |
+| Fact {…} | VoiceOver | `src/components/capture-screen.tsx:2080` | Detail {…} *(by rule)* |
+| Remove fact {…} | VoiceOver | `src/components/capture-screen.tsx:2084` | Remove detail {…} *(by rule)* |
+| Add a fact | VoiceOver | `src/components/capture-screen.tsx:2107` | Add a detail *(by rule)* |
+| Add a fact | text | `src/components/capture-screen.tsx:2114` | Add a detail *(by rule)* |
+| Tags | label | `src/components/capture-screen.tsx:2122` |  |
+| Tag {…} | VoiceOver | `src/components/capture-screen.tsx:2136` |  |
+| Remove tag {…} | VoiceOver | `src/components/capture-screen.tsx:2140` |  |
+| Add a tag | VoiceOver | `src/components/capture-screen.tsx:2155` |  |
+| Add a tag | text | `src/components/capture-screen.tsx:2162` |  |
+| Also came up | label | `src/components/capture-screen.tsx:2171` |  |
+| Mentioned name {…} | VoiceOver | `src/components/capture-screen.tsx:2180` |  |
+| Remove mention {…} | VoiceOver | `src/components/capture-screen.tsx:2184` |  |
+| What the note says about them | placeholder | `src/components/capture-screen.tsx:2220` |  |
+| Mentioned quote {…} | VoiceOver | `src/components/capture-screen.tsx:2222` |  |
+| Add someone | VoiceOver | `src/components/capture-screen.tsx:2265` |  |
+| Add someone | text | `src/components/capture-screen.tsx:2278` |  |
+| The details above still come from the old wording. | text | `src/components/capture-screen.tsx:2298` |  |
+| Read it again | VoiceOver | `src/components/capture-screen.tsx:2309` |  |
+| Reading… | text | `src/components/capture-screen.tsx:2315` |  |
+| Read it again | text | `src/components/capture-screen.tsx:2315` |  |
+| Remember this | VoiceOver | `src/components/capture-screen.tsx:2334` |  |
+| Remembering… | text | `src/components/capture-screen.tsx:2340` |  |
+| Remember this | text | `src/components/capture-screen.tsx:2340` |  |
+| Add a name first — Andy couldn't tell who this is about. | text | `src/components/capture-screen.tsx:2345` |  |
+| Say which person each name above means, and this can be saved. | text | `src/components/capture-screen.tsx:2350` |  |
+| Discard and start over | VoiceOver | `src/components/capture-screen.tsx:2356` |  |
+| Discard and start over | text | `src/components/capture-screen.tsx:2361` |  |
+| Choose another | text | `src/components/capture-screen.tsx:2382` |  |
+| See the photo full size | VoiceOver | `src/components/capture-screen.tsx:2396` |  |
+| Tap to see it full size | text | `src/components/capture-screen.tsx:2402` |  |
+| Andy couldn't find any words in this photo. Try again closer, with more light. | text | `src/components/capture-screen.tsx:2407` |  |
+| Fix any name or word, then let Andy read it. | text | `src/components/capture-screen.tsx:2411` |  |
+| What the photo says about | text | `src/components/capture-screen.tsx:2412` |  |
+| who? | placeholder | `src/components/capture-screen.tsx:2422` |  |
+| What the photo says about | VoiceOver | `src/components/capture-screen.tsx:2425` |  |
+| What the photo says | VoiceOver | `src/components/capture-screen.tsx:2439` |  |
+| You're offline. Andy will keep this note on this phone and read it when you're back online. | text | `src/components/capture-screen.tsx:2452` |  |
+| Keep this note | VoiceOver | `src/components/capture-screen.tsx:2456` |  |
+| Keep this note | text | `src/components/capture-screen.tsx:2461` |  |
+| Let Andy read it | VoiceOver | `src/components/capture-screen.tsx:2467` |  |
+| Let Andy read it | text | `src/components/capture-screen.tsx:2473` |  |
+| Is this what you said? Fix any name or word, then let Andy read it. | text | `src/components/capture-screen.tsx:2552` |  |
+| About | text | `src/components/capture-screen.tsx:2567` |  |
+| Who is this about? (optional) | placeholder | `src/components/capture-screen.tsx:2572` |  |
+| About | VoiceOver | `src/components/capture-screen.tsx:2574` |  |
+| In what you wrote: | text | `src/components/capture-screen.tsx:2586` |  |
+| About {…} | VoiceOver | `src/components/capture-screen.tsx:2591` |  |
+| What you said | text | `src/components/capture-screen.tsx:2600` |  |
+| Write or paste what you want to remember — one person's notes at a time. | placeholder | `src/components/capture-screen.tsx:2621` |  |
+| Write what you want to remember about {…}. | placeholder | `src/components/capture-screen.tsx:2622` |  |
+| What you said | VoiceOver | `src/components/capture-screen.tsx:2628` |  |
+| Write or paste what you want to remember | VoiceOver | `src/components/capture-screen.tsx:2630` |  |
+| Write what you want to remember about {…} | VoiceOver | `src/components/capture-screen.tsx:2631` |  |
+| That note is longer than Andy can take in one go. Try splitting it into two. | text | `src/components/capture-screen.tsx:2646` |  |
+| You're offline. This note is still kept on this phone — Andy will read it when you're back online. | text | `src/components/capture-screen.tsx:2659` |  |
+| Choose who it's about to save it as written. | text | `src/components/capture-screen.tsx:2681` |  |
+| Andy won't read this. It's kept as you wrote it. | text | `src/components/capture-screen.tsx:2682` |  |
+| Save as written | VoiceOver | `src/components/capture-screen.tsx:2686` |  |
+| Saving… | text | `src/components/capture-screen.tsx:2696` |  |
+| Save as written | text | `src/components/capture-screen.tsx:2696` |  |
+| Record again | VoiceOver | `src/components/capture-screen.tsx:2728` |  |
+| Record again | text | `src/components/capture-screen.tsx:2737` |  |
+| Andy needs the microphone and speech recognition to take a voice note. Turn them on in Settings, or write it instead. | text | `src/components/capture-screen.tsx:2756` |  |
+| Speech needs a connection for this language — write it instead. | text | `src/components/capture-screen.tsx:2758` |  |
+| Write instead | VoiceOver | `src/components/capture-screen.tsx:2814` |  |
+| Write instead | text | `src/components/capture-screen.tsx:2824` |  |
+| Listening — say what's new. | text | `src/components/capture-screen.tsx:2830` |  |
+| Reading the card… | text | `src/components/capture-screen.tsx:2835` |  |
+| Reading the photo… | text | `src/components/capture-screen.tsx:2837` |  |
+| That note isn't waiting on this phone any more — it may already be saved. Tap record to start a new one. | text | `src/components/capture-screen.tsx:2840` |  |
+| Andy doesn't have anyone by that link. | text | `src/components/capture-screen.tsx:2842` |  |
+| Finding out who this is about… | text | `src/components/capture-screen.tsx:2844` |  |
+| Tap record. This note goes to {…}, whoever else comes up. | text | `src/components/capture-screen.tsx:2846` |  |
+| Tap record. Say who it's about and what you want to remember. | text | `src/components/capture-screen.tsx:2847` |  |
+| Paused | text | `src/components/capture-screen.tsx:2859` |  |
+| {…} {…} {…} {…} elapsed | VoiceOver | `src/components/capture-screen.tsx:2862` |  |
+| Start over | label | `src/components/capture-screen.tsx:2871` |  |
+| Resume | label | `src/components/capture-screen.tsx:2881` |  |
+| Pause | label | `src/components/capture-screen.tsx:2881` |  |
+| Done | label | `src/components/capture-screen.tsx:2889` |  |
+| Record | label | `src/components/capture-screen.tsx:2900` |  |
+| not started yet | text | `src/components/capture-screen.tsx:2924` |  |
+| scoped to: {…} | text | `src/components/capture-screen.tsx:2926` |  |
+| lang: {…} | text | `src/components/capture-screen.tsx:2936` |  |
+| on-device: {…} | text | `src/components/capture-screen.tsx:2942` |  |
 
 ## Profile
 
@@ -389,8 +389,8 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Nothing saved about that yet — try other words, or record it. | text | `src/app/(app)/search.tsx:294` |  |
 | used in the answer | text | `src/app/(app)/search.tsx:351` |  |
 | Also came up | text | `src/app/(app)/search.tsx:377` |  |
-| Type what you're looking for first. | server error | `convex/search.ts:261` |  |
-| That's a long question. Try a shorter one. | server error | `convex/search.ts:266` |  |
+| Type what you're looking for first. | server error | `convex/search.ts:262` |  |
+| That's a long question. Try a shorter one. | server error | `convex/search.ts:267` |  |
 
 ## Settings
 
@@ -450,17 +450,17 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Mute for today | button | `src/lib/use-briefing-actions.ts:30` |  |
 | Mute until I turn it back on | button | `src/lib/use-briefing-actions.ts:33` |  |
 | Cancel | button | `src/lib/use-briefing-actions.ts:36` |  |
-| Andy looked at too many calendar events at once. Try a shorter range. | server error | `convex/calendar.ts:128` |  |
+| Andy looked at too many calendar events at once. Try a shorter range. | server error | `convex/calendar.ts:129` |  |
 
 ## Navigation titles
 
 | What a person reads | Kind | Where | Planned change (STYLE.md → Terminology) |
 |---|---|---|---|
-| Andy | title | `src/app/(app)/_layout.tsx:239` |  |
-| New note | title | `src/app/(app)/_layout.tsx:240` |  |
-| Advanced search | title | `src/app/(app)/_layout.tsx:241` |  |
-| Settings | title | `src/app/(app)/_layout.tsx:242` |  |
-| Note | title | `src/app/(app)/_layout.tsx:245` |  |
+| Andy | title | `src/app/(app)/_layout.tsx:257` |  |
+| New note | title | `src/app/(app)/_layout.tsx:258` |  |
+| Advanced search | title | `src/app/(app)/_layout.tsx:259` |  |
+| Settings | title | `src/app/(app)/_layout.tsx:260` |  |
+| Note | title | `src/app/(app)/_layout.tsx:263` |  |
 
 ## Server messages
 
@@ -485,41 +485,44 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | Andy couldn't tell who that note was about. Try recording it again. | server error | `convex/extraction.ts:110` |  |
 | That photo didn't come through. Try again. | server error | `convex/extraction.ts:148` |  |
 | That photo is too large for Andy to read. Try taking it again, closer in. | server error | `convex/extraction.ts:152` |  |
-| Choose how it should sound first. | server error | `convex/followUp.ts:238` |  |
-| That's more notes than one message can be about. Pick fewer. | server error | `convex/followUp.ts:240` |  |
-| That's more than Andy can take in. Try saying it in fewer words. | server error | `convex/followUp.ts:243` |  |
-| Andy couldn't find that person. | server error | `convex/followUp.ts:258` |  |
-| Tell Andy what you want to say to {…}. | server error | `convex/followUp.ts:285` |  |
-| There's nothing to save yet. | server error | `convex/notes.ts:135` |  |
-| Andy couldn't tell who this note is about. Add a name and try again. | server error | `convex/notes.ts:162` |  |
-| There's more detail in that note than Andy can save at once. Try splitting it into two. | server error | `convex/notes.ts:168` |  |
-| That note names too many people at once. Try splitting it into two. | server error | `convex/notes.ts:178` |  |
-| That note mentions too many people at once. Try splitting it into two. | server error | `convex/notes.ts:184` |  |
-| You've written about more than one {…}. Say which one this note is about. | server error | `convex/notes.ts:285` |  |
-| Andy couldn't update that name. Look at it again and save. | server error | `convex/notes.ts:381` |  |
-| That name is longer than Andy can store. | server error | `convex/notes.ts:389` |  |
-| That is more names than Andy can keep for one person. | server error | `convex/notes.ts:393` |  |
-| Andy couldn't find that note. | server error | `convex/notes.ts:596` |  |
-| A note needs some words. To remove it, delete the note instead. | server error | `convex/notes.ts:611` |  |
-| That's longer than a fact. Try splitting it up. | server error | `convex/notes.ts:630` | That's too long for one detail. Try splitting it in two. |
-| Andy couldn't use that photo. | server error | `convex/photos.ts:88` |  |
-| That photo didn't finish uploading. Try again. | server error | `convex/photos.ts:95` |  |
-| That photo is too large. Try a smaller one. | server error | `convex/photos.ts:118` |  |
-| A person needs a name. | server error | `convex/profiles.ts:295` |  |
-| A first-met date looks like 2026-08-31. | server error | `convex/profiles.ts:303` |  |
-| That is more tags than Andy can keep on one person. | server error | `convex/profiles.ts:310` |  |
-| That's longer than a tag. Try a shorter one. | server error | `convex/profiles.ts:313` |  |
-| That's longer than a relationship. Try a shorter one. | server error | `convex/profiles.ts:326` |  |
+| Choose how it should sound first. | server error | `convex/followUp.ts:243` |  |
+| That's more notes than one message can be about. Pick fewer. | server error | `convex/followUp.ts:245` |  |
+| That's more than Andy can take in. Try saying it in fewer words. | server error | `convex/followUp.ts:248` |  |
+| Andy couldn't find that person. | server error | `convex/followUp.ts:263` |  |
+| Tell Andy what you want to say to {…}. | server error | `convex/followUp.ts:290` |  |
+| You've written about more than one {…}. Say which one this note is about. | server error | `convex/notes.ts:210` |  |
+| There's nothing to save yet. | server error | `convex/notes.ts:412` |  |
+| Andy couldn't tell who this note is about. Add a name and try again. | server error | `convex/notes.ts:439` |  |
+| There's more detail in that note than Andy can save at once. Try splitting it into two. | server error | `convex/notes.ts:445` |  |
+| That note names too many people at once. Try splitting it into two. | server error | `convex/notes.ts:455` |  |
+| That note mentions too many people at once. Try splitting it into two. | server error | `convex/notes.ts:461` |  |
+| Andy couldn't update that name. Look at it again and save. | server error | `convex/notes.ts:563` |  |
+| That name is longer than Andy can store. | server error | `convex/notes.ts:571` |  |
+| That is more names than Andy can keep for one person. | server error | `convex/notes.ts:575` |  |
+| Name the event. | server error | `convex/notes.ts:708` |  |
+| Andy can keep 32 people from one note. Save this, then add the rest in another note. | server error | `convex/notes.ts:717` |  |
+| That's longer than a fact. Try splitting it up. | server error | `convex/notes.ts:751` | That's too long for one detail. Try splitting it in two. |
+| Andy couldn't find that note. | server error | `convex/notes.ts:878` |  |
+| A note needs some words. To remove it, delete the note instead. | server error | `convex/notes.ts:893` |  |
+| Andy couldn't use that photo. | server error | `convex/photos.ts:93` |  |
+| That photo didn't finish uploading. Try again. | server error | `convex/photos.ts:100` |  |
+| That photo is too large. Try a smaller one. | server error | `convex/photos.ts:123` |  |
+| Andy can't edit an event here yet. | server error | `convex/profiles.ts:300` |  |
+| A person needs a name. | server error | `convex/profiles.ts:305` |  |
+| A first-met date looks like 2026-08-31. | server error | `convex/profiles.ts:313` |  |
+| That is more tags than Andy can keep on one person. | server error | `convex/profiles.ts:320` |  |
+| That's longer than a tag. Try a shorter one. | server error | `convex/profiles.ts:323` |  |
+| That's longer than a relationship. Try a shorter one. | server error | `convex/profiles.ts:336` |  |
 | Andy is taking a short break. Try again in a little while. | server error | `convex/spendLimit.ts:7` |  |
 | Your account isn't set up yet. Sign in again. | server error | `convex/users.ts:30` |  |
-| That's too long for Andy to read at once. | server error | `convex/writeTo.ts:89` |  |
-| Edit the text above, or tell Andy what to change. | server error | `convex/writeTo.ts:90` |  |
-| That's the most Andy can do in one go. Copy it, or close and start again. | server error | `convex/writeTo.ts:91` |  |
-| Andy couldn't write that just now. Your text is still here. Try again. | server error | `convex/writeTo.ts:126` |  |
-| Write something first. | server error | `convex/writeTo.ts:159` |  |
-| Andy only writes to people. | server error | `convex/writeTo.ts:186` |  |
-| That screenshot didn't come through. Try again. | server error | `convex/writeTo.ts:253` |  |
-| That screenshot is too large for Andy to read. Try another. | server error | `convex/writeTo.ts:256` |  |
+| That's too long for Andy to read at once. | server error | `convex/writeTo.ts:94` |  |
+| Edit the text above, or tell Andy what to change. | server error | `convex/writeTo.ts:95` |  |
+| That's the most Andy can do in one go. Copy it, or close and start again. | server error | `convex/writeTo.ts:96` |  |
+| Andy couldn't write that just now. Your text is still here. Try again. | server error | `convex/writeTo.ts:131` |  |
+| Write something first. | server error | `convex/writeTo.ts:164` |  |
+| Andy only writes to people. | server error | `convex/writeTo.ts:191` |  |
+| That screenshot didn't come through. Try again. | server error | `convex/writeTo.ts:258` |  |
+| That screenshot is too large for Andy to read. Try another. | server error | `convex/writeTo.ts:261` |  |
 
 ## Other
 
@@ -652,8 +655,8 @@ Each row shows where the string lives. Developer-only text (inside `__DEV__`) an
 | What you wrote | text | `src/lib/note-source.ts:31` |  |
 | What you said | text | `src/lib/note-source.ts:33` |  |
 | You're offline, and nothing has been kept on this phone yet — Andy keeps a copy the next time you're online. | text | `src/lib/offline-copy.tsx:171` |  |
-| {…} couldn't be sent and {…} still on this phone. | text | `src/lib/pending-changes.tsx:424` |  |
-| Something you changed here was | text | `src/lib/pending-changes.tsx:444` |  |
-| {…} things you changed here were | text | `src/lib/pending-changes.tsx:444` |  |
-| Keep theirs | button | `src/lib/pending-changes.tsx:454` |  |
-| Keep mine | button | `src/lib/pending-changes.tsx:461` |  |
+| {…} couldn't be sent and {…} still on this phone. | text | `src/lib/pending-changes.tsx:428` |  |
+| Something you changed here was | text | `src/lib/pending-changes.tsx:448` |  |
+| {…} things you changed here were | text | `src/lib/pending-changes.tsx:448` |  |
+| Keep theirs | button | `src/lib/pending-changes.tsx:458` |  |
+| Keep mine | button | `src/lib/pending-changes.tsx:465` |  |

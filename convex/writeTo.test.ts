@@ -304,6 +304,34 @@ test("should refuse an animal and never call Claude", async () => {
   expect(createMessage).not.toHaveBeenCalled();
 });
 
+test("should refuse an event and never call Claude", async () => {
+  const t = await aiNotEnforced(convexTest(schema, modules));
+  const { userId } = await seed(t);
+  const party = await t.run(async (ctx) => {
+    const id = await ctx.db.insert("profiles", {
+      userId,
+      name: "Holiday party",
+      entityType: "event",
+      tags: [],
+      autoCreated: false,
+    });
+    await ctx.db.insert("notes", {
+      userId,
+      profileId: id,
+      text: "Priya is training for a marathon.",
+      keyFacts: ["At Sam's place"],
+      source: "voice" as const,
+      createdAt: Date.UTC(2026, 8, 4, 12),
+    });
+    return id;
+  });
+
+  await expect(t.withIdentity(ALICE).action(api.writeTo.write, base(party))).rejects.toThrow(
+    NOT_FOUND,
+  );
+  expect(createMessage).not.toHaveBeenCalled();
+});
+
 // 7. Notes -------------------------------------------------------------------
 
 test("should send the newest three notes that have saved details, skipping one with none", async () => {

@@ -337,6 +337,47 @@ test("should refuse an animal even though no screen offers the button", async ()
   expect(createMessage).not.toHaveBeenCalled();
 });
 
+test("should refuse an event, whether drafting from notes or reaching out, and never call Claude", async () => {
+  const t = await aiNotEnforced(convexTest(schema, modules));
+  const { userId } = await seed(t);
+  const { party, partyNote } = await t.run(async (ctx) => {
+    const id = await ctx.db.insert("profiles", {
+      userId,
+      name: "Holiday party",
+      entityType: "event",
+      tags: [],
+      autoCreated: false,
+    });
+    const note = await ctx.db.insert("notes", {
+      userId,
+      profileId: id,
+      text: "Priya is training for a marathon.",
+      keyFacts: ["At Sam's place"],
+      source: "voice" as const,
+      createdAt: Date.UTC(2026, 8, 4, 12),
+    });
+    return { party: id, partyNote: note };
+  });
+
+  // An event's details are about the evening and everyone in it; written to
+  // "Holiday party" as if it were a person, they would go to Claude as one.
+  await expect(
+    t.withIdentity(ALICE).action(api.followUp.draft, {
+      profileId: party,
+      today: "2026-09-17",
+    }),
+  ).rejects.toThrow("Andy couldn't find that person.");
+  await expect(
+    t.withIdentity(ALICE).action(api.followUp.draft, {
+      profileId: party,
+      today: "2026-09-17",
+      style: { format: "message", tone: "friendly" },
+      reachOut: { noteIds: [partyNote], instruction: "Say hi" },
+    }),
+  ).rejects.toThrow("Andy couldn't find that person.");
+  expect(createMessage).not.toHaveBeenCalled();
+});
+
 test("should refuse another user's person behind the same message as one that does not exist", async () => {
   const t = await aiNotEnforced(convexTest(schema, modules));
   const { amy } = await seed(t);
